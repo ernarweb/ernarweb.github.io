@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Артикул — автозапчасти в Петропавловске</title>
+<meta name="description" content="Магазин автозапчастей «Артикул» в Петропавловске: подбор по VIN, склад на месте, привоз под заказ на следующий день, заявка через WhatsApp. Демонстрационный сайт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p style="margin:0;max-width:none;padding:8px 16px;background:#111014;color:#faf7f0;font:500 14px/1.4 system-ui,sans-serif;text-align:center">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html" style="color:#ff9a5c;white-space:nowrap">Заказать такой сайт</a></p>
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <header class="row">
+    <a class="mono" href="#top" aria-label="Артикул, в начало">А</a>
+    <nav aria-label="Разделы"><a href="#sklad">Склад</a><a href="#kak">Как заказать</a><a href="#voprosy">Вопросы</a></nav>
+    <a class="btn" href="#zayavka">Заявка по VIN</a>
+  </header>
+  <div class="hero-grid">
+  <div class="label">
+    <div class="label-in">
+      <h1 id="h1"><span class="l1">Артикул</span><span class="l2">запчасти</span></h1>
+      <p class="facts">Подберём деталь по VIN за 15 минут. Чего нет на полке, привезём завтра.</p>
+      <p class="cell">ул. Магжана Жумабаева, 120, вход с торца, зелёная вывеска <i aria-hidden="true"></i> Пн–Сб 9:00–19:00</p>
+      <form class="find" role="search" action="#sklad">
+        <label for="q">Что ищете</label>
+        <div class="find-row"><input id="q" type="search" placeholder="Например: колодки Гранта" autocomplete="off"><span class="find-n" id="find-n" aria-live="polite"></span></div>
+        <div class="chips" aria-label="Частые запросы">
+          <button type="button" data-q="масляный фильтр">масляный фильтр</button>
+          <button type="button" data-q="колодки Rio">колодки Rio</button>
+          <button type="button" data-q="Camry">Camry</button>
+          <button type="button" data-q="аккумулятор">аккумулятор</button>
+          <button type="button" data-q="свечи Polo">свечи Polo</button>
+        </div>
+      </form>
+      <ul class="results" id="results" role="list"></ul>
+      <p class="small">Цены примерные: точную скажем после проверки по VIN и наличию у поставщика.</p>
+    </div>
+  </div>
+  <aside class="hero-side">
+    <img src="assets/wall.jpg" width="900" height="1200" alt="Стенд с деталями выхлопной системы на складе">
+    <ul class="trust" role="list">
+      <li><b>Подбор по VIN</b>бесплатно, за 15 минут</li>
+      <li><b>Привоз завтра</b>со склада в Астане</li>
+      <li><b>Возврат 14 дней</b>если деталь не ставили</li>
+      <li><b>Kaspi, карта, наличные</b>без предоплаты за то, что на полке</li>
+    </ul>
+  </aside>
+  </div>
+</section>
+
+<section class="marks" aria-labelledby="marks-h">
+  <h2 id="marks-h">Подбор по марке</h2>
+  <div class="marks-list">
+    <button type="button" data-q="Granta">Lada</button><button type="button" data-q="Camry">Toyota</button><button type="button" data-q="Accent">Hyundai</button><button type="button" data-q="Rio">Kia</button><button type="button" data-q="Polo">Volkswagen</button><button type="button" data-q="Cobalt">Chevrolet</button><button type="button" data-q="Logan">Renault</button><button type="button" data-q="Nissan">Nissan</button><button type="button" data-q="Mitsubishi">Mitsubishi</button><button type="button" data-q="Mazda">Mazda</button><button type="button" data-q="Skoda">Skoda</button><button type="button" data-q="Lexus">Lexus</button>
+  </div>
+  <p class="marks-note">Нажмите марку, и поиск наверху покажет, что есть на складе. Нет вашей машины? Пришлите VIN в заявке, подберём на любую.</p>
+</section>
+
+<section class="sklad" id="sklad" aria-labelledby="sklad-h">
+  <div class="col">
+    <h2 id="sklad-h" class="giant">Склад</h2>
+    <div class="sklad-cols">
+      <div class="sklad-col">
+        <details open><summary>Масла и фильтры</summary><ul role="list">
+          <li><span>Масло 5W-40, 4 л, синтетика</span><b>от 14 000</b></li>
+          <li><span>Масло 0W-20 для гибридов и японцев, 4 л</span><b>от 19 000</b></li>
+          <li><span>Масляный фильтр</span><b>от 1 800</b></li>
+          <li><span>Воздушный фильтр</span><b>от 2 500</b></li>
+          <li><span>Салонный фильтр, угольный</span><b>от 3 000</b></li>
+        </ul></details>
+        <details><summary>Подвеска и рулевое</summary><ul role="list">
+          <li><span>Амортизатор передний</span><b>от 16 000</b></li>
+          <li><span>Шаровая опора</span><b>от 5 500</b></li>
+          <li><span>Стойка стабилизатора</span><b>от 3 500</b></li>
+          <li><span>Наконечник рулевой тяги</span><b>от 4 500</b></li>
+        </ul></details>
+        <details><summary>Охлаждение и отопление</summary><ul role="list">
+          <li><span>Антифриз до −45, 5 л</span><b>от 9 000</b></li>
+          <li><span>Термостат</span><b>от 6 000</b></li>
+          <li><span>Помпа</span><b>от 12 000</b></li>
+          <li><span>Радиатор печки</span><b>от 18 000</b></li>
+        </ul></details>
+      </div>
+      <div class="sklad-col">
+        <details><summary>Тормоза</summary><ul role="list">
+          <li><span>Колодки передние</span><b>от 7 500</b></li>
+          <li><span>Колодки задние</span><b>от 6 500</b></li>
+          <li><span>Диск тормозной, пара</span><b>от 24 000</b></li>
+          <li><span>Тормозная жидкость DOT-4, 1 л</span><b>от 2 800</b></li>
+        </ul></details>
+        <details><summary>Зажигание и запуск</summary><ul role="list">
+          <li><span>Свечи зажигания, комплект 4 шт.</span><b>от 8 000</b></li>
+          <li><span>Катушка зажигания</span><b>от 12 000</b></li>
+          <li><span>Аккумулятор 60 А·ч, пусковой ток 600 А</span><b>от 42 000</b></li>
+          <li><span>Провода для прикуривания, 4 м</span><b>от 6 500</b></li>
+        </ul></details>
+        <details><summary>Ремни и ГРМ</summary><ul role="list">
+          <li><span>Ремень ГРМ с роликами, комплект</span><b>от 16 500</b></li>
+          <li><span>Ремень генератора</span><b>от 4 000</b></li>
+          <li><span>Цепь ГРМ, комплект</span><b>от 55 000</b></li>
+        </ul></details>
+        <details><summary>Свет и стёкла</summary><ul role="list">
+          <li><span>Лампа H7, пара</span><b>от 3 500</b></li>
+          <li><span>Щётки стеклоочистителя, зимние, пара</span><b>от 7 000</b></li>
+          <li><span>Незамерзайка до −30, 5 л</span><b>от 2 500</b></li>
+        </ul></details>
+      </div>
+    </div>
+    <p class="small">Цены в тенге, примерные, для популярных моделей: Lada, Toyota, Hyundai, Kia, Volkswagen, Chevrolet, Renault.</p>
+  </div>
+</section>
+
+<section class="moments" id="kak" aria-labelledby="kak-h">
+  <div class="m-top">
+    <h2 id="kak-h">Как заказать</h2>
+  </div>
+  <ol class="m-row" id="m-row">
+    <li style="--gap:110px"><h3>Сначала VIN</h3><p>Присылаете номер кузова из техпаспорта или фото документа. По марке и году ошибиться легко, по VIN нет.</p><img src="assets/motor.jpg" width="1400" height="866" alt="Деталь двигателя крупным планом" loading="lazy"></li>
+    <li style="--gap:40px"><h3>Потом подбор</h3><p>Ищем оригинальный номер детали и два-три аналога подешевле. Пишем, чем они отличаются.</p><img src="assets/wall.jpg" width="1400" height="1867" alt="Стенд с деталями выхлопной системы" loading="lazy"></li>
+    <li style="--gap:140px"><h3>Откладываем</h3><p>Что есть на складе, кладём на полку с вашим именем на три дня. Предоплата не нужна.</p><img src="assets/oil.jpg" width="1400" height="933" alt="Канистры моторного масла и масляный фильтр" loading="lazy"></li>
+    <li style="--gap:70px"><h3>Или везём</h3><p>Чего нет, заказываем на складе в Астане: машина приходит утром, к обеду деталь у нас.</p><img src="assets/street.jpg" width="1400" height="1050" alt="Улица Магжана Жумабаева в Петропавловске летом" loading="lazy"></li>
+    <li style="--gap:120px"><h3>Забираете</h3><p>Оплата наличными, картой или Kaspi. Не подошло и не ставили, вернём деньги в течение 14 дней.</p><img src="assets/tires-wheel.jpg" width="1400" height="2096" alt="Стопка шин с литым диском сверху" loading="lazy"></li>
+    <li style="--gap:50px"><h3>Или доставка</h3><p>По городу курьером в день привоза, в СТО по соседству — бесплатно. В район отправим попутной газелью.</p><img src="assets/brake.jpg" width="1400" height="931" alt="Тормозной механизм колеса крупным планом" loading="lazy"></li>
+  </ol>
+</section>
+
+<section class="faq" id="voprosy" aria-labelledby="faq-h">
+  <h2 id="faq-h">Частые вопросы</h2>
+  <div class="faq-text">
+    <p><b>Где найти VIN?</b> В техпаспорте, строка «VIN» или «номер кузова», семнадцать знаков. Ещё он выбит под лобовым стеклом слева.</p>
+    <p><b>Можно без VIN?</b> Можно, если назовёте марку, модель, год и объём двигателя. Но на расходники вроде фильтров иногда есть две версии, и VIN убирает ошибку.</p>
+    <p><b>Оригинал или аналог?</b> Предложим оба. На тормоза и ГРМ советуем оригинал или проверенные бренды, на лампы и щётки аналог ничем не хуже.</p>
+    <p><b>Сколько ждать заказ?</b> Со склада в Астане привезём до обеда следующего дня. Из Екатеринбурга и Новосибирска — за два–четыре дня.</p>
+    <p><b>Нужна ли предоплата?</b> На то, что лежит на полке, нет. На редкие детали под заказ берём половину суммы.</p>
+    <p><b>Можно вернуть?</b> Да, в течение 14 дней, если деталь не ставили и упаковка цела. Электрику возвращаем только при заводском браке.</p>
+    <p><b>Цены на сайте точные?</b> Нет, это примерные цены для популярных моделей. Точную назовём в WhatsApp после подбора.</p>
+    <p><b>Поставите сами?</b> Сами не ставим, но подскажем СТО рядом, куда деталь отвезём бесплатно.</p>
+    <p><b>Есть ли масло в розлив?</b> Есть: 5W-30 и 5W-40, от литра. Канистра ваша или наша.</p>
+    <p><b>Работаете в праздники?</b> График на Наурыз и Новый год уточняйте по телефону.</p>
+  </div>
+</section>
+
+<section class="send" id="zayavka" aria-labelledby="send-h">
+  <div class="strip" aria-hidden="true"><div class="strip-in">
+    <img src="assets/oil.jpg" width="1400" height="933" alt="" loading="lazy"><img src="assets/tires.jpg" width="1400" height="1400" alt="" loading="lazy"><img src="assets/wall.jpg" width="1400" height="1867" alt="" loading="lazy"><img src="assets/brake.jpg" width="1400" height="931" alt="" loading="lazy"><img src="assets/motor.jpg" width="1400" height="866" alt="" loading="lazy"><img src="assets/tires-wheel.jpg" width="1400" height="2096" alt="" loading="lazy">
+    <img src="assets/oil.jpg" width="1400" height="933" alt="" loading="lazy"><img src="assets/tires.jpg" width="1400" height="1400" alt="" loading="lazy"><img src="assets/wall.jpg" width="1400" height="1867" alt="" loading="lazy"><img src="assets/brake.jpg" width="1400" height="931" alt="" loading="lazy"><img src="assets/motor.jpg" width="1400" height="866" alt="" loading="lazy"><img src="assets/tires-wheel.jpg" width="1400" height="2096" alt="" loading="lazy">
+  </div></div>
+  <div class="send-body">
+    <h2 id="send-h">Заявка по VIN</h2>
+    <ul class="picked" id="picked" role="list"><li class="empty">Добавьте детали из поиска выше или просто опишите, что нужно.</li></ul>
+  </div>
+  <form class="cells" id="cells" action="https://wa.me/77000000000" method="get" target="_blank" rel="noopener">
+    <label class="sr" for="vin">VIN</label><input id="vin" name="vin" placeholder="VIN, 17 знаков" maxlength="17" autocomplete="off" aria-describedby="vin-note">
+    <label class="sr" for="need">Что нужно</label><input id="need" name="need" placeholder="Что нужно и на какую машину">
+    <input type="hidden" name="text" id="send-text" value="Здравствуйте! Нужна запчасть, пришлю VIN.">
+    <button type="submit">Отправить в WhatsApp</button>
+  </form>
+  <div class="notes"><p id="vin-note">VIN состоит из латинских букв и цифр, без I, O и Q.</p><p>Ответим за 15 минут, Пн–Сб 9:00–19:00.</p></div>
+</section>
+</main>
+
+<footer class="foot" id="kontakty">
+  <div class="tiles">
+    <div class="t t-state"><p>Запчасти на Жумабаева с 9 утра. Подбор по VIN бесплатно.</p><p class="legal">Демонстрационный сайт. «Артикул» — вымышленный магазин: название, адрес и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash: Sam Loyd, engin akyurt, Rinald Rolle, Erik Mclean, Tuccera LLC, Toby Hall. Улица Жумабаева: Sofiemama, CC0, Wikimedia Commons.</p></div>
+    <nav class="t t-nav" aria-label="Меню в подвале"><a href="#sklad">Склад и цены</a><a href="#kak">Как заказать</a><a href="#voprosy">Вопросы</a><a href="#zayavka">Заявка</a><a href="#top">Наверх</a></nav>
+    <div class="t t-time"><p>Петропавловск,<br>ул. Магжана Жумабаева, 120</p><p>Сейчас <span id="clock">—</span><br><span id="open-now">Пн–Сб 9:00–19:00</span></p></div>
+    <div class="t t-mail"><a href="tel:+77000000000">+7 700 000-00-00</a><span>номер-заглушка</span></div>
+    <div class="t t-word"><span>Артикул</span></div>
+    <a class="t t-go" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%BF%D1%87%D0%B0%D1%81%D1%82%D1%8C." target="_blank" rel="noopener"><span>Написать в WhatsApp</span><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M8 40 40 8M16 8h24v24" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
