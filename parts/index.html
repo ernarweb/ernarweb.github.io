@@ -9,22 +9,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Артикул — автозапчасти в Петропавловске">
+<meta property="og:description" content="Магазин автозапчастей «Артикул» в Петропавловске: подбор по VIN, склад на месте, привоз под заказ на следующий день, заявка через WhatsApp. Демонстрационный сайт.">
+<meta property="og:url" content="https://ernarweb.github.io/parts/">
+<meta property="og:image" content="https://ernarweb.github.io/parts/cover.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <p style="margin:0;max-width:none;padding:8px 16px;background:#111014;color:#faf7f0;font:500 14px/1.4 system-ui,sans-serif;text-align:center">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html" style="color:#ff9a5c;white-space:nowrap">Заказать такой сайт</a></p>
+<header class="row">
+  <a class="mono" href="#top" aria-label="Артикул, в начало">А</a>
+  <nav aria-label="Разделы"><a href="#sklad">Склад</a><a href="#kak">Как заказать</a><a href="#voprosy">Вопросы</a></nav>
+  <div class="row-act"><a class="row-tel" href="tel:+77000000000" aria-label="Позвонить: +7 700 000-00-00">Позвонить</a><a class="btn" href="#zayavka">Заявка<span class="by-vin">&nbsp;по VIN</span><span id="pick-n"></span></a></div>
+</header>
 <main id="top">
 <section class="hero" aria-labelledby="h1">
-  <header class="row">
-    <a class="mono" href="#top" aria-label="Артикул, в начало">А</a>
-    <nav aria-label="Разделы"><a href="#sklad">Склад</a><a href="#kak">Как заказать</a><a href="#voprosy">Вопросы</a></nav>
-    <a class="btn" href="#zayavka">Заявка по VIN</a>
-  </header>
   <div class="hero-grid">
   <div class="label">
     <div class="label-in">
       <h1 id="h1"><span class="l1">Артикул</span><span class="l2">запчасти</span></h1>
       <p class="facts">Подберём деталь по VIN за 15 минут. Чего нет на полке, привезём завтра.</p>
-      <p class="cell">ул. Магжана Жумабаева, 120, вход с торца, зелёная вывеска <i aria-hidden="true"></i> Пн–Сб 9:00–19:00</p>
+      <p class="cell">ул. Магжана Жумабаева, 120, вход с торца, зелёная вывеска <i aria-hidden="true"></i> Пн–Сб 9:00–19:00<br><a class="map" href="https://2gis.kz/petropavlovsk/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D0%B3%D0%B6%D0%B0%D0%BD%D0%B0%20%D0%96%D1%83%D0%BC%D0%B0%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%2C%20120" target="_blank" rel="noopener">Открыть в 2ГИС</a></p>
       <form class="find" role="search" action="#sklad">
         <label for="q">Что ищете</label>
         <div class="find-row"><input id="q" type="search" placeholder="Например: колодки Гранта" autocomplete="off"><span class="find-n" id="find-n" aria-live="polite"></span></div>
@@ -37,6 +46,7 @@
         </div>
       </form>
       <ul class="results" id="results" role="list"></ul>
+      <p class="go-req" id="go-req" aria-live="polite"></p>
       <p class="small">Цены примерные: точную скажем после проверки по VIN и наличию у поставщика.</p>
     </div>
   </div>
@@ -144,12 +154,12 @@
   </div>
 </section>
 
-<section class="send" id="zayavka" aria-labelledby="send-h">
+<section class="send" aria-labelledby="send-h">
   <div class="strip" aria-hidden="true"><div class="strip-in">
     <img src="assets/oil.jpg" width="1400" height="933" alt="" loading="lazy"><img src="assets/tires.jpg" width="1400" height="1400" alt="" loading="lazy"><img src="assets/wall.jpg" width="1400" height="1867" alt="" loading="lazy"><img src="assets/brake.jpg" width="1400" height="931" alt="" loading="lazy"><img src="assets/motor.jpg" width="1400" height="866" alt="" loading="lazy"><img src="assets/tires-wheel.jpg" width="1400" height="2096" alt="" loading="lazy">
     <img src="assets/oil.jpg" width="1400" height="933" alt="" loading="lazy"><img src="assets/tires.jpg" width="1400" height="1400" alt="" loading="lazy"><img src="assets/wall.jpg" width="1400" height="1867" alt="" loading="lazy"><img src="assets/brake.jpg" width="1400" height="931" alt="" loading="lazy"><img src="assets/motor.jpg" width="1400" height="866" alt="" loading="lazy"><img src="assets/tires-wheel.jpg" width="1400" height="2096" alt="" loading="lazy">
   </div></div>
-  <div class="send-body">
+  <div class="send-body" id="zayavka">
     <h2 id="send-h">Заявка по VIN</h2>
     <ul class="picked" id="picked" role="list"><li class="empty">Добавьте детали из поиска выше или просто опишите, что нужно.</li></ul>
   </div>
@@ -167,7 +177,7 @@
   <div class="tiles">
     <div class="t t-state"><p>Запчасти на Жумабаева с 9 утра. Подбор по VIN бесплатно.</p><p class="legal">Демонстрационный сайт. «Артикул» — вымышленный магазин: название, адрес и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash: Sam Loyd, engin akyurt, Rinald Rolle, Erik Mclean, Tuccera LLC, Toby Hall. Улица Жумабаева: Sofiemama, CC0, Wikimedia Commons.</p></div>
     <nav class="t t-nav" aria-label="Меню в подвале"><a href="#sklad">Склад и цены</a><a href="#kak">Как заказать</a><a href="#voprosy">Вопросы</a><a href="#zayavka">Заявка</a><a href="#top">Наверх</a></nav>
-    <div class="t t-time"><p>Петропавловск,<br>ул. Магжана Жумабаева, 120</p><p>Сейчас <span id="clock">—</span><br><span id="open-now">Пн–Сб 9:00–19:00</span></p></div>
+    <div class="t t-time"><p>Петропавловск,<br>ул. Магжана Жумабаева, 120<br><a class="map" href="https://2gis.kz/petropavlovsk/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9C%D0%B0%D0%B3%D0%B6%D0%B0%D0%BD%D0%B0%20%D0%96%D1%83%D0%BC%D0%B0%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%2C%20120" target="_blank" rel="noopener">Открыть в 2ГИС</a></p><p>Сейчас <span id="clock">—</span><br><span id="open-now">Пн–Сб 9:00–19:00</span></p></div>
     <div class="t t-mail"><a href="tel:+77000000000">+7 700 000-00-00</a><span>номер-заглушка</span></div>
     <div class="t t-word"><span>Артикул</span></div>
     <a class="t t-go" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%BF%D1%87%D0%B0%D1%81%D1%82%D1%8C." target="_blank" rel="noopener"><span>Написать в WhatsApp</span><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M8 40 40 8M16 8h24v24" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>

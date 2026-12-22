@@ -252,3 +252,36 @@ ul{padding:0;list-style:none}
   .foot-cols>.addr{grid-column:1/3}
   .foot-last{flex-direction:column;align-items:flex-start}
 }
+
+/* phone and tablet: the section links stay in the bar as a scrolling row */
+@media (max-width:1050px){
+  html{scroll-padding-top:132px}
+  .top-nav{display:flex;order:9;flex:1 0 100%;justify-content:flex-start;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
+  .top-nav::-webkit-scrollbar{display:none}
+  .top-nav a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 14px;background:var(--surface);white-space:nowrap}
+  .top-nav a::after{display:none}
+}
+a.map{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg)}
+.top-nav{display:none}
+.top-nav a{text-decoration:none;font-weight:800;clip-path:var(--chamfer)}
+@media (min-width:1051px){html{scroll-padding-top:80px}}
+@media (max-width:1050px){
+  .top{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:10px;padding-bottom:10px}
+  .top>span.top-side{display:none}
+  .wordmark{margin-right:auto}
+  .top-link{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .top-nav{display:flex}
+  .top-nav a{padding:0 22px}
+  .info nav{display:none}
+}
+.works-text h2{margin-bottom:16px}
+.works-note{margin-bottom:48px;color:var(--muted);max-width:52ch}
+.from{display:block;margin-top:6px;font-weight:800}
+
+/* the fade tells there is more to scroll */
+@media (max-width:1050px){.top-nav{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}
+@media (max-width:480px){.top-nav{gap:2px;padding-right:0;-webkit-mask-image:none;mask-image:none}.top-nav a{padding:0 11px;font-size:.875rem;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}}
+.top-nav a:focus-visible{outline:none;background:var(--ink);color:var(--bg);text-decoration:underline;text-underline-offset:4px}
+@media (min-width:761px){.works-shape{top:max(8vh,132px)}}
+@media (min-width:1051px){.works-shape{top:max(8vh,92px)}}

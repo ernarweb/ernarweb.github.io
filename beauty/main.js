@@ -20,8 +20,34 @@ function show(li) {
 }
 rows.forEach(li => {
   li.addEventListener('mouseenter', () => show(li));
-  li.addEventListener('focus', () => show(li));
+  li.addEventListener('focusin', () => show(li));
   li.addEventListener('click', () => show(li));
+});
+
+/* price list: "book" on a row picks that service in the ticket below */
+rows.forEach(li => {
+  const name = li.querySelector('span').textContent;
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'pick', textContent: 'Записаться' });
+  b.setAttribute('aria-label', 'Записаться: ' + name);
+  b.addEventListener('click', () => {
+    const all = [...document.querySelectorAll('#ticket input[name=s]')];
+    if (!all.length) return;
+    let inp = all.find(x => x.value === name);
+    if (!inp) {
+      const l = document.createElement('label');
+      inp = Object.assign(document.createElement('input'), { type: 'radio', name: 's', value: name });
+      inp.dataset.price = li.querySelector('b').textContent.replace(/\D/g, '');
+      inp.dataset.min = li.dataset.min;
+      const sp = document.createElement('span'); sp.textContent = name;
+      l.append(inp, sp);
+      all[0].closest('.chips').prepend(l);
+    }
+    inp.checked = true;
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+    inp.focus({ preventScroll: true });
+    inp.closest('label').scrollIntoView({ block: 'center' });
+  });
+  li.append(b);
 });
 
 /* booking ticket: real days for the next week, times limited by opening hours */

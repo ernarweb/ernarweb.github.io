@@ -9,6 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Ключ на 17 — автосервис в Петропавловске">
+<meta property="og:description" content="СТО «Ключ на 17» в Петропавловске: диагностика, ремонт, подготовка машины к морозам до −40. Смета в WhatsApp до начала работ. Демонстрационный сайт.">
+<meta property="og:url" content="https://ernarweb.github.io/sto/">
+<meta property="og:image" content="https://ernarweb.github.io/sto/cover.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <p style="margin:0;max-width:none;padding:8px 16px;background:#111014;color:#faf7f0;font:500 14px/1.4 system-ui,sans-serif;text-align:center">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html" style="color:#ff9a5c;white-space:nowrap">Заказать такой сайт</a></p>
@@ -17,6 +26,7 @@
   <span class="top-side">Петропавловск</span>
   <a class="wordmark" href="#top"><span class="nut" aria-hidden="true"></span>Ключ на 17</a>
   <a class="top-side top-link" href="tel:+77000000000">+7 700 000-00-00</a>
+  <nav class="top-nav" aria-label="Разделы"><a href="#uslugi">Что чиним</a><a href="#zima">К зиме</a><a href="#kak">Как работаем</a><a href="#zapis">Запись</a></nav>
 </header>
 
 <main id="top">
@@ -35,11 +45,11 @@
     </ul>
   </div>
   <figure class="hero-photo">
-    <img src="assets/lift.jpg" width="1200" height="800" alt="Обычный бокс автосервиса: внедорожник на подъёмнике, рядом легковая машина">
+    <img src="assets/lift.jpg" width="1200" height="800" fetchpriority="high" alt="Обычный бокс автосервиса: внедорожник на подъёмнике, рядом легковая машина">
   </figure>
   <div class="info">
     <p><b>Пн–Сб 9:00–20:00</b>Вс: выезд на запуск в мороз</p>
-    <p><b>ул. Жамбыла, 250</b>въезд со двора, синие ворота</p>
+    <p><b>ул. Жамбыла, 250</b>въезд со двора, синие ворота<br><a class="map" href="https://2gis.kz/petropavlovsk/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%96%D0%B0%D0%BC%D0%B1%D1%8B%D0%BB%D0%B0%2C%20250" target="_blank" rel="noopener">Открыть в 2ГИС</a></p>
     <p><b><a href="tel:+77000000000">+7 700 000-00-00</a></b>звонок или WhatsApp</p>
     <nav aria-label="Разделы"><a href="#uslugi">Что чиним</a><a href="#zima">К зиме</a><a href="#kak">Как работаем</a><a href="#zapis">Запись</a></nav>
   </div>
@@ -59,16 +69,17 @@
   </div>
   <div class="works-text">
     <h2 id="works-h" class="reveal">Что чиним</h2>
+    <p class="works-note reveal">Цены примерные, за работу без запчастей. Точную сумму пришлём в смете до ремонта.</p>
     <ul class="points" role="list">
-      <li data-k="engine" class="reveal"><h3>Двигатель и ГРМ</h3><p>Замена ремня и цепи, прокладок, помпы. Капитальный ремонт по договорённости.</p></li>
-      <li data-k="diag" class="reveal"><h3>Компьютерная диагностика</h3><p>Примерно 3 000–5 000 ₸. Считываем ошибки, смотрим датчики, объясняем простыми словами.</p></li>
-      <li data-k="lift" class="reveal"><h3>Ходовая</h3><p>Стойки, рычаги, сайлентблоки, шаровые. Проверка на подъёмнике за 20 минут.</p></li>
-      <li data-k="oil" class="reveal"><h3>Масло и фильтры</h3><p>Замена с работой примерно от 3 000 ₸. Масло можно привезти своё.</p></li>
-      <li data-k="brake" class="reveal"><h3>Тормоза</h3><p>Колодки, диски, суппорта, прокачка жидкости. Скрип и увод в сторону.</p></li>
-      <li data-k="battery" class="reveal"><h3>Электрика</h3><p>Стартер, генератор, проводка, свет. Ищем, куда уходит заряд за ночь.</p></li>
-      <li data-k="battery" class="reveal"><h3>Запуск в мороз</h3><p>Выезжаем по городу: отогрев, прикурить, довезти до бокса на тросе.</p></li>
-      <li data-k="engine" class="reveal"><h3>Подогреватели</h3><p>Ставим предпусковые подогреватели двигателя и автозапуск с телефона.</p></li>
-      <li data-k="wheel" class="reveal"><h3>Шины и хранение</h3><p>Шиномонтаж, балансировка, хранение колёс до весны в отапливаемом складе.</p></li>
+      <li data-k="engine" class="reveal"><h3>Двигатель и ГРМ</h3><b class="from">ремень ГРМ от 15 000 ₸</b><p>Замена ремня и цепи, прокладок, помпы. Капитальный ремонт по договорённости.</p></li>
+      <li data-k="diag" class="reveal"><h3>Компьютерная диагностика</h3><b class="from">от 3 000 ₸</b><p>Считываем ошибки, смотрим датчики, объясняем простыми словами.</p></li>
+      <li data-k="lift" class="reveal"><h3>Ходовая</h3><b class="from">замена стойки от 6 000 ₸</b><p>Стойки, рычаги, сайлентблоки, шаровые. Проверка на подъёмнике за 20 минут.</p></li>
+      <li data-k="oil" class="reveal"><h3>Масло и фильтры</h3><b class="from">замена от 3 000 ₸</b><p>Меняем масло в двигателе и коробке, все фильтры. Масло можно привезти своё.</p></li>
+      <li data-k="brake" class="reveal"><h3>Тормоза</h3><b class="from">замена колодок от 4 000 ₸</b><p>Колодки, диски, суппорта, прокачка жидкости. Скрип и увод в сторону.</p></li>
+      <li data-k="battery" class="reveal"><h3>Электрика</h3><b class="from">поиск неисправности от 4 000 ₸</b><p>Стартер, генератор, проводка, свет. Ищем, куда уходит заряд за ночь.</p></li>
+      <li data-k="battery" class="reveal"><h3>Запуск в мороз</h3><b class="from">выезд от 5 000 ₸</b><p>Выезжаем по городу: отогрев, прикурить, довезти до бокса на тросе.</p></li>
+      <li data-k="engine" class="reveal"><h3>Подогреватели</h3><b class="from">установка от 25 000 ₸</b><p>Ставим предпусковые подогреватели двигателя и автозапуск с телефона.</p></li>
+      <li data-k="wheel" class="reveal"><h3>Шины и хранение</h3><b class="from">шиномонтаж от 8 000 ₸</b><p>Шиномонтаж, балансировка, хранение колёс до весны в отапливаемом складе.</p></li>
     </ul>
   </div>
 </section>
@@ -146,7 +157,7 @@
     <div><p class="fh">Сервис</p><a href="#uslugi">Что чиним</a><a href="#zima">К зиме</a><a href="#kak">Как работаем</a></div>
     <div><p class="fh">Запись</p><a href="#zapis">Форма</a><a href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%A1%D0%A2%D0%9E." target="_blank" rel="noopener">WhatsApp</a><a href="tel:+77000000000">Позвонить</a></div>
     <div><p class="fh">Часы</p><p>Пн–Сб 9:00–20:00</p><p>Вс: только выезд на запуск</p></div>
-    <div class="addr"><p class="fh">Адрес</p><p>ул. Жамбыла, 250, Петропавловск</p><p><a href="tel:+77000000000">+7 700 000-00-00</a></p></div>
+    <div class="addr"><p class="fh">Адрес</p><p>ул. Жамбыла, 250, Петропавловск</p><a class="map" href="https://2gis.kz/petropavlovsk/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%96%D0%B0%D0%BC%D0%B1%D1%8B%D0%BB%D0%B0%2C%20250" target="_blank" rel="noopener">Открыть в 2ГИС</a><p><a href="tel:+77000000000">+7 700 000-00-00</a></p></div>
   </div>
   <div class="foot-last">
     <p>Демонстрационный сайт. «Ключ на 17» — вымышленное СТО: название, адрес и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash: Erik Mclean, Point3D Commercial Imaging, Jimmy Nilsson Masth, Dextar Studio, Wenhao Wang, Wesley Tingey. Мост через Есиль: PlainVector, CC0, Wikimedia Commons.</p>

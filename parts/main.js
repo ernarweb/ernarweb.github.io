@@ -58,6 +58,10 @@ if(q&&out&&cnt){
 const pl=document.getElementById('picked');
 function renderPicked(){
   if(!pl)return;
+  const n=picked.size,num=document.getElementById('pick-n'),go=document.getElementById('go-req');
+  if(n){const nf=document.getElementById('need');if(nf)nf.setCustomValidity('')}
+  if(num)num.textContent=n?`\u00a0(${n})`:'';
+  if(go)go.innerHTML=n?`<a class="btn" href="#zayavka">Оформить заявку: ${n}</a>`:'';
   pl.innerHTML='';
   if(!picked.size){pl.innerHTML='<li class="empty">Добавьте детали из поиска выше или просто опишите, что нужно.</li>';return}
   picked.forEach(r=>{
