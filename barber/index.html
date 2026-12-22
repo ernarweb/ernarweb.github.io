@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вихор, барбершоп в Петропавловске</title>
+<meta name="description" content="Барбершоп «Вихор» в Петропавловске: мужские и детские стрижки, борода. Цены, выбор барбера и запись через WhatsApp. Демонстрационный сайт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Вихор, барбершоп в Петропавловске">
+<meta property="og:description" content="Цены, выбор барбера, номер насадки и запись через WhatsApp. Демонстрационный сайт.">
+<meta property="og:url" content="https://ernarweb.github.io/barber/">
+<meta property="og:image" content="https://ernarweb.github.io/barber/cover.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<p class="demo">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html">Заказать такой сайт</a></p>
+<header class="bar">
+  <a class="wordmark" href="#top">Вихор</a>
+  <nav aria-label="Разделы">
+    <a href="#ceny">Цены</a>
+    <a href="#nomer">Какой номер</a>
+    <a href="#raboty">Стрижки</a>
+    <a href="#kontakty">Контакты</a>
+  </nav>
+  <a class="btn btn-small" href="#zapis">Записаться</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-text">
+    <h1 id="h1">Барбершоп «Вихор»</h1>
+    <p class="lead">Мужские и детские стрижки, борода на Букетова. Под троечку или под ножницы, решаем вместе у зеркала.</p>
+    <div class="actions">
+      <a class="btn" href="#zapis">Выбрать время</a>
+      <a class="link" href="tel:+77000000000">+7 700 000-00-00</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Стрижка</dt><dd>4 000 ₸</dd></div>
+      <div><dt>По времени</dt><dd>45 минут</dd></div>
+      <div><dt>Открыты</dt><dd>10:00–21:00, каждый день</dd></div>
+    </dl>
+  </div>
+  <figure class="hero-photo"><img src="assets/hero.jpg" srcset="assets/hero-m.jpg 800w, assets/hero.jpg 1300w" sizes="(max-width:900px) 100vw, 50vw" width="1300" height="1500" alt="Барбер ведёт машинкой по линии виска, клиент в полосатой накидке" fetchpriority="high"></figure>
+</section>
+
+<section class="prices" id="ceny" aria-labelledby="ceny-h">
+  <div class="prices-head">
+    <h2 id="ceny-h" class="reveal">Цены</h2>
+    <p class="reveal">Мытьё головы и укладка входят в любую стрижку. Цена одна у всех барберов.</p>
+  </div>
+  <ul class="list" role="list">
+    <li data-min="45" data-price="4000"><b>Мужская стрижка</b><span>45 минут</span><strong>4 000 ₸</strong></li>
+    <li data-min="25" data-price="2500"><b>Под машинку</b><span>25 минут, одна насадка</span><strong>2 500 ₸</strong></li>
+    <li data-min="30" data-price="3000"><b>Борода</b><span>30 минут, контур бритвой</span><strong>3 000 ₸</strong></li>
+    <li data-min="75" data-price="6000"><b>Стрижка и борода</b><span>1 час 15 минут</span><strong>6 000 ₸</strong></li>
+    <li data-min="40" data-price="3000"><b>Детская стрижка</b><span>40 минут, до 12 лет</span><strong>3 000 ₸</strong></li>
+    <li data-min="90" data-price="6500"><b>Отец и сын</b><span>1,5 часа, подряд</span><strong>6 500 ₸</strong></li>
+  </ul>
+</section>
+
+<section class="num" id="nomer" aria-labelledby="nomer-h">
+  <figure class="num-photo"><img src="assets/guards.jpg" width="1000" height="1200" alt="Машинки и насадки разной длины на деревянном столе" loading="lazy"></figure>
+  <div class="num-body">
+    <h2 id="nomer-h" class="reveal">Какой номер по бокам?</h2>
+    <p class="reveal">Номер насадки — это длина волос после машинки. Выберите, и барбер увидит его в заявке.</p>
+    <fieldset class="guards">
+      <legend class="sr">Номер насадки</legend>
+      <label><input type="radio" name="g" value="0"><span>0</span></label>
+      <label><input type="radio" name="g" value="1"><span>1</span></label>
+      <label><input type="radio" name="g" value="2"><span>2</span></label>
+      <label><input type="radio" name="g" value="3" checked><span>3</span></label>
+      <label><input type="radio" name="g" value="4"><span>4</span></label>
+    </fieldset>
+    <div class="hair" id="hair" aria-hidden="true"></div>
+    <div class="num-out" aria-live="polite">
+      <p class="mm" id="mm">10 мм</p>
+      <p id="g-text">Та самая троечка. Аккуратно и не слишком коротко.</p>
+      <p id="g-grow">Через две недели будет около 15 мм.</p>
+    </div>
+    <a class="btn btn-red" id="g-go" href="#zapis">Записаться с номером 3</a>
+  </div>
+</section>
+
+<section class="works" id="raboty" aria-labelledby="raboty-h">
+  <h2 id="raboty-h" class="reveal">Что попросить у барбера</h2>
+  <div class="mosaic">
+    <figure class="a"><img src="assets/w-fade.jpg" width="1200" height="900" alt="Плавный переход от виска к макушке, барбер работает машинкой" loading="lazy"><figcaption><b>Фейд</b> Переход от нуля к длине. Обновлять раз в две-три недели.</figcaption></figure>
+    <figure class="b"><img src="assets/w-crop.jpg" width="900" height="1100" alt="Текстурная стрижка с короткими висками, вид сбоку" loading="lazy"><figcaption><b>Кроп</b> Короткие бока, текстура сверху. После шапки поправил рукой, и готово.</figcaption></figure>
+    <figure class="c"><img src="assets/w-long.jpg" width="900" height="1100" alt="Удлинённая стрижка с объёмом на затылке" loading="lazy"><figcaption><b>Удлинённая</b> Только ножницы. Держит форму месяц и дольше.</figcaption></figure>
+    <figure class="d"><img src="assets/w-beard.jpg" width="900" height="1100" alt="Барбер подравнивает бороду ножницами" loading="lazy"><figcaption><b>Борода</b> Длина ножницами, контур опасной бритвой.</figcaption></figure>
+  </div>
+</section>
+
+<section class="book" id="zapis" aria-labelledby="zapis-h">
+  <form id="form" action="https://wa.me/77000000000" method="get" target="_blank" rel="noopener">
+    <h2 id="zapis-h">Запись</h2>
+    <div class="fields">
+      <fieldset><legend>Что делаем</legend><div class="chips" id="svc"></div></fieldset>
+      <fieldset><legend>Барбер</legend><div class="chips">
+        <label><input type="radio" name="b" value="любой барбер" checked><span>Любой</span></label>
+        <label><input type="radio" name="b" value="барбер Тимур"><span>Тимур</span></label>
+        <label><input type="radio" name="b" value="барбер Данияр"><span>Данияр</span></label>
+        <label><input type="radio" name="b" value="барбер Артём"><span>Артём</span></label>
+      </div></fieldset>
+      <fieldset><legend>День</legend><div class="chips" id="days"></div></fieldset>
+      <fieldset><legend>Время</legend><div class="chips" id="times"></div></fieldset>
+    </div>
+    <div class="total">
+      <p class="sum"><span id="sum">4 000</span> ₸</p>
+      <p id="recap" aria-live="polite">Мужская стрижка</p>
+      <button class="btn btn-red" type="submit">Отправить в WhatsApp</button>
+      <p>Ответим и подтвердим время. Оплата после стрижки, картой или наличными.</p>
+    </div>
+    <input type="hidden" name="text" id="wa" value="Здравствуйте! Хочу записаться в «Вихор».">
+  </form>
+</section>
+
+<section class="visit" id="kontakty" aria-labelledby="visit-h">
+  <figure><img src="assets/hall.jpg" width="1500" height="1000" alt="Кресло барбера перед кирпичной стеной и зеркалами" loading="lazy"></figure>
+  <div class="visit-text">
+    <h2 id="visit-h" class="reveal">Как найти</h2>
+    <p>ул. Букетова, 33, первый этаж. Вход с улицы, парковка во дворе.</p>
+    <p>Каждый день с 10:00 до 21:00. Последняя запись зависит от услуги: стрижку успеем начать в 20:00.</p>
+    <p><a class="under" href="https://2gis.kz/petropavlovsk/search/%D0%91%D1%83%D0%BA%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%2033" target="_blank" rel="noopener">Открыть в 2ГИС</a> <a class="under" href="tel:+77000000000">+7 700 000-00-00</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">Вихор</p>
+  <p class="legal">Демонстрационный сайт. «Вихор» — вымышленный барбершоп: название, адрес, имена и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash, авторы: @mitchorr, @agustinfernandez, @demoya, @langanisstudio, @lleminhtoan, @mrshave, @onatecan.</p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
