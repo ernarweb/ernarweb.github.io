@@ -18,7 +18,8 @@ legend{padding:0;margin-bottom:10px;font-weight:600}
 .btn:active{transform:scale(.97)}
 .btn-small{min-height:46px;padding:0 20px;font-size:1rem}
 .link{display:inline-flex;align-items:center;min-height:46px;font-weight:600;text-decoration:none}
-.link:hover,.under:hover{text-decoration-thickness:3px}
+.link:hover{text-decoration:underline;text-underline-offset:5px}
+.under:hover{text-decoration-thickness:3px}
 .under{display:inline-flex;align-items:center;min-height:46px;margin-right:24px;font-weight:600;text-underline-offset:5px}
 
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:10px var(--m);background:var(--bg)}
@@ -27,11 +28,11 @@ legend{padding:0;margin-bottom:10px;font-weight:600}
 .bar nav a{display:inline-flex;align-items:center;min-height:46px;font-size:1rem;font-weight:600;text-decoration:none}
 .bar nav a:hover{color:var(--red)}
 
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 104px);background:var(--blue);color:var(--blue-ink)}
+.hero{overflow-x:clip;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 104px);background:var(--blue);color:var(--blue-ink)}
 .hero-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px;padding:48px var(--m)}
 .hero h1{font-size:clamp(4rem,10.4vw,11rem);line-height:.84}
 .hero .lead{max-width:36ch;font-size:clamp(1.1875rem,1.6vw,1.5rem);line-height:1.4}
-.hero :focus-visible,.num :focus-visible{outline-color:#fff}
+.demo :focus-visible,.hero :focus-visible,.num :focus-visible,.list li:hover .pick:focus-visible{outline-color:#fff}
 .actions{display:flex;flex-wrap:wrap;gap:12px 28px}
 .facts{display:flex;flex-wrap:wrap;gap:16px 40px}
 .facts dd{font-weight:600}
@@ -90,6 +91,7 @@ legend{padding:0;margin-bottom:10px;font-weight:600}
 .chips input:disabled+span{text-decoration:line-through;opacity:.45}
 .total{display:grid;gap:16px;align-content:end}
 .sum{font:800 clamp(4rem,7vw,6.5rem)/.85 var(--display);white-space:nowrap}
+.hint:not(:empty){margin-top:10px}
 #recap{min-height:4.5em;font-weight:600}
 
 .visit{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center;padding:0 var(--m) 140px}
@@ -128,3 +130,5 @@ legend{padding:0;margin-bottom:10px;font-weight:600}
   .visit{grid-template-columns:1fr;gap:28px;padding:0 16px 88px}
 }
 @media (max-width:360px){.wordmark{display:inline-flex;align-items:center;min-height:46px;font-size:1.9rem}.btn-small{padding:0 14px}}
+@media (max-width:420px){.bar nav a{padding:0 7px}.bar nav{gap:2px}}
+@media (max-width:345px){.bar nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
