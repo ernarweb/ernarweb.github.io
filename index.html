@@ -2,328 +2,228 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ернар | Сайты для бизнеса в Петропавловске</title>
-  <meta name="description" content="Сайты для бизнеса в Петропавловске. Визитка от 20 000 ₸ за неделю, домен отдельно. Сначала макет, потом оплата. Посмотрите 11 примеров сайтов.">
+  <meta name="description" content="Посмотрите свой сайт до оплаты. Делаю сайты для бизнеса в Петропавловске. Простая визитка от 20 000 ₸ за неделю, домен отдельно. Примерьте своё название на 11 сайтах.">
   <link rel="canonical" href="https://ernarweb.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Ернар | Сайты для бизнеса в Петропавловске">
-  <meta property="og:description" content="Сайты для бизнеса в Петропавловске. Визитка от 20 000 ₸ за неделю, домен отдельно. Сначала макет, потом оплата. Посмотрите 11 примеров сайтов.">
+  <meta property="og:description" content="Посмотрите свой сайт до оплаты. Делаю сайты для бизнеса в Петропавловске. Простая визитка от 20 000 ₸ за неделю, домен отдельно. Примерьте своё название на 11 сайтах.">
   <meta property="og:url" content="https://ernarweb.github.io/">
-  <meta property="og:image" content="https://ernarweb.github.io/og.jpg">
-  <meta property="og:image:alt" content="Фен, шест барбера, гаечный ключ, тормозной диск, тюльпаны, зуб, шкаф и смартфон">
+  <meta property="og:image" content="https://ernarweb.github.io/og.jpg?v=f2d9074a">
+  <meta property="og:image:alt" content="Посмотрите свой сайт до оплаты: телефон с сайтом салона красоты, рядом фен и расчёска">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#0b4f4e">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/posters/group.webp" imagesrcset="assets/m/group.webp 1000w, assets/posters/group.webp 1600w" imagesizes="(max-width: 767px) 330px, 52vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/scena/beauty.webp" imagesrcset="assets/scena/m/beauty.webp 1140w, assets/scena/beauty.webp 1500w" imagesizes="(min-width: 900px) min(50.667vw, 739px), min(162.556vw, 718px)" fetchpriority="high">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M7 17h12a6 6 0 1 0-1.8 4.300' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3Ccircle cx='25' cy='23' r='2.600' fill='%23ff702d'/%3E%3C/svg%3E">
-  <script>
-    // Establish the document geometry before native fragment/history scrolling.
-    // A WebView can resize even its "small" and "large" viewports with its bars.
-    window.pageLayout = (() => {
-      const root = document.documentElement;
-      // A laptop with a touch screen keeps the ordinary desktop behaviour.
-      const touch = matchMedia('(pointer: coarse)').matches ||
-        (navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches);
-      const axis = () => Math.abs(screen.orientation?.angle ?? window.orientation ?? 0) % 180;
-      let saved;
-      try { saved = history.state?.ernarLayout; } catch {}
-      const layout = { touch, axis, apply, remember, saved };
-      function remember(position) {
-        if (!touch) return;
-        const { width, height, orientation } = layout;
-        try {
-          history.replaceState({ ...history.state, ernarLayout: { width, height, orientation, position } }, '');
-        } catch {} // Some embedded browsers block history writes.
-      }
-      function apply(height = innerHeight) {
-        const width = innerWidth;
-        // A view that is still hidden can report no height at all.
-        if (touch && height < 200) height = Math.round(Math.min(width * 1.7, 900));
-        const wide = width >= 960 || (width >= 700 && width > height);
-        Object.assign(layout, { width, height, wide, orientation: axis() });
-        root.classList.toggle('narrow', !wide);
-        root.classList.toggle('compact', width <= 579 && height <= 680);
-        root.classList.toggle('short-wide', height <= 560 && width > height);
-        if (!touch) return;
-        root.style.setProperty('--screen', height + 'px');
-        // Freeze safe-area padding as well, including on edge-to-edge WebViews.
-        root.style.paddingBlock = 'env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px)';
-        const style = getComputedStyle(root);
-        root.style.setProperty('--safe-top', style.paddingTop);
-        root.style.setProperty('--safe-bottom', style.paddingBottom);
-        root.style.paddingBlock = '';
-        remember();
-      }
-      apply(touch && saved?.width === innerWidth && saved.orientation === axis() && saved.height || innerHeight);
-      return layout;
-    })();
-  </script>
-  <link rel="stylesheet" href="style.css?v=4cfab10a">
-  <noscript><style>.group-poster { display: none; }</style></noscript>
-  <script type="module" src="assets/js/main.js?v=fb81dc74"></script>
+  <link rel="stylesheet" href="style.css?v=fff0fd86">
+  <noscript><style>.phone > .scene, .button.floating { display: none; }</style></noscript>
+  <script type="module" src="app.js?v=62885527"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M3 12l9 9 9-9"/></symbol>
-    <symbol id="list" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
-    <symbol id="rotate" viewBox="0 0 32 24"><path d="M10 17c-4-1-8-3-8-6 0-4 6-7 14-7s14 3 14 7-6 7-14 7m5-5-5 5 5 5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
   </svg>
-  <canvas id="scene" aria-hidden="true"></canvas>
   <main>
-    <div class="hero">
-      <header>
-        <a class="wordmark" href="#top" aria-label="ernar.web">ernar<span>.</span>web</a>
-        <nav aria-label="По странице">
-          <a class="process-link" href="#work">Как работаю</a>
-          <a class="directory-link" href="#beauty">Все примеры<svg aria-hidden="true"><use href="#list"/></svg></a>
-        </nav>
-      </header>
-      <div class="intro">
-        <h1>Сайты для бизнеса<br> в Петропавловске</h1>
-        <p>Визитка <strong>от 20 000 ₸</strong> за неделю.</p>
-        <p class="terms">Сначала макет, потом оплата.</p>
-        <p class="note">Домен оплачивается отдельно.</p>
-      </div>
-      <div class="pile">
-        <div class="still">
-          <img class="group-poster" src="assets/posters/group.webp" srcset="assets/m/group.webp 1000w, assets/posters/group.webp 1600w" sizes="(max-width: 767px) 330px, 52vw" width="1600" height="1200"
-            alt="Фен, шест барбера, ключ, тормозной диск, тюльпаны, зуб, шкаф и смартфон" fetchpriority="high">
-        </div>
-        <noscript><a href="#beauty"><object data="assets/posters/group.webp" type="image/webp" aria-label="Посмотреть примеры сайтов"><picture><source media="(max-width: 767px)" srcset="assets/m/phone-beauty.webp" width="780" height="976"><img src="assets/cover-beauty.jpg" alt="Посмотреть примеры сайтов" width="1440" height="900"></picture></object></a></noscript>
-      </div>
-      <div class="hero-actions">
-        <a class="action contact" href="https://ig.me/m/ernar.web">Написать в Instagram<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="browse" href="#beauty">Смотреть сайты<svg aria-hidden="true"><use href="#down"/></svg></a>
-      </div>
-    </div>
-
-    <!-- Один раздел = один пример. id задаёт имена GLB и WebP и используется в меню.
-         pose: поворот XYZ в градусах и размер в % на телефоне, затем то же на ПК.
-         pile: центр XY в % кадра, размер в % базовой высоты, наклон Z в градусах, глубина. -->
-    <section tabindex="-1" class="chapter" id="beauty" style="--field:#0b4f4e" aria-labelledby="beauty-name"
-      data-object="фен" data-pose="8 -23 -16 91 12 -29 -18 88" data-pile="45 43 48 -12 3">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-beauty.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-beauty.jpg" srcset="assets/m/cover-beauty.webp 960w, assets/cover-beauty.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран сайта салона «Бирюза»">
-          </picture>
-        </div>
-        <div class="copy">
-          <h2 id="beauty-name">Салон красоты <span>«Бирюза»</span></h2>
-          <p>Клиент выбирает услугу, день и время для записи в WhatsApp.</p>
-          <a class="action" href="beauty/" aria-labelledby="beauty-go beauty-name"><span id="beauty-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section tabindex="-1" class="chapter" id="barber" style="--field:#143552" aria-labelledby="barber-name"
-      data-object="шест барбера" data-pose="7 16 12 90 9 21 14 91" data-pile="17 39 61 24 0">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-barber.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-barber.jpg" srcset="assets/m/cover-barber.webp 960w, assets/cover-barber.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран барбершопа «Вихор»">
-          </picture>
-        </div>
-        <div class="copy">
-          <h2 id="barber-name">Барбершоп <span>«Вихор»</span></h2>
-          <p>Можно выбрать барбера и узнать, какую длину волос оставит насадка.</p>
-          <a class="action" href="barber/" aria-labelledby="barber-go barber-name"><span id="barber-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section tabindex="-1" class="chapter" id="sto" style="--field:#133621" aria-labelledby="sto-name"
-      data-object="ключ с гайкой" data-pose="8 -12 -32 94 12 -16 -38 93" data-pile="28 70 60 -17 2">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-sto.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-sto.jpg" srcset="assets/m/cover-sto.webp 960w, assets/cover-sto.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран автосервиса «Ключ на 17»">
-          </picture>
-        </div>
-        <div class="copy">
-          <h2 id="sto-name">СТО <span>«Ключ на 17»</span></h2>
-          <p>Выберите класс машины, чтобы узнать цену подготовки к морозам.</p>
-          <a class="action" href="sto/" aria-labelledby="sto-go sto-name"><span id="sto-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <section class="hero tone" data-theme="beauty" aria-labelledby="headline">
+      <div class="wrap">
+        <header>
+          <a class="brand" href="#top" aria-label="ernar.web">ernar<span>.</span>web</a>
+          <nav aria-label="По странице">
+            <a href="#primery">Примеры</a>
+            <a class="desktop" href="#cena">Цена</a>
+            <a class="desktop" href="#kak">Как работаю</a>
+          </nav>
+          <a class="button primary desktop" href="https://ig.me/m/ernar.web">Написать в&nbsp;Instagram <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </header>
+        <div class="intro split">
+          <div class="pitch">
+            <h1 id="headline" data-enter>Посмотрите свой<br>сайт до&nbsp;оплаты</h1>
+            <p class="lead" data-enter>Делаю сайты для&nbsp;бизнеса в&nbsp;Петропавловске. Простая визитка от&nbsp;20&nbsp;000&nbsp;₸ за&nbsp;неделю, домен отдельно.</p>
+            <div class="controls" data-enter>
+              <div class="fields">
+                <div class="choice">
+                  <span aria-hidden="true" id="choice-text">Салон красоты</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+                  <select id="sector" aria-label="Чем вы занимаетесь" autocomplete="off">
+                    <option value="beauty">Салон красоты</option>
+                    <option value="barber">Барбершоп</option>
+                    <option value="sto">СТО</option>
+                    <option value="parts">Автозапчасти</option>
+                    <option value="flowers">Цветы</option>
+                    <option value="dental">Стоматология</option>
+                    <option value="mebel">Мебель на&nbsp;заказ</option>
+                    <option value="remont">Ремонт техники</option>
+                    <option value="tancy">Студия танцев</option>
+                    <option value="deti">Детский центр</option>
+                    <option value="otdelka">Потолки и&nbsp;ремонт</option>
+                    <option value="other">Другое</option>
+                  </select>
+                </div>
+                <div class="name-field">
+                  <input id="business" type="text" aria-label="Название вашего бизнеса" aria-describedby="design-note" placeholder="Ваше название" autocomplete="off" enterkeyhint="done" spellcheck="false">
+                  <button id="clear" aria-label="Очистить название" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+                  </button>
+                </div>
+              </div>
+              <p id="design-note" hidden>Это пример. Такой сайт дороже простой визитки.</p>
+              <p id="other" hidden>Напишите, чем занимаетесь. Сделаю макет для&nbsp;вашего дела.</p>
+              <a class="button primary desktop" href="https://ig.me/m/ernar.web">Написать в&nbsp;Instagram <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </div>
+          <div class="preview" data-enter>
+            <a class="phone" href="beauty/" aria-label="Открыть этот пример">
+              <div class="screen">
+                <img src="assets/ekran/beauty.webp" alt="" width="780" height="1666" fetchpriority="high">
+              </div>
+              <img class="scene" src="assets/scena/beauty.webp" srcset="assets/scena/m/beauty.webp 1140w, assets/scena/beauty.webp 1500w" sizes="(min-width: 900px) min(50.667vw, 739px), min(162.556vw, 718px)" alt="" width="1500" height="1895" fetchpriority="high">
+              <noscript><img class="scene" src="assets/scena/beauty.webp" alt="" width="1500" height="1895"></noscript>
+            </a>
+            <div class="preview-actions">
+              <a class="button solid" id="open" href="beauty/"><span>Открыть этот пример</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+              <button class="button plain" id="share" hidden>
+                <svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Скопировать ссылку</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section tabindex="-1" class="chapter" id="parts" style="--field:#456f3a" aria-labelledby="parts-name"
-      data-object="тормозной диск" data-pose="12 28 -12 86 14 34 -16 86" data-pile="75 69 49 -12 1">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-parts.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-parts.jpg" srcset="assets/m/cover-parts.webp 960w, assets/cover-parts.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран магазина запчастей «Артикул»">
-          </picture>
+    <section id="primery" class="tone section" data-theme="mebel" aria-labelledby="examples-title">
+      <div class="wrap examples">
+        <h2 class="long" id="examples-title" data-enter>Клиент сам посчитает <br>и&nbsp;запишется</h2>
+        <div class="picker" role="group" aria-label="Примеры по нишам" data-enter></div>
+        <div class="rail" data-enter>
+          <article data-id="mebel">
+            <h3>Мебель на&nbsp;заказ</h3>
+            <p>Меняет размеры шкафа и&nbsp;сразу видит чертёж и&nbsp;цену</p>
+            <a href="mebel/">Открыть пример</a>
+          </article>
+          <article data-id="dental">
+            <h3>Стоматология</h3>
+            <p>Показывает на&nbsp;схеме, какой зуб болит</p>
+            <a href="dental/">Открыть пример</a>
+          </article>
+          <article data-id="otdelka">
+            <h3>Потолки и&nbsp;ремонт</h3>
+            <p>Вводит размеры комнаты, ставит светильники и&nbsp;видит цену</p>
+            <a href="otdelka/">Открыть пример</a>
+          </article>
+          <article data-id="beauty">
+            <h3>Салон красоты</h3>
+            <p>Выбирает услугу, день и&nbsp;время, а&nbsp;вам приходит готовое сообщение</p>
+            <a href="beauty/">Открыть пример</a>
+          </article>
+          <article data-id="sto">
+            <h3>СТО</h3>
+            <p>Выбирает класс машины и&nbsp;видит цену подготовки к&nbsp;морозам</p>
+            <a href="sto/">Открыть пример</a>
+          </article>
+          <article data-id="flowers">
+            <h3>Цветы</h3>
+            <p>Видит, какая упаковка нужна букету при&nbsp;погоде на&nbsp;улице</p>
+            <a href="flowers/">Открыть пример</a>
+          </article>
+          <article data-id="remont">
+            <h3>Ремонт техники</h3>
+            <p>Выбирает поломку и&nbsp;узнаёт срок и&nbsp;цену</p>
+            <a href="remont/">Открыть пример</a>
+          </article>
+          <article data-id="barber">
+            <h3>Барбершоп</h3>
+            <p>Выбирает барбера и&nbsp;видит, какую длину оставит насадка</p>
+            <a href="barber/">Открыть пример</a>
+          </article>
+          <article data-id="tancy">
+            <h3>Студия танцев</h3>
+            <p>Смотрит расписание на&nbsp;неделю и&nbsp;записывается</p>
+            <a href="tancy/">Открыть пример</a>
+          </article>
+          <article data-id="deti">
+            <h3>Детский центр</h3>
+            <p>Находит группу по&nbsp;возрасту и&nbsp;времени</p>
+            <a href="deti/">Открыть пример</a>
+          </article>
+          <article data-id="parts">
+            <h3>Автозапчасти</h3>
+            <p>Проверяет, есть ли деталь, или оставляет заявку по&nbsp;VIN</p>
+            <a href="parts/">Открыть пример</a>
+          </article>
         </div>
-        <div class="copy">
-          <h2 id="parts-name">Автозапчасти <span>«Артикул»</span></h2>
-          <p>Покупатель проверяет наличие детали или оставляет заявку на подбор по VIN.</p>
-          <a class="action" href="parts/" aria-labelledby="parts-go parts-name"><span id="parts-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
+        <p class="note">Такие сайты с&nbsp;калькулятором или записью дороже простой визитки. Цену назову до&nbsp;начала работы. Бренды в&nbsp;примерах вымышленные.</p>
       </div>
     </section>
 
-    <section tabindex="-1" class="chapter" id="flowers" style="--field:#7d0c14" aria-labelledby="flowers-name"
-      data-object="букет" data-pose="9 -14 -10 91 12 -19 -13 92" data-pile="64 30 51 -20 -1">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-flowers.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-flowers.jpg" srcset="assets/m/cover-flowers.webp 960w, assets/cover-flowers.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран цветочной мастерской «Полынь»">
-          </picture>
+    <section id="cena" class="section" aria-labelledby="price-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="price-title" data-enter>Визитка&nbsp;от <span>20&nbsp;000&nbsp;₸</span></h2>
+          <div class="details" data-enter>
+            <h3>Что внутри</h3>
+            <ul>
+              <li>Одна страница, удобная с&nbsp;телефона</li>
+              <li>Услуги с&nbsp;ценами, фото, часы работы</li>
+              <li>Адрес со&nbsp;ссылкой на&nbsp;2ГИС</li>
+              <li>Кнопки «Позвонить» и&nbsp;«Написать в&nbsp;WhatsApp»</li>
+            </ul>
+            <p>Готова примерно через неделю после того, как пришлёте тексты и&nbsp;фото. Домен оплачивается отдельно.</p>
+            <p>Калькулятор, каталог или запись считаю отдельно. Цену назову до&nbsp;начала работы.</p>
+            <a class="button solid see" href="vizitka/">Посмотреть такую визитку <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
         </div>
-        <div class="copy">
-          <h2 id="flowers-name">Цветы <span>«Полынь»</span></h2>
-          <p>Сайт подбирает упаковку для букета по температуре на улице.</p>
-          <a class="action" href="flowers/" aria-labelledby="flowers-go flowers-name"><span id="flowers-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
+        <a class="sample" href="vizitka/" tabindex="-1" aria-hidden="true" data-enter>
+          <img src="assets/vizitka.webp" width="780" height="1200" loading="lazy" alt="" onerror="this.hidden = true">
+        </a>
       </div>
     </section>
 
-    <section tabindex="-1" class="chapter chapter-light" id="dental" style="--field:#dfe9e4" aria-labelledby="dental-name"
-      data-object="зуб" data-pose="14 24 12 80 18 30 14 79" data-pile="51 80 33 -12 4">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-dental.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-dental.jpg" srcset="assets/m/cover-dental.webp 960w, assets/cover-dental.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран клиники «Эмаль»">
-          </picture>
+    <section id="kak" class="section" aria-labelledby="process-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="process-title" data-enter>Не&nbsp;понравится,<br>не&nbsp;платите</h2>
+          <div class="steps" data-enter>
+            <ol role="list">
+              <li>Вы рассказываете о&nbsp;бизнесе: услуги, цены, фото, адрес.</li>
+              <li>Я&nbsp;показываю макет, как сайт будет выглядеть на&nbsp;телефоне.</li>
+              <li>Нравится, вношу правки, вы платите, и&nbsp;я публикую сайт.</li>
+            </ol>
+            <p>Не&nbsp;понравился макет, вы ничего не&nbsp;должны.</p>
+          </div>
         </div>
-        <div class="copy">
-          <h2 id="dental-name">Стоматология <span>«Эмаль»</span></h2>
-          <p>Пациент отмечает на схеме, какой зуб болит, и его номер попадает в заявку.</p>
-          <a class="action" href="dental/" aria-labelledby="dental-go dental-name"><span id="dental-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
+        <img class="model" src="assets/maket.webp" width="900" height="900" loading="lazy" alt="" data-enter>
       </div>
     </section>
 
-    <section tabindex="-1" class="chapter" id="mebel" style="--field:#914727" aria-labelledby="mebel-name"
-      data-object="шкаф" data-pose="8 -17 0 78 10 -22 0 76" data-pile="37 27 42 8 -2">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-mebel.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-mebel.jpg" srcset="assets/m/cover-mebel.webp 960w, assets/cover-mebel.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран мебельной мастерской «Верстак»">
-          </picture>
+    <section id="napisat" class="section" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2 id="contact-title" data-enter>Напишите, и&nbsp;я<br>сделаю макет</h2>
+            <p class="lead" data-enter>Меня зовут Ернар. Я&nbsp;сам делаю сайты и&nbsp;сам отвечаю в&nbsp;Instagram.</p>
+          </div>
+          <div class="reply" data-enter>
+            <p id="message">Здравствуйте, Ернар! У&nbsp;меня салон красоты. Хочу посмотреть макет сайта.</p>
+            <button class="button plain" id="copy-message" hidden>
+              <svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Скопировать текст</span>
+            </button>
+            <a class="button primary" href="https://ig.me/m/ernar.web">Написать в&nbsp;Instagram <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
         </div>
-        <div class="copy">
-          <h2 id="mebel-name">Мебель на заказ <span>«Верстак»</span></h2>
-          <p>Меняете размеры кухни или шкафа и сразу видите новый чертёж и цену.</p>
-          <a class="action" href="mebel/" aria-labelledby="mebel-go mebel-name"><span id="mebel-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
+        <footer>
+          <a class="brand" href="#top" aria-label="ernar.web">ernar<span>.</span>web</a>
+          <a href="#top">Наверх <svg aria-hidden="true"><use href="#up"/></svg></a>
+        </footer>
       </div>
-    </section>
-
-    <section tabindex="-1" class="chapter" id="remont" style="--field:#1747ea" aria-labelledby="remont-name"
-      data-object="смартфон" data-pose="17 38 -15 81 22 45 -19 83" data-pile="84 32 39 -17 2">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-remont.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-remont.jpg" srcset="assets/m/cover-remont.webp 960w, assets/cover-remont.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран сервиса «Отвёртка»">
-          </picture>
-        </div>
-        <div class="copy">
-          <h2 id="remont-name">Ремонт техники <span>«Отвёртка»</span></h2>
-          <p>Выберите устройство и поломку, чтобы узнать срок и цену ремонта с деталью.</p>
-          <a class="action" href="remont/" aria-labelledby="remont-go remont-name"><span id="remont-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section tabindex="-1" class="chapter chapter-light" id="tancy" style="--field:#ffbdd6" aria-labelledby="tancy-name"
-      data-object="восьмёрка с зеркальным шаром" data-pose="8 -18 8 88 10 -24 10 86">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-tancy.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-tancy.jpg" srcset="assets/m/cover-tancy.webp 960w, assets/cover-tancy.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран студии танцев «Счёт восемь»">
-          </picture>
-        </div>
-        <div class="copy">
-          <h2 id="tancy-name">Студия танцев <span>«Счёт восемь»</span></h2>
-          <p>Клиент смотрит расписание на неделю и записывается на занятие.</p>
-          <a class="action" href="tancy/" aria-labelledby="tancy-go tancy-name"><span id="tancy-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section tabindex="-1" class="chapter chapter-light" id="deti" style="--field:#aee0ff" aria-labelledby="deti-name"
-      data-object="кубики с буквами" data-pose="12 -20 0 84 14 -24 0 82">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-deti.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-deti.jpg" srcset="assets/m/cover-deti.webp 960w, assets/cover-deti.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран детского центра «Кубарем»">
-          </picture>
-        </div>
-        <div class="copy">
-          <h2 id="deti-name">Детский центр <span>«Кубарем»</span></h2>
-          <p>Сайт подбирает группы по возрасту и времени занятий.</p>
-          <a class="action" href="deti/" aria-labelledby="deti-go deti-name"><span id="deti-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section tabindex="-1" class="chapter chapter-light" id="otdelka" style="--field:#d6c9ff" aria-labelledby="otdelka-name"
-      data-object="малярный валик и строительный уровень" data-pose="10 -16 0 86 12 -22 0 84">
-      <div class="panel">
-        <div class="visual">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/m/phone-otdelka.webp" width="780" height="976">
-            <img class="cover" src="assets/cover-otdelka.jpg" srcset="assets/m/cover-otdelka.webp 960w, assets/cover-otdelka.jpg 1440w" sizes="(min-width: 960px) 51vw, (orientation: landscape) 51vw, 92vw" decoding="async" width="1440" height="900" loading="lazy" alt="Первый экран компании «Ровно»">
-          </picture>
-        </div>
-        <div class="copy">
-          <h2 id="otdelka-name">Потолки и&nbsp;ремонт <span>«Ровно»</span></h2>
-          <p>Клиент вводит размеры комнаты, расставляет светильники и&nbsp;сразу видит цену.</p>
-          <a class="action" href="otdelka/" aria-labelledby="otdelka-go otdelka-name"><span id="otdelka-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section tabindex="-1" class="work" id="work" aria-labelledby="work-title">
-      <div>
-        <h2 id="work-title">Как работаю</h2>
-        <p>Сайт-визитка от 20 000 ₸ будет готов за неделю. Домен оплачивается отдельно.</p>
-      </div>
-      <ol role="list">
-        <li>Вы пишете мне в Instagram и рассказываете о бизнесе.</li>
-        <li>Я показываю макет первого экрана.</li>
-        <li>Если макет вам нравится, я вношу правки. После этого вы оплачиваете работу.</li>
-        <li>Я публикую сайт. Ссылку можно отправить клиентам.</li>
-      </ol>
     </section>
   </main>
-  <footer>
-    <p class="note" id="disclaimer">В примерах бренды вымышленные, телефоны ненастоящие, цены примерные.</p>
-    <a class="final-contact" href="https://ig.me/m/ernar.web"><span>Написать<br>в Instagram</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    <div class="signoff">
-      <a class="wordmark" href="#top" aria-label="ernar.web">ernar<span>.</span>web</a>
-      <a href="#top">Наверх<svg class="up" aria-hidden="true"><use href="#down"/></svg></a>
-    </div>
-  </footer>
-  <dialog aria-labelledby="directory-title" id="directory">
-    <div class="directory-heading">
-      <h2 id="directory-title">Примеры сайтов</h2>
-      <form method="dialog"><button aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
-    </div>
-    <nav aria-label="Примеры и контакты">
-      <a href="#work">Как работаю<svg aria-hidden="true"><use href="#down"/></svg></a>
-      <a class="direct" href="https://ig.me/m/ernar.web">Написать в Instagram<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    </nav>
-    <p class="note"></p>
-  </dialog>
+  <a class="button primary floating" href="https://ig.me/m/ernar.web">Написать в&nbsp;Instagram <svg aria-hidden="true"><use href="#out"/></svg></a>
 </body>
 </html>
