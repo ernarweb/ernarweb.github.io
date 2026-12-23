@@ -210,10 +210,22 @@ strong { font-weight: 720; }
   cursor: zoom-in;
   line-height: 0;
 }
+/* The unfolding screenshot keeps its own layer, only while its chapter is on screen. */
+.near > .preview, .near > .turn > svg { will-change: transform; }
 .preview[aria-expanded="true"] { cursor: zoom-out; }
 .preview:disabled { cursor: default; }
 .preview .cover { display: block; width: 100%; height: auto; pointer-events: none; }
 .preview[aria-expanded="false"]:focus-visible { outline-width: var(--focus-size); outline-offset: var(--focus-size); }
+
+/* Phones: the still cluster floats on the compositor. */
+@media (prefers-reduced-motion: no-preference) {
+  .light .group-poster {
+    animation: bob 2.73s cubic-bezier(.37, 0, .63, 1) infinite alternate,
+      tilt 2.73s cubic-bezier(.37, 0, .63, 1) -1.365s infinite alternate;
+  }
+}
+@keyframes bob { from { translate: 0 -.9%; } to { translate: 0 .9%; } }
+@keyframes tilt { from { rotate: -.5deg; } to { rotate: .5deg; } }
 
 /* Closing copy */
 .work { padding-block: clamp(80px, 11vw, 180px); display: grid; gap: 26px; }
