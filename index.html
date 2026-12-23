@@ -1,54 +1,189 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ернар | Сайты для бизнеса в Петропавловске</title>
-<style>
-:root{--bg:#f3f3f0;--ink:#1c1f1f;--muted:#545b5b;--card:#e6e6e1}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1180px;margin:0 auto;padding:56px 20px 80px}
-h1{font-size:clamp(30px,4vw,48px);line-height:1.1;margin:0 0 12px;font-weight:600;letter-spacing:-0.01em}
-h2{font-size:24px;margin:64px 0 16px;font-weight:600}
-p{margin:0 0 12px;max-width:68ch}
-.sites{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
-.sites a{display:block;text-decoration:none;color:inherit;background:var(--card);padding:0 0 18px;transition:transform .2s}
-.sites a:hover{transform:translateY(-3px)}
-.sites img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
-.sites b{display:block;font-size:19px;margin:14px 16px 2px}
-.sites span{display:block;margin:0 16px;color:var(--muted)}
-ul.plain{padding-left:20px;max-width:68ch}
-ul.plain li{margin-bottom:6px}
-</style>
-<meta name="description" content="Сайты для бизнеса в Петропавловске: визитка от 20 000 ₸, домен отдельно. Восемь демо-примеров: салон, барбершоп, СТО, автозапчасти, цветы, стоматология, мебель, ремонт техники.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Ернар | Сайты для бизнеса в Петропавловске">
-<meta property="og:description" content="Сайты для бизнеса в Петропавловске: визитка от 20 000 ₸, домен отдельно. Восемь демо-примеров: салон, барбершоп, СТО, автозапчасти, цветы, стоматология, мебель, ремонт техники.">
-<meta property="og:url" content="https://ernarweb.github.io/">
-<meta property="og:image" content="https://ernarweb.github.io/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ернар | Сайты для бизнеса в Петропавловске</title>
+  <meta name="description" content="Сайты для бизнеса в Петропавловске: визитка от 20 000 ₸, домен отдельно. Восемь демо-примеров: салон, барбершоп, СТО, автозапчасти, цветы, стоматология, мебель, ремонт техники.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Ернар | Сайты для бизнеса в Петропавловске">
+  <meta property="og:description" content="Сайты для бизнеса в Петропавловске: визитка от 20 000 ₸, домен отдельно. Восемь демо-примеров: салон, барбершоп, СТО, автозапчасти, цветы, стоматология, мебель, ремонт техники.">
+  <meta property="og:url" content="https://ernarweb.github.io/">
+  <meta property="og:image" content="https://ernarweb.github.io/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/posters/group.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.group-poster { display: none; }</style></noscript>
+  <script type="module" src="assets/js/main.js"></script>
 </head>
-<body>
-<main>
-<h1>Сайты для бизнеса в Петропавловске</h1>
-<p>Восемь примеров под разные отрасли. Бренды вымышленные, телефоны ненастоящие, цены примерные. Ваш сайт будет с вашими фото, услугами и ценами.</p>
-<ul class="sites">
-  <li><a href="beauty/index.html"><img src="beauty/cover.jpg" alt="Первый экран сайта салона «Бирюза»"><b>Салон красоты «Бирюза»</b><span>Фото на весь экран, прайс с фото по наведению, запись-билет: услуга, день, время</span></a></li>
-  <li><a href="barber/index.html"><img src="barber/cover.jpg" alt="Первый экран сайта барбершопа «Вихор»"><b>Барбершоп «Вихор»</b><span>Прайс, номер насадки с длиной в миллиметрах, запись к своему барберу</span></a></li>
-  <li><a href="sto/index.html"><img src="sto/cover.jpg" alt="Первый экран сайта СТО «Ключ на 17»"><b>СТО «Ключ на 17»</b><span>Шестигранник гайки, подготовка к −40 с ценой по классу машины, купон записи</span></a></li>
-  <li><a href="parts/index.html"><img src="parts/cover.jpg" loading="lazy" alt="Первый экран сайта магазина «Артикул»"><b>Автозапчасти «Артикул»</b><span>Этикетка склада, поиск по наличию, подбор по марке, заявка с VIN</span></a></li>
-  <li><a href="flowers/index.html"><img src="flowers/cover.jpg" loading="lazy" alt="Первый экран сайта мастерской «Полынь»"><b>Цветы «Полынь»</b><span>Заголовок по центру и лента букетов, каталог, зимняя доставка по температуре</span></a></li>
-  <li><a href="dental/index.html"><img src="dental/cover.jpg" loading="lazy" alt="Первый экран сайта стоматологии «Эмаль»"><b>Стоматология «Эмаль»</b><span>Спокойная клиника, зубная формула «где болит», чек «Имплант под ключ»</span></a></li>
-  <li><a href="mebel/index.html"><img src="mebel/cover.jpg" loading="lazy" alt="Первый экран сайта мебельной мастерской «Верстак»"><b>Мебель на заказ «Верстак»</b><span>Калькулятор кухни и шкафа: чертёж меняется вместе с размерами, цена видна сразу</span></a></li>
-  <li><a href="remont/index.html"><img src="remont/cover.jpg" loading="lazy" alt="Первый экран сайта сервиса «Отвёртка»"><b>Ремонт техники «Отвёртка»</b><span>Выбор устройства и поломки, цена с деталью, срок и что делать прямо сейчас</span></a></li>
-</ul>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M3 12l9 9 9-9"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+    <symbol id="rotate" viewBox="0 0 32 24"><path d="M10 17c-4-1-8-3-8-6 0-4 6-7 14-7s14 3 14 7-6 7-14 7m5-5-5 5 5 5"/></symbol>
+  </svg>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <main>
+    <div class="hero">
+      <header>
+        <a class="wordmark" href="#top" aria-label="ernar.web">ernar<span>.</span>web</a>
+        <nav aria-label="По странице">
+          <a class="process-link" href="#work">Как работаю</a>
+          <a class="directory-link" href="#beauty">Все примеры<svg aria-hidden="true"><use href="#list"/></svg></a>
+        </nav>
+      </header>
+      <div class="intro">
+        <h1>Сайты для бизнеса<br> в Петропавловске</h1>
+        <p>Визитка <strong>от 20 000 ₸</strong> за неделю.</p>
+        <p class="note">Домен оплачивается отдельно.</p>
+      </div>
+      <div class="pile">
+        <div class="still">
+          <img class="group-poster" src="assets/posters/group.webp" width="1600" height="1200"
+            alt="Фен, шест барбера, ключ, тормозной диск, тюльпаны, зуб, шкаф и смартфон" fetchpriority="high">
+        </div>
+        <noscript><a href="#beauty"><object data="assets/posters/group.webp" type="image/webp" aria-label="Посмотреть примеры сайтов"><img src="assets/cover-beauty.jpg" alt="Посмотреть примеры сайтов" width="1440" height="900"></object></a></noscript>
+      </div>
+      <div class="hero-actions">
+        <a class="action contact" href="https://www.instagram.com/ernar.web/">Написать в Instagram<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="browse" href="#beauty">Смотреть сайты<svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </div>
 
-<h2>Нужен такой сайт?</h2>
-<p>Визитка от 20 000 ₸, готова за неделю. Домен оплачивается отдельно. Напишите в Instagram: <a href="https://www.instagram.com/ernar.web/">ernar.web</a></p>
-</main>
+    <!-- Один раздел = один пример. id задаёт имена GLB и WebP и используется в меню.
+         pose: поворот XYZ в градусах и размер в % на телефоне, затем то же на ПК.
+         pile: центр XY в % кадра, размер в % базовой высоты, наклон Z в градусах, глубина. -->
+    <section class="chapter" id="beauty" style="--field:#0b4f4e" aria-labelledby="beauty-name"
+      data-object="фен" data-pose="8 -23 -16 91 12 -29 -18 88" data-pile="45 43 48 -12 3">
+      <div class="panel">
+        <div class="copy">
+          <h2 id="beauty-name">Салон красоты <span>«Бирюза»</span></h2>
+          <p>Клиент выбирает услугу, день и время для записи в WhatsApp.</p>
+          <a class="action" href="beauty/" aria-labelledby="beauty-go beauty-name"><span id="beauty-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visual"><img class="cover" src="assets/cover-beauty.jpg" width="1440" height="900" loading="lazy" alt="Первый экран сайта салона «Бирюза»"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="barber" style="--field:#143552" aria-labelledby="barber-name"
+      data-object="шест барбера" data-pose="7 16 12 90 9 21 14 91" data-pile="17 39 61 24 0">
+      <div class="panel">
+        <div class="copy">
+          <h2 id="barber-name">Барбершоп <span>«Вихор»</span></h2>
+          <p>Можно выбрать барбера и узнать, какую длину волос оставит насадка.</p>
+          <a class="action" href="barber/" aria-labelledby="barber-go barber-name"><span id="barber-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visual"><img class="cover" src="assets/cover-barber.jpg" width="1440" height="900" loading="lazy" alt="Первый экран барбершопа «Вихор»"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="sto" style="--field:#133621" aria-labelledby="sto-name"
+      data-object="ключ с гайкой" data-pose="8 -12 -32 94 12 -16 -38 93" data-pile="28 70 60 -17 2">
+      <div class="panel">
+        <div class="copy">
+          <h2 id="sto-name">СТО <span>«Ключ на 17»</span></h2>
+          <p>Выберите класс машины, чтобы узнать цену подготовки к морозам.</p>
+          <a class="action" href="sto/" aria-labelledby="sto-go sto-name"><span id="sto-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visual"><img class="cover" src="assets/cover-sto.jpg" width="1440" height="900" loading="lazy" alt="Первый экран автосервиса «Ключ на 17»"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="parts" style="--field:#456f3a" aria-labelledby="parts-name"
+      data-object="тормозной диск" data-pose="12 28 -12 86 14 34 -16 86" data-pile="75 69 49 -12 1">
+      <div class="panel">
+        <div class="copy">
+          <h2 id="parts-name">Автозапчасти <span>«Артикул»</span></h2>
+          <p>Покупатель проверяет наличие детали или оставляет заявку на подбор по VIN.</p>
+          <a class="action" href="parts/" aria-labelledby="parts-go parts-name"><span id="parts-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visual"><img class="cover" src="assets/cover-parts.jpg" width="1440" height="900" loading="lazy" alt="Первый экран магазина запчастей «Артикул»"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="flowers" style="--field:#7d0c14" aria-labelledby="flowers-name"
+      data-object="букет" data-pose="9 -14 -10 91 12 -19 -13 92" data-pile="64 30 51 -20 -1">
+      <div class="panel">
+        <div class="copy">
+          <h2 id="flowers-name">Цветы <span>«Полынь»</span></h2>
+          <p>Сайт подбирает упаковку для букета по температуре на улице.</p>
+          <a class="action" href="flowers/" aria-labelledby="flowers-go flowers-name"><span id="flowers-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visual"><img class="cover" src="assets/cover-flowers.jpg" width="1440" height="900" loading="lazy" alt="Первый экран цветочной мастерской «Полынь»"></div>
+      </div>
+    </section>
+
+    <section class="chapter chapter-light" id="dental" style="--field:#dfe9e4" aria-labelledby="dental-name"
+      data-object="зуб" data-pose="14 24 12 80 18 30 14 79" data-pile="51 80 33 -12 4">
+      <div class="panel">
+        <div class="copy">
+          <h2 id="dental-name">Стоматология <span>«Эмаль»</span></h2>
+          <p>Пациент отмечает на схеме, какой зуб болит, и его номер попадает в заявку.</p>
+          <a class="action" href="dental/" aria-labelledby="dental-go dental-name"><span id="dental-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visual"><img class="cover" src="assets/cover-dental.jpg" width="1440" height="900" loading="lazy" alt="Первый экран клиники «Эмаль»"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="mebel" style="--field:#914727" aria-labelledby="mebel-name"
+      data-object="шкаф" data-pose="8 -17 0 78 10 -22 0 76" data-pile="37 27 42 8 -2">
+      <div class="panel">
+        <div class="copy">
+          <h2 id="mebel-name">Мебель на заказ <span>«Верстак»</span></h2>
+          <p>Меняете размеры кухни или шкафа и сразу видите новый чертёж и цену.</p>
+          <a class="action" href="mebel/" aria-labelledby="mebel-go mebel-name"><span id="mebel-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visual"><img class="cover" src="assets/cover-mebel.jpg" width="1440" height="900" loading="lazy" alt="Первый экран мебельной мастерской «Верстак»"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="remont" style="--field:#1747ea" aria-labelledby="remont-name"
+      data-object="смартфон" data-pose="17 38 -15 81 22 45 -19 83" data-pile="84 32 39 -17 2">
+      <div class="panel">
+        <div class="copy">
+          <h2 id="remont-name">Ремонт техники <span>«Отвёртка»</span></h2>
+          <p>Выберите устройство и поломку, чтобы узнать срок и цену ремонта с деталью.</p>
+          <a class="action" href="remont/" aria-labelledby="remont-go remont-name"><span id="remont-go">Открыть сайт</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visual"><img class="cover" src="assets/cover-remont.jpg" width="1440" height="900" loading="lazy" alt="Первый экран сервиса «Отвёртка»"></div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div>
+        <h2 id="work-title">Как работаю</h2>
+        <p>Сайт-визитка от 20 000 ₸ будет готов за неделю. Домен оплачивается отдельно.</p>
+      </div>
+      <ol role="list">
+        <li>Вы пишете мне в Instagram и рассказываете о бизнесе.</li>
+        <li>Я показываю макет первого экрана.</li>
+        <li>Если макет вам нравится, я вношу правки. После этого вы оплачиваете работу.</li>
+        <li>Я публикую сайт. Ссылку можно отправить клиентам.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <p class="note" id="disclaimer">В примерах бренды вымышленные, телефоны ненастоящие, цены примерные.</p>
+    <a class="final-contact" href="https://www.instagram.com/ernar.web/"><span>Написать<br>в Instagram</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div class="signoff">
+      <a class="wordmark" href="https://www.instagram.com/ernar.web/" aria-label="ernar.web в Instagram">ernar<span>.</span>web</a>
+      <a href="#top">Наверх<svg class="up" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </footer>
+  <dialog aria-labelledby="directory-title" id="directory">
+    <div class="directory-heading">
+      <h2 id="directory-title">Примеры сайтов</h2>
+      <form method="dialog"><button aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+    </div>
+    <nav aria-label="По отраслям"></nav>
+    <p class="note"></p>
+  </dialog>
 </body>
 </html>
