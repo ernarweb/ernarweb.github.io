@@ -112,6 +112,12 @@ h1 { font-size: min(10vw, 78px); white-space: nowrap; }
   letter-spacing: -.035em;
 }
 strong { font-weight: 720; }
+.intro .terms {
+  margin-top: .35em;
+  font-size: clamp(16px, 4.8vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
 .intro .note { margin-top: .4em; letter-spacing: -.015em; }
 .pile { grid-area: pile; position: relative; margin: 10px calc(-.75 * var(--edge)); }
 .pile img, .still, .poster, .turn, .fan, .pick, .pile noscript a {
@@ -138,10 +144,10 @@ strong { font-weight: 720; }
 }
 .assembly img { inset: auto; height: auto; }
 .fan { margin: auto; max-width: 100%; }
-.fan img { width: 67%; height: auto; margin: auto; }
-.fan img:nth-last-child(3) { transform: translate(-16%, -29%) rotate(-10deg); }
-.fan img:nth-last-child(2) { transform: translate(19%, -4%) rotate(9deg); }
-.fan img:last-child { transform: translate(-5%, 33%) rotate(-3deg); }
+.fan picture { position: absolute; inset: 0; width: 67%; height: 60%; margin: auto; }
+.fan picture:nth-last-child(3) { transform: translate(-16%, -29%) rotate(-10deg); }
+.fan picture:nth-last-child(2) { transform: translate(19%, -4%) rotate(9deg); }
+.fan picture:last-child { transform: translate(-5%, 33%) rotate(-3deg); }
 .hero-actions { grid-area: actions; display: flex; flex-direction: column; gap: 6px; }
 .action {
   min-height: 58px;
@@ -183,13 +189,25 @@ strong { font-weight: 720; }
   margin: clamp(16px, 2vw, 30px) 0 clamp(24px, 3vw, 46px);
   text-wrap: pretty;
 }
-.visual { grid-area: visual; position: relative; min-width: 0; }
-.visual > .cover {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 100%;
-  height: 100%;
+#deti .copy p { text-wrap: balance; }
+.visual {
+  grid-area: visual;
+  position: relative;
+  min-width: 0;
+  /* Off-screen previews keep their old transforms until the next visit. */
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+.visual > picture { position: absolute; inset: 0; pointer-events: none; }
+.visual .cover { width: 100%; height: 100%; }
+@media (max-width: 767px) {
+  .visual > picture { inset: 12px; }
+}
+@media (max-width: 579px) and (max-height: 680px) {
+  .hero { grid-template-rows: auto auto minmax(36vw, 1fr) auto; }
+  .intro { margin-top: 14px; }
+  .panel { padding-block: 12px 20px; gap: 12px; }
+  .copy p { margin-block: 10px 16px; }
 }
 .still { overflow: hidden; background: var(--field, var(--ink)); }
 .turn {
@@ -206,7 +224,9 @@ strong { font-weight: 720; }
   position: absolute;
   left: 0;
   top: 0;
-  transform-origin: 0 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
   cursor: zoom-in;
   line-height: 0;
 }
@@ -214,7 +234,7 @@ strong { font-weight: 720; }
 .near > .preview, .near > .turn > svg { will-change: transform; }
 .preview[aria-expanded="true"] { cursor: zoom-out; }
 .preview:disabled { cursor: default; }
-.preview .cover { display: block; width: 100%; height: auto; pointer-events: none; }
+.preview picture { display: block; width: 100%; height: 100%; pointer-events: none; }
 .preview[aria-expanded="false"]:focus-visible { outline-width: var(--focus-size); outline-offset: var(--focus-size); }
 
 /* Phones: the still cluster floats on the compositor. */
@@ -275,6 +295,7 @@ dialog h2 { font-size: clamp(23px, 7vw, 38px); }
 dialog button svg { width: 26px; height: 26px; }
 dialog nav { display: grid; margin-block: 1.2em; }
 dialog nav a { font-size: clamp(18px, 5vw, 24px); justify-content: space-between; }
+dialog .direct { color: var(--orange); }
 html:has(dialog[open]) { overflow: hidden; }
 
 @media (min-width: 580px) {
