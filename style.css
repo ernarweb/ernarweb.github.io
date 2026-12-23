@@ -13,6 +13,8 @@
   --edge: clamp(16px, 5vw, 32px);
   --gutter: max(var(--edge), (100vw - 1680px) / 2);
   --screen: 100vh;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --body: clamp(1rem, 1.4vw, 1.25rem);
   --display: min(11.35vw, 78px);
   --ease-out: cubic-bezier(.23, 1, .32, 1);
@@ -24,6 +26,14 @@
 }
 @supports (height: 100svh) {
   :root { --screen: 100svh; }
+}
+/* A width-based fallback when scripts are disabled. On touch the inline
+   viewport snapshot overrides these values before the first layout. */
+@media (pointer: coarse) {
+  :root { --screen: clamp(480px, 170vw, 900px); --safe-top: 0px; --safe-bottom: 0px; }
+}
+@media (pointer: coarse) and (min-width: 700px) {
+  :root { --screen: 60vw; }
 }
 
 * { box-sizing: border-box; }
@@ -76,6 +86,7 @@ h2 span { display: block; }
   width: 100%;
   height: var(--screen);
   height: 100lvh;
+  min-height: 100%;
   z-index: 1;
   pointer-events: none;
 }
@@ -89,7 +100,7 @@ h2 span { display: block; }
   grid-template-areas: "head" "intro" "pile" "actions";
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(min(53vw, 330px), 1fr) auto;
-  padding-block: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom));
+  padding-block: max(10px, var(--safe-top)) max(12px, var(--safe-bottom));
 }
 header, .signoff, .directory-heading {
   display: flex;
@@ -159,7 +170,7 @@ strong { font-weight: 720; }
   line-height: 1.15;
   background: var(--paper);
   color: var(--ink);
-  border-radius: 100vmax;
+  border-radius: 9999px;
 }
 .action svg { width: 1.4em; height: 1.4em; }
 .contact { background: var(--orange); }
@@ -173,7 +184,7 @@ strong { font-weight: 720; }
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(min(63vw, 360px), 1fr) auto;
   gap: clamp(22px, 4vw, 52px);
-  padding-block: max(22px, env(safe-area-inset-top)) max(32px, calc(var(--screen) * .055), env(safe-area-inset-bottom));
+  padding-block: max(22px, var(--safe-top)) max(32px, calc(var(--screen) * .055), var(--safe-bottom));
 }
 @media (prefers-reduced-motion: no-preference) {
   .enhanced .chapter:not(.flat)::after { content: ""; display: block; height: calc(var(--screen) * .64); }
@@ -203,12 +214,10 @@ strong { font-weight: 720; }
 @media (max-width: 767px) {
   .visual > picture { inset: 12px; }
 }
-@media (max-width: 579px) and (max-height: 680px) {
-  .hero { grid-template-rows: auto auto minmax(36vw, 1fr) auto; }
-  .intro { margin-top: 14px; }
-  .panel { padding-block: 12px 20px; gap: 12px; }
-  .copy p { margin-block: 10px 16px; }
-}
+:where(.compact) .hero { grid-template-rows: auto auto minmax(36vw, 1fr) auto; }
+:where(.compact) .intro { margin-top: 14px; }
+:where(.compact) .panel { padding-block: 12px 20px; gap: 12px; }
+:where(.compact) .copy p { margin-block: 10px 16px; }
 .still { overflow: hidden; background: var(--field, var(--ink)); }
 .turn {
   cursor: grab;
@@ -261,7 +270,7 @@ strong { font-weight: 720; }
   letter-spacing: -.035em;
 }
 .work li::before { content: "→"; }
-footer { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+footer { padding-bottom: max(24px, var(--safe-bottom)); }
 footer .note { max-width: 46ch; }
 .final-contact {
   margin: clamp(64px, 9vw, 148px) 0;
@@ -304,45 +313,42 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-actions { flex-direction: row; gap: 28px; align-items: center; }
   .hero { padding-block: 24px 38px; }
 }
-@media (min-width: 960px), (min-width: 700px) and (orientation: landscape) {
-  :root { --display: min(5.55vw, 100px); }
-  .hero, .panel { grid-template-columns: 49% 51%; }
-  .hero {
+@media (min-width: 700px) {
+  :root:where(html:not(.narrow)) { --display: min(5.55vw, 100px); }
+  :where(html:not(.narrow)) .hero, :where(html:not(.narrow)) .panel { grid-template-columns: 49% 51%; }
+  :where(html:not(.narrow)) .hero {
     grid-template-areas: "head head" "intro pile" "actions pile";
     grid-template-rows: auto 1fr 1fr;
     padding-block: 24px 48px;
     min-height: max(var(--screen), 510px);
   }
-  .intro { margin-top: 38px; align-self: end; }
-  h1 { font-size: min(5.12vw, 93px); }
-  .intro > p:first-of-type { font-size: clamp(22px, 2.1vw, 36px); }
-  .hero-actions { align-self: start; margin-top: clamp(28px, 3.8vw, 64px); flex-wrap: wrap; gap: 12px 26px; }
-  .pile { margin: 0 calc(-.65 * var(--edge)) -24px 0; }
-  .panel {
+  :where(html:not(.narrow)) .intro { margin-top: 38px; align-self: end; }
+  :where(html:not(.narrow)) h1 { font-size: min(5.12vw, 93px); }
+  :where(html:not(.narrow)) .intro > p:first-of-type { font-size: clamp(22px, 2.1vw, 36px); }
+  :where(html:not(.narrow)) .hero-actions { align-self: start; margin-top: clamp(28px, 3.8vw, 64px); flex-wrap: wrap; gap: 12px 26px; }
+  :where(html:not(.narrow)) .pile { margin: 0 calc(-.65 * var(--edge)) -24px 0; }
+  :where(html:not(.narrow)) .panel {
     grid-template-areas: "copy visual";
     grid-template-rows: 1fr;
     gap: 0;
-    padding-block: 6vh;
     padding-block: calc(var(--screen) * .06);
     min-height: max(var(--screen), 490px);
   }
-  .copy { padding-right: 3%; }
-  .copy p, .work p { font-size: clamp(18px, 1.7vw, 28px); max-width: 32ch; }
-  .visual { max-height: min(54vw, 910px); width: 100%; height: 100%; align-self: center; }
-  .chapter:nth-of-type(even) .panel { grid-template-areas: "visual copy"; grid-template-columns: 51% 49%; }
-  .chapter:nth-of-type(even) .copy { padding: 0 0 0 6%; }
-  .action { min-height: clamp(58px, 5vw, 82px); min-width: clamp(232px, 20vw, 330px); }
-  .work { grid-template-columns: 49% 51%; gap: 0; }
-  .work p { padding-right: 16px; }
+  :where(html:not(.narrow)) .copy { padding-right: 3%; }
+  :where(html:not(.narrow)) .copy p, :where(html:not(.narrow)) .work p { font-size: clamp(18px, 1.7vw, 28px); max-width: 32ch; }
+  :where(html:not(.narrow)) .visual { max-height: min(54vw, 910px); width: 100%; height: 100%; align-self: center; }
+  :where(html:not(.narrow)) .chapter:nth-of-type(even) .panel { grid-template-areas: "visual copy"; grid-template-columns: 51% 49%; }
+  :where(html:not(.narrow)) .chapter:nth-of-type(even) .copy { padding: 0 0 0 6%; }
+  :where(html:not(.narrow)) .action { min-height: clamp(58px, 5vw, 82px); min-width: clamp(232px, 20vw, 330px); }
+  :where(html:not(.narrow)) .work { grid-template-columns: 49% 51%; gap: 0; }
+  :where(html:not(.narrow)) .work p { padding-right: 16px; }
 }
-@media (max-height: 560px) and (orientation: landscape) {
-  .hero, .panel { min-height: var(--screen); padding-block: 12px 18px; }
-  .pile { margin-bottom: 0; }
-  .intro { margin-top: 16px; }
-  .hero-actions { margin-top: 18px; }
-  .copy p { margin: 14px 0 20px; }
-  .action { min-height: 48px; font-size: 17px; padding-block: .7em; }
-}
+:where(.short-wide) .hero, :where(.short-wide) .panel { min-height: var(--screen); padding-block: 12px 18px; }
+:where(.short-wide) .pile { margin-bottom: 0; }
+:where(.short-wide) .intro { margin-top: 16px; }
+:where(.short-wide) .hero-actions { margin-top: 18px; }
+:where(.short-wide) .copy p { margin: 14px 0 20px; }
+:where(.short-wide) .action { min-height: 48px; font-size: 17px; padding-block: .7em; }
 @media (prefers-reduced-motion: no-preference) {
   .action { transition: transform 100ms var(--ease-out); }
   .action:active:not(:focus-visible) { transform: scale(.97); transition-duration: 150ms; }

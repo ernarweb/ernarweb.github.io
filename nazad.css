@@ -1,0 +1,22 @@
+/* Кнопка «Все примеры» на каждом демо: всегда под большим пальцем */
+.nazad.nazad {
+  position: fixed; z-index: 900; margin: 0;
+  right: max(14px, env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 48px; min-height: 48px; padding: 0 14px;
+  border: 0; border-radius: 24px; background: #0b0b0c; color: #fff; box-shadow: 0 0 0 1.5px #ffffff3d, 0 6px 20px #0000004d;
+  font: 600 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent; transition: transform .16s ease-out, translate .2s ease-out, opacity .16s, visibility .16s;
+}
+.nazad.nazad svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nazad.nazad:active { transform: scale(.96); }
+.nazad.nazad:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #0b0b0c; }
+@media (hover: hover) { .nazad.nazad:hover { background: #2a2a2d; color: #fff; } }
+/* Подпись видна в начале и в конце страницы, при чтении остаётся кружок со стрелкой */
+.nazad.nazad span { overflow: hidden; max-width: 116px; padding-left: 9px; line-height: 1.4; transition: max-width .22s ease-out, padding .22s ease-out, opacity .16s; }
+.nazad.nazad.malo span { max-width: 0; padding-left: 0; opacity: 0; }
+/* Нажали, главная ещё загружается */
+.nazad.nazad.idet { opacity: .6; }
+/* Открыта клавиатура или рядом нет свободного места */
+.nazad.nazad.skryt, .nazad.nazad.net { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .nazad.nazad, .nazad.nazad span { transition: none; } }
+@media print { .nazad.nazad { display: none; } }
