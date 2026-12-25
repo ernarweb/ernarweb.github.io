@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Снежный шар с вашей вывеской | ernar.web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
+<meta name="description" content="Впишите название своего бизнеса, и оно загорится на вывеске магазинчика внутри снежного шара. Потрясите телефон, и пойдёт снег.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Снежный шар с вашей вывеской">
+<meta property="og:description" content="Внутри магазинчик, на вывеске ваше название. Потрясите телефон, и пойдёт снег.">
+<meta property="og:image" content="https://ernarweb.github.io/shar/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M7 17h12a6 6 0 1 0-1.8 4.300' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3Ccircle cx='25' cy='23' r='2.600' fill='%23ff702d'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Inter; src: url("../assets/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
+:root { color-scheme: dark; --noch: #0f1220; --teplo: #ffe9cf; --oranzh: #ff702d; --bok: max(18px, env(safe-area-inset-left)) }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--noch); color: #fff; font: 500 16px/1.35 Inter, "Segoe UI", Arial, sans-serif; letter-spacing: -.015em; -webkit-text-size-adjust: 100% }
+body { position: fixed; inset: 0 }
+button, input, a { font: inherit; letter-spacing: inherit; color: inherit }
+button, a { touch-action: manipulation }
+#shar { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; opacity: 0; transition: opacity .9s }
+#shar:active { cursor: grabbing }
+.gotov #shar { opacity: 1 }
+body::before, body::after { content: ""; position: absolute; inset: 0 0 auto; height: 250px; background: linear-gradient(rgba(12, 14, 26, .95), rgba(12, 14, 26, .80) 52%, transparent); pointer-events: none; opacity: 0; transition: opacity .9s } body::after { inset: auto 0 0; height: 300px; background: linear-gradient(transparent, rgba(12, 9, 9, .72) 46%, rgba(12, 9, 9, .92)) } .gotov::before, .gotov::after { opacity: 1 }
+header, #niz { z-index: 1 }
+header { position: absolute; inset: max(14px, env(safe-area-inset-top)) 0 auto; padding: 0 var(--bok); display: grid; justify-items: center; pointer-events: none }
+header > * { pointer-events: auto }
+.znak { justify-self: start; font-weight: 750; font-size: 19px; letter-spacing: -.045em; text-decoration: none; padding: 6px 0 } .znak i { font-style: normal; color: var(--oranzh) }
+.trya { position: absolute; right: var(--bok); top: 0; height: 38px; padding: 0 15px; border: 0; border-radius: 19px; background: rgba(255, 233, 207, .14); font-weight: 600; font-size: 15px; cursor: pointer; transition: background .2s, transform .2s } .trya:hover { background: rgba(255, 233, 207, .24) } .trya:active { transform: scale(.95) }
+label { font-size: 15px; color: rgba(255, 240, 224, .9); margin-top: 12px }
+#nazvanie { width: min(100%, 560px); margin-top: 2px; padding: 4px 6px 8px; border: 0; border-bottom: 2px solid rgba(255, 233, 207, .42); border-radius: 0; background: none; outline: 0; text-align: center; font-weight: 700; font-size: clamp(24px, 7.2vw, 40px); line-height: 1.12; letter-spacing: -.035em; caret-color: var(--oranzh); text-shadow: 0 1px 18px rgba(8, 10, 20, .6); transition: border-color .2s }
+#nazvanie::placeholder { color: rgba(255, 240, 224, .56); opacity: 1 } #nazvanie:focus { border-color: var(--oranzh) }
+#komu { display: none; margin: 10px 0 0; font-weight: 750; font-size: clamp(25px, 7.4vw, 44px); line-height: 1.08; letter-spacing: -.04em; text-align: center; text-wrap: balance; overflow-wrap: anywhere; text-shadow: 0 1px 18px rgba(8, 10, 20, .6) }
+#niz { position: absolute; inset: auto 0 0; padding: 0 0 max(16px, env(safe-area-inset-bottom)); display: grid; gap: 12px; justify-items: center; pointer-events: none } #niz > * { pointer-events: auto }
+.podsk { margin: 0; font-size: 15px; color: rgba(255, 240, 224, .88); text-align: center; transition: opacity .5s; pointer-events: none !important } .ponyal .podsk { opacity: 0 }
+#sfery { display: flex; gap: 8px; width: 100%; overflow-x: auto; scrollbar-width: none; padding: 2px var(--bok) } #sfery::-webkit-scrollbar { display: none }
+#sfery button { flex: none; display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 15px 0 8px; border: 0; border-radius: 22px; background: rgba(28, 25, 32, .74); font-weight: 550; font-size: 15px; cursor: pointer; transition: background .2s, color .2s, transform .2s } #sfery button:hover { background: rgba(62, 54, 60, .86) } #sfery button:active { transform: scale(.96) }
+#sfery canvas { width: 32px; height: 32px; transition: filter .2s } #sfery [aria-pressed=true] { background: var(--teplo); color: #1a1412 } #sfery [aria-pressed=true] canvas { filter: invert(1) }
+.dela { display: flex; gap: 10px; width: min(100%, 560px); padding: 0 var(--bok) }
+.dela > * { flex: 1; display: grid; place-content: center; min-height: 52px; padding: 7px 8px; border: 0; border-radius: 26px; text-align: center; text-decoration: none; font-weight: 650; font-size: 16px; line-height: 1.16; cursor: pointer; transition: transform .2s, background .2s } .dela > *:active { transform: scale(.97) }
+.glav { background: var(--oranzh); color: #140a05 } .glav:hover { background: #ff8248 } .vtor { background: rgba(28, 25, 32, .82) } .vtor:hover { background: rgba(62, 54, 60, .9) } .vtor b { display: block; font: inherit; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #ffb48d }
+#svoy { display: none } .podarok #komu, .podarok #svoy { display: grid } .podarok label, .podarok #sfery, .podarok #otpr { display: none } .podarok #nazvanie { position: absolute; visibility: hidden; top: 44px }
+#soob { position: absolute; z-index: 2; left: 50%; bottom: 190px; translate: -50% 12px; padding: 11px 18px; border-radius: 22px; background: var(--teplo); color: #1a1412; font-weight: 600; opacity: 0; transition: .25s; pointer-events: none; white-space: nowrap } #soob.vidno { opacity: 1; translate: -50% 0 } #soob.ssylka { width: min(92vw, 520px); white-space: normal; overflow-wrap: anywhere; font-weight: 500; user-select: all; -webkit-user-select: all; pointer-events: auto }
+#zhdat { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; color: rgba(255, 240, 224, .86); transition: opacity .6s; pointer-events: none } #zhdat i { display: block; width: 180px; height: 3px; border-radius: 2px; background: rgba(255, 233, 207, .2); overflow: hidden } #hod { display: block; height: 100%; background: var(--oranzh); transform: scaleX(.05); transform-origin: 0 50%; transition: transform .3s } .gotov #zhdat { opacity: 0 }
+.netu #zhdat i { display: none } .netu #zhdat span::after { content: "Не получилось показать шар. Откройте ссылку в Chrome или Safari с последним обновлением." } .netu #zhdat span { font-size: 0 } .netu #zhdat span::after { font-size: 16px; display: block; width: 280px }
+:focus-visible { outline: 3px solid var(--oranzh); outline-offset: 3px } #nazvanie:focus-visible { outline: 0 }
+@media (min-width: 760px) { #sfery { flex-wrap: wrap; justify-content: center; max-width: 1000px } #sfery button { height: 40px } body::before { height: 170px } label { margin-top: 0 } .znak { position: absolute; left: var(--bok) } }
+@media (max-height: 640px) { .podsk { display: none } #niz { gap: 8px } .dela > * { min-height: 46px } label { margin-top: 2px } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+</head>
+<body>
+<canvas id="shar" aria-label="Снежный шар: внутри магазинчик с вашим названием на вывеске"></canvas>
+<div id="zhdat"><span>Собираю шар</span><i><b id="hod"></b></i></div>
+<header>
+  <a class="znak" href="https://ernarweb.github.io/" aria-label="ernar.web, сайты для бизнеса">ernar<i>.</i>web</a>
+  <button class="trya" id="trya" type="button">Встряхнуть</button>
+  <label for="nazvanie">Впишите название своего бизнеса</label>
+  <input id="nazvanie" type="text" maxlength="34" placeholder="Моё название" autocomplete="organization" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">
+  <h1 id="komu"></h1>
+</header>
+<div id="niz">
+  <p class="podsk" id="podsk">Потрясите телефон или проведите по шару</p>
+  <div id="sfery" role="group" aria-label="Чем занимаетесь"></div>
+  <div class="dela">
+    <button class="glav" id="otpr" type="button">Отправить шар</button>
+    <button class="glav" id="svoy" type="button">Сделать свой шар</button>
+    <a class="vtor" id="sayt" href="https://ernarweb.github.io/">Примерить сайт <b>на свой бизнес</b></a>
+  </div>
+</div>
+<div id="soob" role="status"></div>
+<script src="sneg.js?v=aad92a7f"></script><script src="vitriny.js?v=ffa84c78"></script><script src="dvizhok.js?v=cf5d9bc9"></script><script src="stranitsa.js?v=b9f1625b"></script>
+</body>
+</html>
