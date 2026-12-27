@@ -86,6 +86,7 @@ h1 span { display:block; font-size:clamp(1.38rem,2.04vw,2rem); font-weight:600; 
 .note { margin-top:20px }
 #drive .note { max-width:74ch }
 .calculator { align-items:start; gap:clamp(32px,5vw,80px) }
+#cost-bar { display:none }
 fieldset { padding:0; border:0; min-inline-size:0 }
 legend { padding:0 0 18px }
 .courses label { display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; border:1px solid #a5b6c1; padding:15px 18px; border-radius:12px; margin-bottom:10px; background:white }
@@ -197,6 +198,18 @@ details p:last-child { padding-bottom:24px }
   .courses input,.courses b { grid-column:auto; grid-row:auto }
   .calculator h3 { font-size:1.6rem }
   #cost h2 { margin-bottom:26px }
+  #cost-bar {
+    position:fixed; z-index:3; bottom:0; left:0; right:0; visibility:hidden;
+    display:flex; align-items:center; justify-content:space-between; gap:6px;
+    padding:6px 12px calc(6px + env(safe-area-inset-bottom));
+    background:var(--ink); color:white; font:700 1.125rem/1.1 var(--display);
+  }
+  #cost-bar.visible { visibility:visible }
+  body:has(.nazad) #cost-bar { right:calc(74px + env(safe-area-inset-right)); border-top-right-radius:12px }
+  #bar-course { font-size:1rem }
+  #bar-total { white-space:nowrap }
+  #cost-bar .button { min-height:44px; padding:8px 12px; font-size:1rem; white-space:nowrap }
+  .calculator :is(input,select,label) { scroll-margin-bottom:calc(72px + env(safe-area-inset-bottom)) }
   #send { flex-direction:column; align-items:flex-start; gap:20px }
   #steps img,.teaching img { aspect-ratio:1.85; margin-top:24px }
   .teaching img { order:2; margin:0; aspect-ratio:1.5 }

@@ -42,13 +42,15 @@ function durations(start, c = CENY) {
   return sequence(c.minHours, Math.min(c.maxHours, c.close - start), c.step);
 }
 
-function quote({ room, day, hours, people, extras }, c = CENY) {
+const canMakeup = (start, c = CENY) => start >= c.open + c.makeupHours;
+
+function quote({ room, day, start, hours, people, extras }, c = CENY) {
   const weekend = [0, 6].includes(new Date(day * DAY).getUTCDay());
   const rate = c[room + (weekend ? 'End' : 'Week')];
   const over = Math.max(0, people - c.included);
   const lines = [[`Зал «${names[room]}», ${weekend ? 'выходной' : 'будни'} · ${money(rate)} × ${hours} ч`, rate * hours]];
   if (over) lines.push([`Сверх ${c.included} человек · ${over} чел. × ${hours} ч × ${money(c.extra)}`, over * hours * c.extra]);
-  if (extras.includes('makeup')) lines.push([`Гримёрка до съёмки · ${c.makeupHours} ч`, c.makeup]);
+  if (extras.includes('makeup') && canMakeup(start, c)) lines.push([`Гримёрка до съёмки · ${c.makeupHours} ч`, c.makeup]);
   if (extras.includes('help')) lines.push([`Помощь со светом · ${hours} ч × ${money(c.help)}`, c.help * hours]);
   if (extras.includes('pet')) lines.push(['С животным', c.pet]);
   const sum = lines.reduce((total, [, amount]) => total + amount, 0);
@@ -138,7 +140,8 @@ function fill(select, values, format, preferred) {
 
 function booking() {
   const room = $('room'), day = $('day'), start = $('start'), hours = $('hours'), people = $('people');
-  const send = $('send');
+  const send = $('send'), makeup = $('makeup'), makeupNote = $('makeup-note');
+  makeupNote.textContent = `До ${clock(CENY.open)} студия закрыта. Взять гримёрку на час раньше нельзя.`;
   let expired = false, lastHour;
 
   function render(reason) {
@@ -165,6 +168,9 @@ function booking() {
     fill(hours, allowed, n => n, Math.min(oldHours, allowed.at(-1)));
     fill(people, sequence(1, maxPeople), n => n, Math.min(oldPeople || 1, maxPeople));
     $('background').hidden = selected !== 'color';
+    makeup.disabled = !canMakeup(Number(start.value));
+    if (makeup.disabled) makeup.checked = false;
+    makeupNote.hidden = !start.value || !makeup.disabled;
     const choice = {
       room: selected, paper: $('paper').value, day: Number(day.value),
       start: Number(start.value), hours: Number(hours.value), people: Number(people.value),
@@ -570,7 +576,14 @@ function lighting() {
     update();
   }
   let drag, moved = false;
-  lamp.setAttribute('aria-label', 'Переместить софтбокс стрелками или нажать для смены стороны');
+  const touch = matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)');
+  function lampHint() {
+    $('lamp-keys').hidden = touch.matches;
+    lamp.setAttribute('aria-label', touch.matches ? 'Нажмите, чтобы сменить сторону софтбокса' :
+      'Переместить софтбокс стрелками или нажать для смены стороны');
+  }
+  touch.addEventListener('change', lampHint);
+  lampHint();
   lamp.onclick = e => {
     if (e.detail && moved) return;
     move(s.x === 450 ? 184 : 900 - s.x, s.y);

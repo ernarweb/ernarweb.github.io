@@ -79,10 +79,10 @@ function describe(s, bill, when, name) {
     text.push(s.writing ? 'Надпись кремом: «' + s.writing + '».' : 'Без надписи.');
     if (cake && s.drawing) text.push('Фото пришлю следующим сообщением.');
   }
-  const costs = bill.lines.filter(([,value]) => value).map(([title,value]) =>
+  const costs = bill.lines.slice(0,-1).map(([title,value]) =>
     title + ': ' + (title === 'Рисунок по фото' ? 'от ' : '') + money(value) + '.');
   text.push(...costs);
-  text.push((s.delivery ? 'Доставка по Петропавловску' : 'Самовывоз, ул. Луговая, 7') +
+  text.push((s.delivery ? 'Доставка по Петропавловску за ' + money(C.delivery) : 'Самовывоз, ул. Луговая, 7') +
     ', ' + dateWords(when.date) + ', ' + when.time + '.',
     'Сумма ' + from + money(bill.sum) +
     ', предоплата ' + from + money(bill.advance) + '.', 'Подтвердите, пожалуйста, дату, время и стоимость.');
@@ -262,7 +262,7 @@ function init() {
     $('#cut').setAttribute('aria-pressed',s.cut);
     $('#cut span').textContent = s.cut ? 'Целиком' : 'Разрезать';
     $('canvas').setAttribute('aria-label',s.kind === 'cup' ? 'Капкейк с кремом' :
-      [kinds[s.kind],size,flavour.name,shadeNames[s.colour] + ' крем',s.cut ? 'в разрезе' : 'целиком',s.writing].filter(Boolean).join(', '));
+      [kinds[s.kind],size,flavour.name,shadeNames[s.colour] + ' крем',s.cut ? 'в разрезе' : 'целиком',s.writing.trim()].filter(Boolean).join(', '));
     display({...s, tiers:bill.tiers, drip:isCake && s.drip, berries:isCake && s.berries, drawing:isCake && s.drawing});
     $('#items').replaceChildren(...bill.lines.map(([name,value]) => {
       const row = document.createElement('div');
@@ -369,7 +369,42 @@ const script = {
   Д:'M0 15L1 12H10L9 15M1 12Q5 8 6 1H10L8 12',
   А:'M0 12L8 0L9 12M2 9L10 7', М:'M0 12L3 1L5 10L11 0L9 12',
   Қ:'M3 0L1 12M11 0L2 7Q7 6 8 12H10L9 15',
-  К:'M3 0L1 12M11 0L2 7Q7 6 8 12H10'
+  К:'M3 0L1 12M11 0L2 7Q7 6 8 12H10',
+  Б:'M11 1Q7 0 3 1L1 12C11 14 12 3 2 6',
+  В:'M3 1L1 12C11 14 12 5 3 6C12 6 13 -2 1 2',
+  Г:'M1 12L3 1Q7 0 11 1',
+  Е:'M11 1Q7 0 3 1L1 12Q5 11 9 12M2 7L8 6',
+  Ё:'M11 1Q7 0 3 1L1 12Q5 11 9 12M2 7L8 6M5 -2v.3M9 -2v.3',
+  Ж:'M0 1Q2 5 5 6Q2 7 0 12M7 0L4 12M11 0Q9 5 5 6Q8 6 10 12',
+  З:'M1 3C6 -3 15 2 5 6C14 6 6 16 0 11',
+  И:'M3 0L1 12Q7 6 10 0L8 12',
+  Й:'M3 0L1 12Q7 6 10 0L8 12M5 -3Q7 0 10 -3',
+  Л:'M0 12Q3 13 5 1L10 0L8 12',
+  Н:'M3 0L1 12M2 7L9 5M10 0L8 12',
+  О:'M7 1C2 -1 -2 12 4 12C10 13 13 0 7 1Z',
+  П:'M1 12L3 1Q7 0 10 1L8 12',
+  Р:'M3 1L1 12M1 2C13 -4 13 8 2 7',
+  У:'M2 1Q3 9 7 7M11 0Q4 16 0 11',
+  Ф:'M7 0L4 12M6 2C0 1 -2 10 5 10C12 10 13 1 6 2Z',
+  Х:'M1 1C5 0 5 13 10 12M0 12L11 0',
+  Ц:'M3 0L1 12H10L9 15M10 0L8 12',
+  Ч:'M3 0Q-2 10 9 6M10 0L8 12',
+  Ш:'M2 0L0 12Q4 11 9 12L11 0M7 0L5 11',
+  Щ:'M2 0L0 12Q4 11 11 12L10 15M7 0L5 11M11 0L9 12',
+  Ъ:'M0 2Q2 0 5 1L3 12C12 13 13 4 4 6',
+  Ы:'M2 0L0 12C7 13 9 5 1 6M11 0L9 12',
+  Ь:'M4 0L2 12C11 14 13 4 3 6',
+  Э:'M2 2C13 -5 12 16 0 11M4 6H9',
+  Ю:'M2 0L0 12M1 7L4 6C6 -5 14 1 10 9C7 15 2 12 4 6',
+  Я:'M10 1C2 -2 -2 8 9 7Q4 7 0 12M10 1L8 12',
+  Ә:'M2 2C12 -5 12 13 4 12Q0 12 1 6H9',
+  Ғ:'M1 12L3 1Q7 0 11 1M0 7L7 6',
+  Ң:'M3 0L1 12M2 7L9 5M10 0L8 12H11L10 15',
+  Ө:'M7 1C2 -1 -2 12 4 12C10 13 13 0 7 1ZM1 6H10',
+  Ұ:'M1 0L5 7L11 0M5 7L4 12M1 8H9',
+  Ү:'M1 0L5 7L11 0M5 7L4 12',
+  Һ:'M3 0L1 12M2 6Q11 1 9 8L8 12',
+  І:'M3 1Q6 0 10 1M7 1L4 12M1 12H8'
 };
 
 function createPreview(canvas) {
@@ -488,13 +523,26 @@ function createPreview(canvas) {
 
   function inscription(text,r,y,chocolate,berries) {
     if (!text.trim()) return;
-    // Строки рвутся только между словами: берём раскладку, при которой буквы крупнее всего.
+    // Длинное слово делим пополам, остальные переносим целиком.
     const words = text.trim().split(/\s+/).flatMap(word => {
       const chars = Array.from(word), parts = [];
       while (chars.length>16) parts.push(chars.splice(0,Math.ceil(chars.length/2)));
       return [...parts,chars];
     });
-    const size = rows => Math.min(r*.024, r*(berries ? 1.3 : 1.43)/(Math.max(...rows.map(row=>row.length))*11), r*.50/(rows.length*20));
+    const x = berries ? .12 : .04, dy = berries ? .06 : .035;
+    const angle = -.09, advance = 13, leading = 24;
+    // В координатах круга оставляем запас на смещение, наклон и толщину крема.
+    const room = .98 - Math.hypot(x,dy/tilt);
+    const size = rows => {
+      let fit = .024;
+      rows.forEach((row,j) => {
+        const w = row.length*advance/2 + 3;
+        const h = (Math.abs(j-(rows.length-1)/2)*leading + 15)*.9;
+        const radius = Math.hypot(w + Math.abs(angle)*h, (h + Math.abs(angle)*w)/tilt);
+        fit = Math.min(fit,room/radius);
+      });
+      return r*fit;
+    };
     let rows, scale = 0;
     const lay = (from,done) => {
       if (from===words.length) {
@@ -509,14 +557,12 @@ function createPreview(canvas) {
       }
     };
     lay(0,[]);
-    g.save(); g.translate(r*(berries ? .12 : .04),y+r*(berries ? .06 : .035)); g.rotate(-.09); g.scale(scale,scale*.9);
+    g.save(); g.translate(r*x,y+r*dy); g.rotate(angle); g.scale(scale,scale*.9);
     rows.forEach((row,j) => {
       row.forEach((c,i) => {
         if (c===' ') return;
-        const lower = c.toLowerCase();
-        const path = script[c] || script[lower];
-        g.save(); g.translate((i-row.length/2)*11, (j-(rows.length-1)/2)*21-7);
-        if (c!==lower && !script[c]) { g.translate(0,-4); g.scale(1,1.33); }
+        const path = script[c];
+        g.save(); g.translate((i-(row.length-1)/2)*advance-5, (j-(rows.length-1)/2)*leading-7);
         for (const [offset,weight,ink] of [[1,2.4,'#47132055'],[0,2,chocolate?'#fff3dc':'#941139'],[-.45,.53,chocolate?'white':'#e07082']]) {
           g.save(); g.translate(0,offset);
           if (path) paint(path,null,ink,weight);

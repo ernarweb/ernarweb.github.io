@@ -69,12 +69,12 @@
     <section class="wrap section" id="light">
       <div class="section-head">
         <h2>Настройте <em>свет</em></h2>
-        <p>Перетащите софтбокс по кадру или нажмите на него, чтобы он перешёл на другую сторону. Посмотрите, куда падает тень.</p>
+        <p>Перетащите софтбокс по кадру или нажмите на него, чтобы он перешёл на другую сторону. <span id="lamp-keys" hidden>Двигать свет можно и стрелками на клавиатуре. </span>Посмотрите, куда падает тень.</p>
       </div>
       <div class="lab" hidden>
         <div class="stage">
           <canvas id="scene" width="1200" height="800" role="img" aria-label="Стул в свете софтбокса"></canvas>
-          <button id="lamp" aria-label="Передвинуть софтбокс стрелками" aria-describedby="position" hidden>
+          <button id="lamp" aria-label="Передвинуть софтбокс" aria-describedby="position" hidden>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3"/></svg>
           </button>
           <span class="sr" id="position" aria-live="polite"></span>
@@ -202,7 +202,8 @@
             <h3>Дополнительно</h3>
             <p>В цену часа входит до <span data-cena="included">5</span> человек вместе с фотографом и детьми. Каждый следующий — плюс <span data-cena="extra">1 000</span>&nbsp;₸ за час.</p>
             <div id="extras">
-              <label><input type="checkbox" value="makeup"><span>Гримёрка за <span data-cena="makeupHours">1</span> час до съёмки</span> <strong><span data-cena="makeup">2 000</span>&nbsp;₸</strong></label>
+              <label><input type="checkbox" id="makeup" value="makeup" aria-describedby="makeup-note"><span>Гримёрка за <span data-cena="makeupHours">1</span> час до съёмки</span> <strong><span data-cena="makeup">2 000</span>&nbsp;₸</strong></label>
+              <small id="makeup-note" hidden></small>
               <label><input type="checkbox" value="help">Помощь со светом <strong><span data-cena="help">4 000</span>&nbsp;₸/час</strong></label>
               <label><input type="checkbox" value="pet">С животным <strong><span data-cena="pet">2 000</span>&nbsp;₸</strong></label>
             </div>

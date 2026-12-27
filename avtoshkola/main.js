@@ -88,6 +88,17 @@ function setupMenu() {
 }
 
 function setupCalculator() {
+  const cost = byId('cost'), bar = byId('cost-bar'), summary = byId('summary');
+  function updateBar() {
+    const edge = bar.getBoundingClientRect();
+    if (!edge.height) return;
+    const field = cost.querySelector('.calculator :is(label,select):active') ||
+      document.activeElement?.closest('.calculator label, .calculator select');
+    const rect = field?.getBoundingClientRect();
+    const covered = rect && rect.bottom > edge.top && rect.top < edge.bottom && rect.left < edge.right;
+    bar.classList.toggle('visible', !covered && cost.getBoundingClientRect().top < edge.top &&
+      summary.getBoundingClientRect().top >= edge.bottom);
+  }
   const groupInput = byId('group'), language = byId('language'), dates = byId('dates');
   const choices = Array.from({length:3}, (_, i) => {
     const label = document.createElement('label');
@@ -125,6 +136,8 @@ function setupCalculator() {
     const end = addMonths(start, course.months);
     const endMonth = dateText(end, {month:'long', year:'numeric'});
     byId('total').textContent = money(course.cost);
+    byId('bar-course').textContent = course.category + (course.gear ? ' · ' + course.gear : '');
+    byId('bar-total').textContent = money(course.cost);
     byId('practice').textContent = course.hours + ' часов вождения';
     byId('finish').textContent = 'Начало ' + dateText(start) + '. Окончание: примерно ' + endMonth;
     const bills = installments(course, start, today);
@@ -146,7 +159,7 @@ function setupCalculator() {
     byId('message').textContent = message;
     byId('whatsapp').href = 'https://wa.me/77000000000?text=' + encodeURIComponent(message);
   }
-  byId('cost').addEventListener('change', refresh);
+  cost.addEventListener('change', refresh);
   window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) refresh();
@@ -157,6 +170,12 @@ function setupCalculator() {
   }
   tick();
   ['schedule', 'summary', 'plan', 'send'].forEach(id => { byId(id).hidden = false; });
+  window.addEventListener('scroll', updateBar, {passive:true});
+  window.addEventListener('resize', updateBar);
+  cost.addEventListener('focusin', updateBar);
+  cost.addEventListener('focusout', () => requestAnimationFrame(updateBar));
+  new ResizeObserver(updateBar).observe(cost);
+  updateBar();
 }
 
 // Координаты в плоскости площадки. Ось X смотрит вправо, Y вниз.
