@@ -96,6 +96,7 @@
 
     /* день, час, район */
     var d = days().filter(function(x){ return x.id === day; })[0], start = Math.min(hour * 60 - DOOR - m.travel, CLOSE * 60) - BUILD - m.packMin;
+    start -= start % 5; /* время начала до пяти минут, как говорят люди */
     var when = d.name.toLowerCase() + ', ' + d.date + ', к ' + hour + ':00';
     set('start', (moved ? 'Прежнее время уже не успеть, поставили ближайшее. ' : '') + 'Чтобы успеть к ' + hour + ':00, начнём собирать в ' + Math.floor(start / 60) + ':' + ('0' + start % 60).slice(-2) + '.');
     var zone = document.querySelector('input[name=zone]:checked'), ship = price(zone.value);
