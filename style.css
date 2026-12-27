@@ -139,7 +139,10 @@ h1, h2 {
 [data-theme="tancy"] { --paper: #ffbdd6; }
 [data-theme="deti"] { --paper: #ade1ff; }
 [data-theme="otdelka"] { --paper: #d6cbff; }
-:is([data-theme="dental"], [data-theme="tancy"], [data-theme="deti"], [data-theme="otdelka"]) {
+[data-theme="avtoshkola"] { --paper: #3f4d58; }
+[data-theme="torty"] { --paper: #ffe6c4; }
+[data-theme="fotostudiya"] { --paper: #33302a; }
+:is([data-theme="dental"], [data-theme="tancy"], [data-theme="deti"], [data-theme="otdelka"], [data-theme="torty"]) {
   --ink: var(--black);
   --action: var(--black);
   --action-ink: white;
@@ -449,17 +452,19 @@ footer { margin-top: clamp(64px, 9vw, 140px); }
   .picker, .ready .rail { margin: 0; padding: 0; overflow: visible; }
   .picker { flex-direction: column; gap: 0; align-items: flex-start; }
   .picker button {
-    font-size: 34px;
+    font-size: 29px;
     letter-spacing: -.04em;
     font-variation-settings: "opsz" 32;
     line-height: 1.1;
-    padding-block: 11px;
+    padding-block: 8px;
   }
   /* Минимальная непрозрачность для контраста текста 4.5:1 на каждом фоне. */
   .picker button[aria-pressed="false"] { opacity: var(--muted, .55); }
   [data-theme="beauty"], [data-theme="otdelka"], [data-theme="tancy"] { --muted: .62; }
   [data-theme="flowers"], [data-theme="deti"] { --muted: .61; }
   [data-theme="dental"] { --muted: .59; }
+  [data-theme="avtoshkola"] { --muted: 0.65; }
+  [data-theme="torty"] { --muted: .61; }
   [data-theme="mebel"] { --muted: .66; }
   [data-theme="remont"] { --muted: .77; }
   [data-theme="parts"] { --muted: .93; }
