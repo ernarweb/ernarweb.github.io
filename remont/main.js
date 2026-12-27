@@ -87,7 +87,7 @@ const guidance = {
   ],
   sound: [
     'Звук мог переключиться на беспроводные наушники. Ещё одна причина — загрязнение или повреждение динамика.',
-    'Если устройство исправно в остальном, проверьте громкость и куда выводится звук. Не протыкайте сетку динамика.'
+    'Если устройство исправно в остальном, проверьте громкость и настройки вывода звука. Не протыкайте сетку динамика.'
   ],
   camera: [
     'Камеру может закрывать чехол. После удара иногда выходит из строя сам модуль.',
@@ -99,7 +99,7 @@ const guidance = {
   ],
   keys: [
     'Могли повредиться контакты клавиатуры или шлейф, который соединяет её с платой.',
-    'Не поддевайте клавиши. Если пролили жидкость, выключите ноутбук, когда это безопасно, и не подключайте зарядку.'
+    'Не поддевайте клавиши. Если пролили жидкость, отключите питание и выключите ноутбук, если это безопасно. Не включайте и не заряжайте его.'
   ],
   blue: [
     'Причиной может быть сбой драйвера, оперативной памяти или накопителя.',
@@ -115,7 +115,7 @@ function duration({minHours, maxHours}) {
   const days = hours => Math.ceil(hours / 8);
   if (maxHours <= 8) return minHours + '–' + maxHours + ' ч';
   if (minHours < 8) return minHours + ' ч – ' + days(maxHours) + ' дн.';
-  const [from, to] = [days(minHours), days(maxHours)];
+  const [from, to] = [Math.floor(minHours / 8), days(maxHours)];
   return (from === to ? from : from + '–' + to) + ' дн.';
 }
 
@@ -201,6 +201,8 @@ function setupCalculator() {
   const devices = readPrices();
   const showColumn = setupPrices(devices);
   const examples = ['iPhone 13', 'Samsung Galaxy A54', 'Lenovo IdeaPad 3', 'iPad Air 5'];
+  // Цены в таблице общие для всей категории: говорим об этом рядом с полем модели.
+  const categories = ['iPhone', 'телефонов Android', 'ноутбуков', 'планшетов'];
   const model = $('#model');
   const issues = $('#issues');
   const quote = $('.quote');
@@ -225,12 +227,12 @@ function setupCalculator() {
     const message = [
       'Здравствуйте! Хочу уточнить стоимость ремонта.',
       'Устройство: ' + device.name + '.',
-      'Модель: ' + (device.model.trim() || 'не указана') + '.'
+      'Модель: ' + (device.model.trim().replace(/\.+$/, '') || 'не указана') + '.'
     ];
     if (hasChoice) {
       message.push('Что случилось: ' + choices.map(item => item.name.toLowerCase()).join(', ') + '.',
         'Работа и детали: примерно ' + price + '.',
-        'Примерный срок: ' + time,
+        'Примерный срок: ' + time + (time.endsWith('.') ? '' : '.'),
         'При ремонте диагностика бесплатная, без ремонта — ' + fee + ' за устройство.');
     } else {
       message.push('Пока не знаю, что сломалось. Подскажите, как пройти диагностику?');
@@ -242,6 +244,7 @@ function setupCalculator() {
     device = devices[index];
     model.placeholder = 'Например, ' + examples[index];
     model.value = device.model;
+    $('#model-hint').textContent = 'Цена примерная для всех ' + categories[index] + ', от модели она здесь не меняется. Модель попадёт в сообщение, и мастер уточнит стоимость.';
     const rows = device.repairs.map(repair => {
       const row = makeFault(repair);
       const selected = device.selected.has(repair.fault);

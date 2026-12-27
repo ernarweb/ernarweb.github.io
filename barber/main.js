@@ -17,6 +17,22 @@ $$('.list li').forEach((li, k) => {
   li.append(b);
 });
 
+/* "want this one" under every photo; haircuts can also be changed in the form */
+const SCISSORS = 'Удлинённая', noLook = s => s === 'Борода' || s === 'Под машинку' || s === 'Отец и сын';
+chip($('#looks'), 'l', '', 'Решим на месте', true);
+$$('.mosaic figure').forEach(f => {
+  const name = f.querySelector('b').textContent, beard = name === 'Борода';
+  const look = beard ? null : chip($('#looks'), 'l', name, name, false);
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'pick want', textContent: 'Хочу такую' });
+  b.setAttribute('aria-label', 'Хочу такую: ' + name);
+  b.onclick = () => {
+    if (beard) $('input[name=s][value="Борода"]').checked = true;
+    else { look.checked = true; if (noLook(val('s').value)) $('input[name=s]').checked = true; }
+    update(); (look || val('s')).focus({ preventScroll: true }); $('#zapis').scrollIntoView();
+  };
+  f.append(b);
+});
+
 /* clipper guards: hair grows about 0.35 mm a day */
 const G = {
   0: [0.5, 'Почти кожа. Самый контрастный вариант, но отрастает заметнее всех.'],
@@ -37,47 +53,95 @@ function showGuard() {
   $('#g-grow').textContent = `Через две недели будет около ${Math.round(len + 5)} мм.`;
   $('#g-go').textContent = 'Записаться с номером ' + n;
 }
-/* the guard picked above and the one in the form are the same choice */
+/* Номер из примера переносится в заявку только по кнопке. */
 function setGuard() {
   const n = $('input[name=g]:checked').value;
   $(`input[name=gf][value="${n}"]`).checked = true;
-  if (val('s').value === 'Борода') $('input[name=s]').checked = true;
+  const service = val('s').value;
+  if (service === 'Борода' || service === 'Отец и сын') $('input[name=s]').checked = true;
+  if (val('l').value === SCISSORS || (val('l').value === 'Фейд' && n > 1)) $('input[name=l]').checked = true;
   update();
 }
-$('.guards').addEventListener('change', () => { showGuard(); setGuard(); });
+$('.guards').addEventListener('change', showGuard);
 $('#g-go').addEventListener('click', setGuard);
 
 /* today and the next six days in Petropavl, whatever the visitor's time zone */
 const HOURS = [10, 12, 14, 16, 18, 19, 20], CLOSE = 21;
-const part = {};
-new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Almaty', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' })
-  .formatToParts(new Date()).forEach(p => { part[p.type] = Number(p.value); });
-for (let i = part.hour < 19 ? 0 : 1, k = 0; k < 7; i++, k++) {
-  const t = new Date(part.year, part.month - 1, part.day + i);
-  const v = `${['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][t.getDay()]} ${t.getDate()}.${String(t.getMonth() + 1).padStart(2, '0')}`;
-  chip($('#days'), 'd', v, (['Сегодня, ', 'Завтра, '][i] || '') + v, i === 1).dataset.today = i === 0 ? '1' : '';
+const DAY = 86400000, ZONE = 5 * 3600000;
+let calendar = '';
+function updateDays(today, start) {
+  const key = today + '/' + start;
+  if (calendar === key) return;
+  calendar = key;
+  const previous = val('d');
+  const focused = $('#days').contains(document.activeElement);
+  const first = today + start * DAY;
+  const chosen = previous ? Math.min(first + 6 * DAY, Math.max(first, Number(previous.value))) : today + DAY;
+  $('#days').replaceChildren();
+  for (let i = start; i < start + 7; i++) {
+    const stamp = today + i * DAY, date = new Date(stamp);
+    const label = `${['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][date.getUTCDay()]} ${date.getUTCDate()}.${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
+    chip($('#days'), 'd', String(stamp), (['Сегодня, ', 'Завтра, '][i] || '') + label, stamp === chosen).dataset.label = label;
+  }
+  if (focused) val('d').focus({ preventScroll: true });
 }
 HOURS.forEach(h => chip($('#times'), 't', h + ':00', h + ':00', h === 18));
 
 const val = n => $(`#form input[name=${n}]:checked`);
-function update() {
+function announce(id, text) {
+  const el = $(id);
+  if (el.textContent !== text) el.textContent = text;
+}
+function update(keepNotice = false) {
   const s = val('s'), min = Number(s.dataset.min);
   const fits = h => h * 60 + min <= CLOSE * 60;
-  const free = h => fits(h) && !(val('d').dataset.today && h <= part.hour);
-  if (!HOURS.some(free)) $('input[name=d][data-today=""]').checked = true;
-  $$('input[name=t]').forEach(t => { t.disabled = !free(parseInt(t.value)); });
+  const now = Date.now() + ZONE, today = Math.floor(now / DAY) * DAY;
+  const soon = (now - today) / 60000 + 30;
+  updateDays(today, HOURS.some(h => fits(h) && h * 60 >= soon) ? 0 : 1);
+  const day = val('d');
+  $$('input[name=t]').forEach(t => {
+    const h = parseInt(t.value);
+    const late = Number(day.value) === today && h * 60 < soon;
+    t.parentElement.hidden = late;
+    t.disabled = late || !fits(h);
+  });
   if (val('t').disabled) $$('input[name=t]:not(:disabled)').pop().checked = true;
-  $('#hint').textContent = HOURS.every(fits) ? '' : `Эта услуга дольше, поэтому последняя запись в ${HOURS.filter(fits).pop()}:00.`;
-  $('#guard-field').hidden = s.value === 'Борода';
+  if (!keepNotice) announce('#hint', HOURS.every(fits) ? '' : `Эта услуга дольше, поэтому последняя запись в ${HOURS.filter(fits).pop()}:00.`);
+  const look = noLook(s.value) ? '' : val('l').value;
+  $('#look-field').hidden = noLook(s.value);
+  const guard = s.value !== 'Борода' && s.value !== 'Отец и сын' && look !== SCISSORS;
+  $('#guard-field').hidden = !guard;
+  $('#guard-field legend').textContent = s.value === 'Под машинку' ? 'Насадка' : 'Насадка по бокам';
+  $$('input[name=gf]').forEach(input => {
+    input.parentElement.hidden = look === 'Фейд' && input.value > 1;
+    input.disabled = input.parentElement.hidden;
+  });
+  if (val('gf').disabled) $('input[name=gf]').checked = true;
   const n = val('gf').value;
-  const line = `${s.value}, ${val('b').value}, ${val('d').value} в ${val('t').value}` + (n && s.value !== 'Борода' ? `, насадка №${n} (${mm(G[n][0])})` : '');
+  const style = !look ? '' : s.value === 'Стрижка и борода' ? ', стрижка ' + look.toLowerCase() : ` (${look.toLowerCase()})`;
+  const line = `${s.value}${style}, ${val('b').value}, ${day.dataset.label} в ${val('t').value}` + (n && guard ? `, насадка №${n} (${mm(G[n][0])})` : '');
   $('#sum').textContent = money(Number(s.dataset.price));
-  $('#recap').textContent = line;
+  announce('#recap', line);
   $('#send').href = 'https://wa.me/77000000000?text=' + encodeURIComponent(`Здравствуйте! Хочу записаться в «Вихор»: ${line}. Это время свободно?`);
 }
-$('#form').addEventListener('change', update);
+$('#form').addEventListener('change', () => { moved = false; update(); });
 $('#form').addEventListener('submit', e => e.preventDefault());
 showGuard(); update();
+
+let moved = false;
+function refresh(event) {
+  const day = val('d').value, time = val('t').value;
+  update(moved);
+  if (day !== val('d').value || time !== val('t').value) {
+    moved = true;
+    event?.preventDefault();
+  }
+  if (moved) announce('#hint', 'Прежнее время уже недоступно. Проверьте новый день и время перед отправкой.');
+}
+$('#send').addEventListener('click', refresh);
+setInterval(() => refresh(), 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+window.addEventListener('pageshow', () => refresh());
 
 if ('IntersectionObserver' in window) {
   document.documentElement.classList.add('js');

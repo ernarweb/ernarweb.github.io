@@ -33,7 +33,7 @@ function estimate(room, choice) {
   add(canvas.value + ' полотно, ' + qty(room.area) + ' м²', canvas, room.area);
   add('Профиль, ' + qty(room.perimeter) + ' м', profile, room.perimeter);
   add('Светильники, ' + lights + ' шт.', $('.lighting .extra .rate'), lights);
-  add('Монтаж люстры', $('.lighting .check .rate'), Number(chandelier));
+  add('Монтаж люстры', $('#chandelier').closest('label').querySelector('.rate'), Number(chandelier));
   add('Ниша, ' + qty(rail / 100) + ' м', $('#niche').closest('label').querySelector('.rate'), rail / 100);
   add('Обводка труб, ' + pipes + ' шт.', $('#pipes').closest('.extra').querySelector('.rate'), pipes);
   const total = [0, 1].map(i => rows.reduce((sum, row) => sum + row.sum[i], 0));
@@ -321,6 +321,13 @@ function updateCeiling() {
   $('#rail-error').textContent = rail === null ? 'Введите длину ниши в целых сантиметрах от 10 до ' + money(Math.min(3000, around)) + '.' : '';
   currentRoom = room;
   currentChoice = { lights, pipes, rail, chandelier, canvas: selected('canvas'), profile: selected('profile') };
+  // Дополнительные настройки спрятаны, поэтому на кнопке видно, что сейчас учтено в цене.
+  const options = [currentChoice.canvas.value.toLowerCase() + ' полотно', currentChoice.profile.value.toLowerCase() + ' профиль'];
+  if (chandelier) options.push('люстра');
+  if (niche) options.push('ниша для штор');
+  if (pipes) options.push('обводка труб');
+  $('#more-now').textContent = 'Сейчас ' + options.slice(0, -1).join(', ') + ' и ' + options.at(-1);
+  if (rail === null || pipes === null) $('#more').open = true;
   $('#area').textContent = room ? qty(room.area) + ' м²' : '—';
   $('#perimeter').textContent = room ? qty(room.perimeter) + ' м' : '—';
   $('#corners').textContent = room ? (room.cutW ? 6 : 4) : '—';
@@ -335,12 +342,34 @@ function updateCeiling() {
     currentEstimate = null;
     breakdown([]);
     showQuote('ceiling', null);
+    if (rail === null || pipes === null) {
+      const summary = $('#ceiling-sum');
+      summary.textContent = 'Проверьте ';
+      for (const [id, label] of [['rail', 'длину ниши'], ['pipes', 'количество труб']]) {
+        const input = $('#' + id);
+        if (input.getAttribute('aria-invalid') !== 'true') continue;
+        const link = document.createElement('a');
+        link.href = '#' + id;
+        link.textContent = label;
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          $('#more').open = true;
+          input.focus({ preventScroll: true });
+          input.scrollIntoView({ block: 'center' });
+        });
+        if (summary.childElementCount) summary.append(' и ');
+        summary.append(link);
+      }
+    }
     return;
   }
   currentEstimate = estimate(room, currentChoice);
   breakdown(currentEstimate.rows);
   updateLink();
 }
+
+// Ссылка из справки ведёт к полотну внутри закрытого блока.
+$('.guide a[href="#canvas-choice"]').addEventListener('click', () => { $('#more').open = true });
 
 $('#reset').addEventListener('click', () => {
   arrangement = '';
@@ -361,7 +390,8 @@ function updateRepair() {
     return;
   }
   // В разметке указаны ориентиры сроков для квартиры площадью 50 м².
-  const days = numbers(level.dataset.days).map(d => Math.ceil(d * Math.max(.4, area / 50)));
+  const tenths = Math.max(200, Math.round(area * 10));
+  const days = numbers(level.dataset.days).map(d => Math.ceil(d * tenths / 500));
   const unit = days[1] % 10 === 1 && days[1] % 100 !== 11 ? 'дня' : 'дней';
   const duration = 'Примерный срок — от ' + days[0] + ' до ' + days[1] + ' ' + unit + '.';
   $('#duration').textContent = duration;

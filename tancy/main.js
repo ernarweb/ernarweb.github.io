@@ -21,8 +21,8 @@ function initMenu() {
     header.classList.toggle('expanded', open);
   }
   toggle.addEventListener('click', () => setOpen(!header.classList.contains('expanded')));
-  header.addEventListener('click', event => {
-    if (event.target.closest('a')) setOpen(false);
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target) || event.target.closest('a')) setOpen(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && header.classList.contains('expanded')) {
@@ -137,6 +137,7 @@ function initSchedule() {
 
   function hasExpired() {
     if (!selected || selected.start > Date.now()) return false;
+    if (document.activeElement === booking) $('.close').focus();
     booking.hidden = true;
     booking.removeAttribute('href');
     $('#expired').textContent = 'Занятие уже началось. Закройте окно и выберите другое время.';
@@ -167,6 +168,7 @@ function initSchedule() {
   function lessonButton(lesson) {
     const button = element('button', '', 'lesson');
     button.type = 'button';
+    button.dataset.start = lesson.start;
     button.setAttribute('aria-haspopup', 'dialog');
     const time = element('span', '', 'time');
     if (lesson === week.next) {
@@ -181,6 +183,10 @@ function initSchedule() {
     return button;
   }
 
+  // Кроме одного дня можно выбрать сразу выходные или всю неделю.
+  const isWeekend = day => day.day === 0 || day.day === 6;
+  const inChoice = day => active === 'all' || (active === 'weekend' ? isWeekend(day) : active === String(day.date));
+
   function showDay(value) {
     active = value;
     for (const button of daysBox.children) {
@@ -190,7 +196,7 @@ function initSchedule() {
     const visible = [];
     const total = week.days.reduce((sum, day) => sum + day.lessons.length, 0);
     for (const day of week.days) {
-      if (!day.lessons.length || (active !== 'all' && active !== String(day.date))) continue;
+      if (!day.lessons.length || !inChoice(day)) continue;
       const prefix = day.date === week.today ? 'сегодня, ' : day.date === week.today + DAY ? 'завтра, ' : '';
       const label = capital(prefix + weekday(day.date)) + ', ' + printDate(day.date);
       list.append(element('p', label, 'day-label'));
@@ -228,7 +234,9 @@ function initSchedule() {
       : 'Нет занятий с таким сочетанием фильтров.';
   }
 
-  function updateWeek(keepDay = false) {
+  function updateWeek(keepDay = false, nearest = false) {
+    const focus = document.activeElement;
+    const onDay = daysBox.contains(focus), onResult = results.contains(focus);
     const filters = { name: direction.value, level: level.value, who: who.value };
     week = getWeek(Date.now(), slots, filters);
     const { today, days, next } = week;
@@ -245,27 +253,43 @@ function initSchedule() {
       button.type = 'button';
       button.value = String(day.date);
       button.disabled = !day.lessons.length;
-      button.setAttribute('aria-label', weekday(day.date) + ', ' + printDate(day.date)
+      const near = day.date === today ? 'Сегодня' : day.date === today + DAY ? 'Завтра' : '';
+      button.setAttribute('aria-label', (near && near + ', ') + weekday(day.date) + ', ' + printDate(day.date)
         + (button.disabled ? ', нет занятий' : ''));
-      button.append(element('span', shortDays[day.day]), element('b', String(new Date(day.date).getUTCDate())));
+      button.append(element('span', near || shortDays[day.day]), element('b', String(new Date(day.date).getUTCDate())));
       return button;
     });
+    const weekendDays = days.filter(day => isWeekend(day) && day.lessons.length);
+    const label = weekendDays.map(day => shortDays[day.day]).join(' и ').toLowerCase();
+    const weekend = element('button', label ? capital(label) : 'Сб и вс');
+    weekend.type = 'button';
+    weekend.value = 'weekend';
+    weekend.disabled = !weekendDays.length;
+    weekend.setAttribute('aria-label', weekendDays.map(day => weekday(day.date) + ', ' + printDate(day.date)).join(' и ') || 'В выходные занятий нет');
     const all = element('button', 'Все дни');
     all.type = 'button';
     all.value = 'all';
-    buttons.push(all);
+    // Быстрый выбор стоит первым, за ним остальные дни недели.
+    // Остался один выходной: его кнопка уже есть среди дней, вторая такая же не нужна.
+    buttons.splice(2, 0, ...(weekendDays.length === 1 ? [all] : [weekend, all]));
     daysBox.replaceChildren(...buttons);
-    daysBox.hidden = !next;
     const keep = keepDay && buttons.some(button => button.value === active && !button.disabled);
     if (!keepDay) expanded = false;
-    showDay(keep ? active : 'all');
+    // Сначала показываем только ближайший день с занятиями, а не всю неделю.
+    showDay(keep ? active : nearest && next ? String(next.date) : 'all');
+    if (onDay || onResult) {
+      const same = onDay ? buttons.find(b => b.value === focus.value && !b.disabled)
+        : focus.dataset.start ? results.querySelector(`[data-start="${focus.dataset.start}"]`)
+        : results.querySelector(focus.classList.contains('more-days') ? '.more-days' : 'button');
+      (same || buttons.find(b => b.value === active) || all).focus({ preventScroll: true });
+    }
   }
 
   function resetFilters(name = '') {
     direction.value = name;
     level.value = '';
     who.value = '';
-    updateWeek();
+    updateWeek(false, !name);
   }
 
   daysBox.addEventListener('click', event => {
@@ -296,7 +320,7 @@ function initSchedule() {
   function refresh() {
     const now = Date.now();
     if (dialog.open) hasExpired();
-    else if (week.today !== studioDate(now) || week.next?.start <= now || soonest?.start <= now) updateWeek(true);
+    else if (week.today !== studioDate(now) || week.next?.start <= now || soonest?.start <= now) updateWeek(true, true);
   }
 
   function onMinute() {
@@ -306,7 +330,7 @@ function initSchedule() {
     }, 60020 - Date.now() % 60000);
   }
 
-  updateWeek();
+  updateWeek(false, true);
   $('#planner').hidden = false;
   $('#weekly').hidden = true;
   onMinute();

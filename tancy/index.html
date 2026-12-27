@@ -18,8 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&amp;family=Unbounded:wght@600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="main.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M7 17h12a6 6 0 1 0-1.8 4.300' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3Ccircle cx='25' cy='23' r='2.600' fill='%23ff702d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1b5a227f">
+  <script defer src="main.js?v=863db748"></script>
 <!-- nazad --><link rel="stylesheet" href="../nazad.css?v=f8c83c4a"><!-- /nazad -->
 </head>
 <body id="top">
@@ -49,8 +50,13 @@
       <a href="#rent">Аренда</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="phone" href="tel:+77000000000">+7 700 000-00-00</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>
+    <a class="phone" href="tel:+77000000000" aria-label="Позвонить в студию, +7 700 000-00-00">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-4l-5-2-2 2a16 16 0 0 1-6-6l2-2-2-5Z"/>
+      </svg>
+      <span>+7 700 000-00-00</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden>
       Меню <span aria-hidden="true"></span>
     </button>
   </header>
@@ -106,6 +112,7 @@
         <p><span id="range"></span>Петропавловск (UTC+5)</p>
       </div>
       <div id="planner" hidden>
+        <div class="days" id="days" role="group" aria-label="День занятия"></div>
         <div class="filters">
           <label>Направление
             <select id="direction"><option value="">Все направления</option></select>
@@ -122,7 +129,6 @@
           </label>
           <button type="button" class="reset" id="reset">Сбросить</button>
         </div>
-        <div class="days" id="days" role="group" aria-label="День занятия"></div>
         <p class="sr" id="schedule-status" role="status" aria-atomic="true"></p>
         <div id="results"></div>
       </div>
@@ -310,7 +316,7 @@
     </div>
   </dialog>
 <!-- nazad --><a class="nazad" href="../#tancy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
-<script src="../primerka.js?v=23195b49" defer></script>
+<script src="../primerka.js?v=e5f2228c" defer></script>
 <script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
 </body>
 </html>

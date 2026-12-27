@@ -115,7 +115,7 @@ nav { gap: clamp(18px, 2.15vw, 34px); margin-inline: auto; }
   stroke-linejoin: miter;
 }
 .question { font-size: min(7.85vw, 7.75rem); font-weight: 700; letter-spacing: -.065em; line-height: 1; }
-h1 { margin: clamp(14px, 1.5vw, 24px) 0 clamp(26px, 3vw, 46px); font-size: clamp(1rem, 1.88vw, 1.9375rem); font-weight: 400; letter-spacing: -.027em; line-height: 1.24; }
+h1 { max-width: 100%; margin: clamp(14px, 1.5vw, 24px) 0 clamp(26px, 3vw, 46px); font-size: clamp(1rem, 1.88vw, 1.9375rem); font-weight: 400; letter-spacing: -.027em; line-height: 1.24; }
 .slides { background: #d7dce3; }
 .slides img, .duo > img { position: absolute; inset: 0; }
 .slide-controls {
@@ -173,10 +173,9 @@ legend span, .model label span { color: var(--muted); font-weight: 400; font-siz
   transition: color .15s, background-color .15s;
 }
 .devices input:checked + span { color: #fff; background: var(--blue); }
-.model-box { position: relative; }
-.model-box svg { position: absolute; top: calc(50% - 11px); left: 20px; color: var(--muted); width: 22px; height: 22px; pointer-events: none; }
+.model-hint { margin-top: 10px; color: var(--muted); font-size: 1rem; line-height: 1.4; }
 #model, .price-filter select { background: #fff; width: 100%; border: 2px solid #7b8597; border-radius: var(--control); }
-#model { height: 64px; padding: 0 14px 0 54px; }
+#model { height: 64px; padding: 0 14px; }
 #model::placeholder { color: var(--muted); opacity: 1; }
 .diagnosis { margin-top: clamp(28px, 2.65vw, 44px); align-items: start; }
 .fault + .fault { margin-top: 8px; }
@@ -383,8 +382,7 @@ footer p + p { margin-top: 12px; overflow-wrap: anywhere; }
   legend, .model label { margin-bottom: 10px; }
   .devices { grid-template-columns: .9fr 1.1fr; gap: 3px; padding: 4px; }
   .devices span { min-height: 48px; padding: 5px 3px; }
-  #model { height: 56px; padding-left: 44px; }
-  .model-box svg { left: 14px; width: 20px; }
+  #model { height: 56px; }
   .diagnosis { display: block; }
   .fault input { scroll-margin-block: 14px 164px; }
   .option { min-height: 50px; padding: 12px; gap: 10px; }

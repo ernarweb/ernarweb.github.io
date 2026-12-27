@@ -16,11 +16,16 @@
   const clean = value => [...String(value || '').replace(/(?!\u200d)[\p{Cc}\p{Cf}\p{Cs}\p{Pi}\p{Pf}\p{Zl}\p{Zp}"'`‚„＂＇<>@]/gu, '').replace(/(?:\+?\d[\s().-]*){9,}|https?:\/\/|www\./gi, '').replace(/\s+/g, ' ').trim()].slice(0, 40).join('');
   const ATTRIBUTES = ['aria-label', 'data-msg', 'value', 'title', 'alt'];
   // Каждое место запоминается вместе с исходным текстом: название можно менять сколько угодно раз.
-  const places = [];
+  const places = [], titul = document.title;
+  // В примерке подвал не называет чужой бизнес вымышленным, а рассказ о самом имени примера меняет заголовок (data-svoe).
+  const chestno = text => text
+    .replace(/(?:Стоматология «[^»]*» вымышлена|«[^»]*»\s[—-]\sвымышленн[а-яё]+[^:]*):\s*название,\s*адрес/i, 'Адрес')
+    .replace(/«Ровно» — демонстрационный сайт\./i, 'Демонстрационный сайт.')
+    .replace(/Название(?: «[^»]*»| студии)?, адрес и телефон придуманы\./i, 'Адрес и телефон придуманы.');
   const swap = (text, name) => text.replace(quoted, () => `«${name}»`).replace(whole, (all, before, after) => before + name + after).replace(start, () => name);
   function collect(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, node => /SCRIPT|STYLE/.test(node.parentNode.nodeName) ? 2 : 1);
-    while (walker.nextNode()) { const node = walker.currentNode, text = node.data; if (swap(text, '\u0001') !== text) places.push({ node, text, bare: whole.test(text) }); }
+    while (walker.nextNode()) { const node = walker.currentNode, text = node.data; if (swap(text, '\u0001') !== text || chestno(text) !== text) places.push({ node, text, bare: whole.test(text.replace(/[«»]/g, '')) }); }
     for (const element of root.querySelectorAll(ATTRIBUTES.map(name => `[${name}]`).join())) for (const attribute of ATTRIBUTES) {
       const text = element.getAttribute(attribute); if (text && swap(text, '\u0001') !== text) places.push({ element, attribute, text });
     }
@@ -46,21 +51,28 @@
   function fit(element) {
     element.style.fontSize = ''; const base = parseFloat(getComputedStyle(element).fontSize), title = element.nodeName === 'H1', head = !title && element.closest('header');
     if (title) for (const part of [element, ...element.querySelectorAll('span')]) if (!part.closest('.sr')) part.style.whiteSpace = document.documentElement.classList.contains('primerka') ? 'normal' : '';
-    element.style.overflowWrap = ''; let size = base;
+    element.style.overflowWrap = ''; if (!title) element.style.whiteSpace = ''; let size = base;
     const right = () => { const range = document.createRange(); range.selectNodeContents(element); return Math.max(...[...range.getClientRects()].map(rect => rect.right), 0); };
-    const wide = () => right() > page() - 12 || element.scrollWidth - element.clientWidth > Math.max(2, (element.slack || 0) + 2) && getComputedStyle(element).display !== 'inline' || head && head.offsetHeight > head.normal + 2 || title && element.offsetHeight > element.normal * 1.9;
-    while (size > base * (title ? .6 : .55) && wide()) { size -= Math.max(.5, base * .04); element.style.fontSize = size + 'px'; }
-    if (title && right() > page() - 12) element.style.overflowWrap = 'anywhere';
-    if (head && wide()) element.style.fontSize = base * .84 + 'px'; // всё равно в две строки: пусть читается
+    const wide = () => right() > page() - 12 || element.scrollWidth - element.clientWidth > Math.max(2, (element.slack || 0) + 2) && getComputedStyle(element).display !== 'inline' || head && (head.offsetHeight > head.normal + 2 || head.scrollWidth > head.clientWidth + 1) || title && element.offsetHeight > element.normal * 1.9;
+    while (size > base * (title ? .6 : element.closest('footer,.foot') ? .3 : .55) && wide()) { size -= Math.max(.5, base * .04); element.style.fontSize = size + 'px'; }
+    const over = () => right() > page() - 12 || element.scrollWidth > element.clientWidth + 2 || head && head.scrollWidth > head.clientWidth + 1;
+    if (over()) { element.style.overflowWrap = 'anywhere'; if (!title) element.style.whiteSpace = 'normal'; }
+    if (head && wide() && !over()) { element.style.fontSize = base * .84 + 'px'; if (over()) element.style.fontSize = size + 'px'; } // всё равно в две строки: пусть читается
   }
-  const fitAll = () => named().forEach(fit);
+  const fitAll = () => {
+    // Очень длинное слово без пробелов разрешаем переносить и в обычном тексте.
+    const long = window.nazvanie !== brand && /\S{16,}/.test(window.nazvanie || '');
+    for (const { node } of places) if (node?.parentElement && !named().includes(node.parentElement)) node.parentElement.style.overflowWrap = long ? 'anywhere' : '';
+    named().forEach(fit);
+  };
   // Плашка сверху честно говорит, что это примерка, и ведёт к Ернару.
   function strip(name) {
-    const old = [...document.querySelectorAll('body *')].find(element => /^Демо-сайт/.test(element.textContent.trim()) && element.querySelector('a') && element.children.length < 4);
+    // Плашка запоминается: после первой примерки она уже не начинается со слов «Демо-сайт».
+    const old = strip.place ||= [...document.querySelectorAll('body *')].find(element => /^Демо-сайт/.test(element.textContent.trim()) && element.querySelector('a') && element.children.length < 4);
     if (!old) return;
     strip.was ||= old.innerHTML; old.innerHTML = strip.was; if (name === brand) return;
     const link = old.querySelector('a'); link.href = 'https://ig.me/m/ernar.web'; link.textContent = 'Хочу такой сайт';
-    const text = document.createElement('span'); text.textContent = `Примерка для «${name}». Телефон, адрес и цены ненастоящие. `; old.replaceChildren(text, link);
+    const text = document.createElement('span'); text.style.overflowWrap = 'anywhere'; text.textContent = `Примерка для «${name}». Телефон, адрес и цены ненастоящие. `; old.replaceChildren(text, link);
   }
   // Рисованный логотип танцев: вместо него название набирается крупно, слова не рвутся.
   function drawn() {
@@ -71,35 +83,51 @@
     let size = Math.min(page() * .15, 116);
     word.style.cssText = `display:block;width:94%;font:900 ${size}px/.94 Montserrat,Unbounded,sans-serif;letter-spacing:-.045em;text-transform:uppercase;transform:skewX(-8deg);transform-origin:0 100%;overflow-wrap:normal;word-break:normal;hyphens:none`;
     while (size > 20 && (word.offsetHeight > page() * .5 || word.scrollWidth > word.clientWidth)) word.style.fontSize = (size -= 1.5) + 'px';
+    if (word.scrollWidth > word.clientWidth) word.style.overflowWrap = 'anywhere';
   }
   // Сообщения, которые пример собирает сам (заявка в WhatsApp), тоже с новым названием.
   const encode = window.encodeURIComponent, mine = text => window.nazvanie && window.nazvanie !== brand ? String(text).replace(quoted, () => `«${window.nazvanie}»`) : text;
-  window.encodeURIComponent = value => encode(typeof value === 'string' ? mine(value) : value);
+  // Готовая ссылка помнит исходный текст: при следующей смене названия она собирается из него.
+  const coded = new Map(), key = code => code.replace(/'/g, '%27');
+  window.encodeURIComponent = value => {
+    if (typeof value !== 'string' || mine(value) === value) return encode(value);
+    const code = encode(mine(value)); if (coded.size > 200) coded.clear(); coded.set(key(code), value); return code;
+  };
   // Ссылки и поля с готовым текстом: исходный текст хранится, чтобы название можно было менять снова.
-  const ready = new WeakMap();
+  const ready = new WeakMap(), made = new WeakMap();
+  function renew(place, property) {
+    const now = place[property], saved = made.get(place), was = saved && saved.now === now ? saved.was : now, next = mine(was);
+    if (next !== now) place[property] = next;
+    if (next !== was) made.set(place, { was, now: next });
+  }
   function late() {
     const own = window.nazvanie && window.nazvanie !== brand;
     for (const link of document.querySelectorAll('a[href*="text="]')) {
       const saved = ready.get(link), from = saved && saved.now === link.href ? saved.was : link.href;
-      let text = ''; try { text = decodeURIComponent(from.split('text=')[1].split('&')[0]); } catch { continue; }
+      const code = from.split('text=')[1].split('&')[0];
+      let text = coded.get(key(code)); try { text ??= decodeURIComponent(code); } catch { continue; }
       if (text.replace(quoted, '') === text) continue;
-      link.href = own ? from.replace(/text=[^&]*/, () => 'text=' + encode(mine(text))) : from; ready.set(link, { was: from, now: link.href });
+      link.href = own || coded.has(key(code)) ? from.replace(/text=[^&]*/, () => 'text=' + encode(mine(text))) : from; ready.set(link, { was: from, now: link.href });
     }
-    if (!own) return;
-    for (const field of document.querySelectorAll('input[type=text],input[type=hidden],input:not([type]),textarea')) if (field !== document.activeElement && field.value !== mine(field.value)) field.value = mine(field.value);
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), old = [];
-    while (walker.nextNode()) if (!/SCRIPT|STYLE/.test(walker.currentNode.parentNode.nodeName) && walker.currentNode.data !== mine(walker.currentNode.data)) old.push(walker.currentNode);
-    for (const node of old) node.data = mine(node.data);
+    if (!window.nazvanie) return;
+    for (const field of document.querySelectorAll('input[type=text],input[type=hidden],input:not([type]),textarea')) if (field !== document.activeElement) renew(field, 'value');
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) if (!/SCRIPT|STYLE/.test(walker.currentNode.parentNode.nodeName)) nodes.push(walker.currentNode);
+    for (const node of nodes) renew(node, 'data');
   }
   for (const type of ['input', 'change', 'click', 'submit']) document.addEventListener(type, () => { late(); setTimeout(late); }, true);
   window.primerka = value => {
-    const name = clean(value) || brand, root = document.documentElement;
+    const name = clean(value) || brand, root = document.documentElement, prezhnee = window.nazvanie;
     if (!places.length) {
       collect(document.body);
       for (const element of named()) { element.normal = element.offsetHeight; element.slack = element.scrollWidth - element.clientWidth; const head = element.closest('header'); if (head) head.normal ||= head.offsetHeight; }
     }
     strip(name);
-    for (const { node, element, attribute, text } of places) node ? node.data = swap(text, name) : element.setAttribute(attribute, swap(text, name));
+    for (const { node, element, attribute, text } of places) {
+      const svoe = node && node.parentElement?.dataset.svoe, now = name === brand ? text : svoe || swap(chestno(text), name); // своё название возвращается в исходном падеже
+      node ? node.data = now : element.setAttribute(attribute, now);
+    }
+    document.title = name === brand ? titul : swap(titul, name).replace(new RegExp(`^${brand}(?=[\\s,:.]|$)`, 'i'), () => name);
     root.classList.toggle('primerka', name !== brand); window.nazvanie = name;
     // Название, которое в примере нарисовано или сокращено до буквы.
     const own = name !== brand, mono = document.querySelector('.mono'), mark = id === 'sto' && document.querySelector('.foot .mark');
@@ -107,6 +135,7 @@
     if (mono) mono.textContent = own ? ((name.match(/[\p{L}\p{N}]/u) || [...name])[0]).toUpperCase() : 'А';
     if (mark) mark.style.display = own ? 'none' : '';
     letters(name); fitAll(); late();
+    if (prezhnee && prezhnee !== name) for (const link of document.querySelectorAll('a[href*="text="]')) link.href = link.href.replace(encode(`«${prezhnee}»`), () => encode(`«${name}»`));
     // Шрифт примера мог загрузиться позже: размер подбирается ещё раз.
     document.fonts.ready.then(() => { if (window.nazvanie === name && own) { drawn(); fitAll(); } });
     return name;
@@ -119,7 +148,7 @@
     while (under && /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(under).backgroundColor)) under = under.parentElement;
     top.style.background = under ? getComputedStyle(under).backgroundColor : '#fff'; document.body.prepend(top);
   }
-  if (/[?&][nt]=/.test(location.search)) document.head.append(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
+  if (/[?&](?:n=|t(?:=|&|$))/.test(location.search)) document.head.append(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
   const name = clean(new URLSearchParams(location.search).get('n'));
   if (name) window.primerka(name);
 })();

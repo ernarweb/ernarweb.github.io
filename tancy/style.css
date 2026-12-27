@@ -100,9 +100,11 @@ h2 {
 .masthead a, .logo { text-decoration: none; white-space: nowrap }
 .logo { gap: 9px; font: 800 clamp(1.125rem, 1.45vw, 1.6rem)/1 var(--heading); letter-spacing: -.055em }
 .logo svg { width: 2em; height: 2em; color: var(--red) }
+.primerka .logo svg, .primerka .rest-mark { display: none !important }
 nav { gap: clamp(16px, 2vw, 38px); font-size: clamp(1rem, 1.16vw, 1.25rem) }
 nav a { font-weight: 500; letter-spacing: -.02em }
 .phone { font-weight: 600; letter-spacing: -.02em }
+.phone svg { display: none }
 .menu-toggle { gap: 10px; font-weight: 600 }
 .menu-toggle span { width: 24px; display: grid; gap: 5px }
 .menu-toggle span::before, .menu-toggle span::after { content: ""; height: 2px; background: currentColor }
@@ -180,7 +182,7 @@ nav a { font-weight: 500; letter-spacing: -.02em }
   grid-template-columns: 1.25fr 1fr 1fr auto;
   align-items: end;
   gap: 18px;
-  margin-block: clamp(28px, 3.2vw, 56px) 24px;
+  margin-block: 24px;
 }
 label { display: grid; gap: 8px; min-width: 0; font-size: 1rem; font-weight: 500 }
 select {
@@ -196,7 +198,7 @@ select {
 }
 .reset { height: 56px; padding: 0 12px; text-decoration: underline; text-underline-offset: .2em }
 .reset:disabled { color: #725d67; text-decoration: none }
-.days { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px }
+.days { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; margin-top: clamp(24px, 2.8vw, 48px) }
 .days button {
   display: grid;
   padding: 13px 4px;
@@ -457,7 +459,9 @@ dialog::backdrop { background: rgb(31 3 18 / 65%) }
   .masthead { min-height: 62px; gap: 0 12px }
   .masthead .logo { font-size: 1rem; gap: 5px }
   .masthead .logo svg { width: 32px; height: 34px }
-  .masthead .phone { display: none }
+  .masthead .phone { width: 44px; height: 44px; justify-content: center }
+  .phone span { display: none }
+  .phone svg { display: block }
   .masthead.expanded { padding-top: 8px }
   nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; padding-top: 8px }
   nav a { white-space: normal }
@@ -479,10 +483,10 @@ dialog::backdrop { background: rgb(31 3 18 / 65%) }
   .next strong { font-size: 1rem }
   .next svg { width: 25px; height: 25px }
   h2, .rent h2 { font-size: clamp(1.75rem, 8vw, 2.6rem) }
-  .filters { margin-top: 14px; margin-bottom: 18px }
-  .days { grid-template-columns: repeat(4, minmax(0, 1fr)) }
-  .days button { min-height: 62px; padding-block: 8px }
-  .days button:last-child { font-size: 1rem }
+  .filters { margin-block: 14px 18px }
+  .days { grid-template-columns: repeat(20, minmax(0, 1fr)); margin-top: 18px }
+  .days button { grid-column: span 4; min-height: 62px; padding: 8px 0 }
+  .days button:nth-child(-n + 4) { grid-column: span 5 }
   .day-label { margin-top: 24px }
   .lesson { grid-template-columns: auto minmax(0, 1fr) 26px; padding: 16px; gap: 6px 14px }
   .lesson .time, .lesson.nearest .time { grid-column: 1/-1; grid-row: 1; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline }
@@ -517,10 +521,12 @@ dialog::backdrop { background: rgb(31 3 18 / 65%) }
 }
 @media (max-width: 365px) {
   .masthead .logo { letter-spacing: -.07em }
-  .menu-toggle { gap: 6px }
+  .masthead { column-gap: 6px }
+  .menu-toggle { width: 44px; height: 44px; justify-content: center; font-size: 0; gap: 0 }
   .menu-toggle span { width: 20px }
   .poster-copy h1 { width: 96% }
   .filters select { padding-left: 8px; padding-right: 23px; background-size: 16px; background-position: right 5px center; letter-spacing: -.035em }
+  .days button { letter-spacing: -.04em }
   .next { padding-inline: 12px }
   .next svg { width: 21px }
   .lesson { padding: 14px 12px }

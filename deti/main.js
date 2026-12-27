@@ -111,16 +111,19 @@ function periodOf(group, day) {
 }
 const fitsPeriod = (group, day) => periodOf(group, day) === state.period;
 
-function nextDates(group) {
+function nextDates(group, preferredDay) {
   const now = nowAtCentre();
   const dates = [];
-  for (let i = 0; i <= 21 && dates.length < 3; i++) {
+  for (let i = 0; i <= 21; i++) {
     if (i === 0 && group.start <= now.time) continue;
     const date = now.date + i * oneDay;
     const day = new Date(date).getUTCDay();
     if (group.days.includes(day)) dates.push(date);
   }
-  return dates;
+  const first = dates.slice(0, 3);
+  const wanted = preferredDay ? dates.find(date => new Date(date).getUTCDay() === preferredDay) : state.date;
+  if (dates.includes(wanted) && !first.includes(wanted)) first[2] = wanted;
+  return first;
 }
 
 function option(box, name, value, label, checked, accessibleLabel) {
@@ -154,12 +157,14 @@ function drawDates(dates, preferredDay) {
   };
   if (!dates.includes(state.date)) state.date = dates.find(fits);
   if (!dates.includes(state.date)) state.date = dates[0];
+  const focused = datesBox.contains(document.activeElement);
   datesBox.replaceChildren();
   for (const date of dates) {
     const day = new Date(date).getUTCDay();
     option(datesBox, 'date', date, shortDays[day] + ', ' + dateLabel.format(date),
       state.date === date, days[day] + ', ' + fullDate.format(date) + ' в ' + group.start);
   }
+  if (focused) datesBox.querySelector('input:checked').focus({ preventScroll: true });
   updateTotal();
 }
 datesBox.addEventListener('change', event => {
@@ -199,7 +204,8 @@ function openGroup(group, button, preferredDay) {
   state.group = group;
   button.setAttribute('aria-expanded', 'true');
   button.querySelector('.choice-action').textContent = 'Свернуть';
-  drawDates(nextDates(group), preferredDay);
+  booking.querySelector('.kit').textContent = 'С собой — ' + group.take[0].toLowerCase() + group.take.slice(1);
+  drawDates(nextDates(group, preferredDay), preferredDay);
   button.after(booking);
   if (preferredDay || booking.getBoundingClientRect().bottom > window.innerHeight) {
     button.scrollIntoView({ block: 'start' });
@@ -217,7 +223,6 @@ function choice(group) {
     make('span', 'choice-time', weekdays + ' · ' + group.hours),
     make('span', 'choice-info', group.ageRange + ' · ' + limit),
     make('span', 'choice-cost', `Примерно ${group.month} в месяц или ${group.single} за ${group.course === 'after' ? 'день' : 'занятие'}.`),
-    make('span', 'choice-kit', 'С собой — ' + group.take[0].toLowerCase() + group.take.slice(1)),
     make('span', 'choice-action', 'Выбрать дату')
   );
   button.addEventListener('click', () => openGroup(group, button));
@@ -247,8 +252,9 @@ function showMatches(selected, preferredDay) {
     if (selected === group) chosen = button;
   }
   const slot = ['утром в будни', 'днём в будни', 'вечером в будни', 'по субботам'][state.period];
-  $('#wish').href = wa(`Здравствуйте! Ребёнку ${years(state.age)}. Удобно заниматься ${slot}. ` +
-    `В расписании «Кубарем» не нашли подходящего варианта. Есть ли другие группы? Рассчитываем на пробное занятие примерно за ${trial}.`);
+  const wish = count ? 'Хочу обсудить расписание и пожелания к занятиям.' :
+    'В расписании «Кубарем» не нашли подходящего варианта. Есть ли другие группы?';
+  $('#wish').href = wa(`Здравствуйте. Ребёнку ${years(state.age)}. Удобно заниматься ${slot}. ${wish} Рассчитываем на пробное занятие примерно за ${trial}.`);
   if (chosen) {
     chosen.focus({ preventScroll: true });
     openGroup(selected, chosen, preferredDay);

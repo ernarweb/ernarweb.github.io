@@ -63,8 +63,9 @@ function addDimension(key, title, min, max) {
     plus.disabled = sizes[key] === max;
   };
   function change(value) {
+    const previous = sizes[key];
     sync(value);
-    update();
+    if (sizes[key] !== previous) update();
   }
   slider.addEventListener('input', () => change(slider.valueAsNumber));
   minus.addEventListener('click', () => change(sizes[key] - 1));
@@ -141,7 +142,7 @@ function update() {
   const amount = area ? size.cm * size.height / 10000 : metres;
   const base = rates(`#${product} [data-finish="${finish}"]`);
   const chosen = extras.filter(input => !input.disabled && input.checked);
-  const total = base.map(rate => rate * amount);
+  const total = base.map(rate => area ? rate * size.cm * size.height / 10000 : rate * metres);
   for (const option of chosen) {
     const extra = rates(`[data-extra="${option.name}"]`);
     total.forEach((sum, i) => { total[i] = sum + extra[i] * metres; });

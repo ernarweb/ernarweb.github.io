@@ -116,6 +116,7 @@ nav { margin-inline: auto }
 .phone { font-weight: 550; padding: 0 17px; border: 1px solid var(--line); border-radius: 48px }
 .phone .icon { color: var(--iris); width: 19px }
 .menu { display: none }
+.intro-city { display: none }
 .intro-line { padding-block: clamp(30px, 3.4vw, 60px) clamp(28px, 3vw, 50px); align-items: flex-end }
 .intro-price { flex: none; padding-bottom: .25em; width: clamp(280px, 24vw, 376px) }
 .intro-price p { color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.3 }
@@ -195,7 +196,7 @@ nav { margin-inline: auto }
   border-radius: inherit;
 }
 summary::-webkit-details-marker { display: none }
-.note summary::before, .estimate-notes summary::after {
+.note summary::before, .estimate-notes summary::after, .more summary::after {
   content: "+";
   display: grid;
   place-items: center;
@@ -310,6 +311,25 @@ legend { margin-bottom: 18px }
 #items div { font-size: 1rem; flex-wrap: wrap; gap: 4px; padding-block: 8px }
 #items dd { color: var(--dark) }
 .estimate-notes p, .repair-tip { margin-top: 14px }
+.more { margin-top: 24px }
+.more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 66px;
+  padding: 12px 14px 12px 18px;
+  list-style: none;
+  font-weight: 500;
+  line-height: 1.3;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.more summary .rate { font-weight: 400 }
+.more summary::after { flex: none }
+.more[open] summary::after { content: "−" }
+.options .more fieldset { margin-top: 28px }
 
 /* Чертёж остаётся рядом с настройками */
 .board {
@@ -348,6 +368,7 @@ legend { margin-bottom: 18px }
 }
 .quote p { font-size: clamp(1.125rem, 1.7vw, 1.65rem); line-height: 1.25; letter-spacing: -.035em; font-weight: 550 }
 .quote a[aria-disabled=true] { background: var(--muted); cursor: default }
+#ceiling-sum a { text-decoration: underline; text-underline-offset: .15em }
 
 /* Материалы, ремонт и порядок работ */
 .guide-grid, .work, .payment {
@@ -402,6 +423,7 @@ footer p + p { margin-top: 14px }
   .action:hover, .gallery-controls button:hover, .note summary:hover::before { background: var(--dark); color: white }
   nav a:hover, .city:hover, .phone:hover, .text-link:hover, .demo a:hover { color: var(--iris) }
   .stepper button:hover, .choices label:hover { background: var(--wash) }
+  .more summary:hover { border-color: var(--iris) }
   .contact-links a:hover { color: var(--tint) }
 }
 @media (max-width: 1140px) {
@@ -474,7 +496,8 @@ footer p + p { margin-top: 14px }
   .brand { font-size: 1.85rem }
   .brand svg { width: 38px; height: 32px }
   nav { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 6px }
-  .intro-line { padding-block: 22px 24px; gap: 16px }
+  .intro-city { display: block; padding-top: 16px; color: var(--muted) }
+  .intro-line { padding-block: 6px 24px; gap: 16px }
   .intro-price { display: block }
   .intro-price p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px }
   .intro-price strong { font-size: 1.125rem; letter-spacing: -.025em }

@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M7 17h12a6 6 0 1 0-1.8 4.300' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3Ccircle cx='25' cy='23' r='2.600' fill='%23ff702d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=45f9266f">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Эмаль — стоматология в Петропавловске">
@@ -29,15 +30,15 @@
 <header class="bar">
   <a class="wordmark" href="#top">Эмаль</a>
   <nav aria-label="Разделы">
-    <a href="#uslugi">Услуги и цены</a>
     <a href="#zuby">Где болит</a>
+    <a href="#uslugi">Услуги и цены</a>
     <a href="#implant">Импланты</a>
     <a href="#voprosy">Вопросы</a>
     <a href="#adres">Контакты</a>
   </nav>
   <div class="bar-actions">
     <a class="btn btn-small btn-ghost bar-call" href="tel:+77000000000">Позвонить</a>
-    <a class="btn btn-small wa" data-msg="Здравствуйте! Хочу записаться на приём в «Эмаль»." href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%20%D0%B2%20%C2%AB%D0%AD%D0%BC%D0%B0%D0%BB%D1%8C%C2%BB." target="_blank" rel="noopener">Записаться</a>
+    <a class="btn btn-small" href="#zapis">Записаться</a>
   </div>
 </header>
 
@@ -45,9 +46,9 @@
 <section class="hero" aria-labelledby="h1">
   <div class="hero-text">
     <h1 id="h1">Спокойная стоматология<br>в Петропавловске</h1>
-    <p class="lead">Клиника «Эмаль» на улице Букетова: лечение, удаление, импланты и детский приём. Объясняем, что будем делать, и называем цену до начала работы.</p>
+    <p class="lead">Клиника «Эмаль» на улице Букетова: лечение, удаление, импланты и детский приём. Цену называем до начала работы.</p>
     <div class="hero-actions">
-      <a class="btn wa" data-msg="Здравствуйте! Хочу записаться на приём в «Эмаль»." href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%20%D0%B2%20%C2%AB%D0%AD%D0%BC%D0%B0%D0%BB%D1%8C%C2%BB." target="_blank" rel="noopener">Записаться в WhatsApp</a>
+      <a class="btn" href="#zuby">Показать, где болит</a>
       <a class="btn btn-ghost" href="tel:+77000000000">Позвонить</a>
     </div>
     <dl class="hero-facts">
@@ -61,10 +62,81 @@
   </figure>
 </section>
 
+<section class="chart" id="zuby" aria-labelledby="chart-h">
+  <div class="chart-head">
+    <h2 id="chart-h">Где болит?</h2>
+    <p>Нажмите на зуб и отметьте, что беспокоит. Подскажем, на какой приём записаться и сколько он стоит.</p>
+  </div>
+  <div class="mouth">
+    <p class="sides" aria-hidden="true"><span>Ваша правая</span><span>Ваша левая</span></p>
+    <div class="arch" id="arch">
+      <svg class="gum" id="gum" aria-hidden="true"></svg>
+      <div class="teeth" id="teeth" role="toolbar" aria-label="Схема зубов. Стрелки переводят между зубами, Enter выбирает"></div>
+      <div class="ask" id="ask">
+        <div data-step="tooth">
+          <p class="ask-big">Нажмите на&nbsp;зуб</p>
+          <p class="ask-text">Сверху верхние зубы, снизу нижние</p>
+          <button type="button" class="ask-link" id="no-tooth">Не знаю, какой именно</button>
+        </div>
+        <div data-step="sign" hidden>
+          <p class="ask-tooth" id="a-tooth"></p>
+          <div class="signs" id="signs" role="group" aria-label="Что беспокоит">
+            <button type="button" data-sign="bol">Болит или ноет</button>
+            <button type="button" data-sign="holod">Ноет от холодного</button>
+            <button type="button" data-sign="skol">Скол, выпала пломба</button>
+            <button type="button" data-sign="desna">Кровит десна</button>
+            <button type="button" data-sign="nalet">Налёт или камень</button>
+            <button type="button" data-sign="net">Зуба нет</button>
+            <button type="button" data-sign="ostro" class="hot">Сильная боль, отёк, температура</button>
+          </div>
+        </div>
+        <div data-step="result" hidden>
+          <p class="ask-text" id="a-what"></p>
+          <p class="ask-big" id="a-visit" tabindex="-1"></p>
+          <p class="ask-price" id="a-price"></p>
+          <a class="btn" id="a-go" href="#zapis">Выбрать день</a>
+          <button type="button" class="ask-link" id="a-back">Изменить жалобу</button>
+        </div>
+      </div>
+    </div>
+    <p class="sr" role="status" id="say"></p>
+    <noscript><p class="noscript-note">Схема зубов и форма записи работают только с JavaScript. Чтобы записаться, <a href="tel:+77000000000">позвоните в клинику</a>.</p></noscript>
+  </div>
+
+  <form class="visit" id="zapis" aria-labelledby="v-h">
+    <div id="v-call" hidden>
+      <h3 tabindex="-1">Звоните, не ждите ответа в переписке</h3>
+      <p id="v-open"></p>
+      <a class="btn" id="v-phone" href="tel:+77000000000">Позвонить в клинику</a>
+      <p>Если отекает лицо, поднялась температура или трудно глотать, не ждите приёма, вызывайте скорую по номеру <a href="tel:103">103</a>.</p>
+      <button type="button" id="v-calm">Болит терпимо, хочу записаться</button>
+    </div>
+    <div id="v-form">
+      <div class="v-head">
+        <h3 id="v-h" tabindex="-1">Осмотр и план лечения</h3>
+        <p class="v-price" id="v-price">2 000 ₸</p>
+      </div>
+      <p class="v-why" id="v-why">Врач посмотрит зубы и назовёт цену до начала лечения. Если лечим в тот же день, за осмотр отдельно не берём.</p>
+      <p class="v-tooth"><span id="v-tooth">Зуб не выбран, покажете на приёме</span> <button type="button" id="v-clear" hidden>Убрать</button></p>
+      <details class="v-care" id="v-care" hidden>
+        <summary id="v-care-h"></summary>
+        <ul id="v-list" role="list"></ul>
+        <p>Что из этого нужно, врач скажет после осмотра и снимка.</p>
+      </details>
+      <fieldset><legend>Когда удобно</legend><div class="days" id="days"></div></fieldset>
+      <fieldset><legend class="sr">Время дня</legend><div class="parts" id="parts"></div></fieldset>
+      <p class="v-note" id="v-note">Это пожелание. Свободное время администратор назовёт в ответе.</p>
+      <label class="v-name" for="v-name">Как к вам обращаться<input type="text" id="v-name" maxlength="40" autocomplete="off" placeholder="Можно не заполнять"></label>
+      <div class="v-msg"><p>В WhatsApp уйдёт такое сообщение</p><p id="msg"></p></div>
+      <a class="btn" id="send" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21" target="_blank" rel="noopener">Открыть заявку в WhatsApp</a>
+    </div>
+  </form>
+</section>
+
 <section class="services" id="uslugi" aria-labelledby="uslugi-h">
   <div class="services-head">
     <h2 id="uslugi-h" class="reveal">Услуги и цены</h2>
-    <p class="reveal">Цены примерные, «от» означает простой случай. Точную стоимость врач назовёт после осмотра и снимка.</p>
+    <p class="reveal">Цены примерные, «от» означает простой случай. Точную стоимость врач назовёт после осмотра и снимка. Нажмите на строку, и она попадёт в заявку.</p>
   </div>
   <article class="svc reveal">
     <img src="assets/smile.jpg" width="1400" height="2100" alt="Улыбающаяся женщина с каштановыми волосами" loading="lazy">
@@ -72,13 +144,12 @@
       <h3>Лечение и гигиена</h3>
       <p>Кариес, воспаление нерва, чистка и отбеливание. Лечим под обезболиванием.</p>
       <ul role="list">
-        <li><span>Осмотр и план лечения</span><b>2 000 ₸</b></li>
-        <li><span>Пломба при кариесе</span><b>от 12 000 ₸</b></li>
-        <li><span>Лечение каналов (нерв)</span><b>от 20 000 ₸</b></li>
-        <li><span>Чистка от камня и налёта</span><b>от 13 000 ₸</b></li>
-        <li><span>Отбеливание</span><b>от 45 000 ₸</b></li>
+        <li><button type="button" data-svc="osmotr"><span>Осмотр и план лечения</span><b>2 000 ₸</b></button></li>
+        <li><button type="button" data-svc="plomba"><span>Пломба при кариесе</span><b>от 12 000 ₸</b></button></li>
+        <li><button type="button" data-svc="kanaly"><span>Лечение каналов (нерв)</span><b>от 20 000 ₸</b></button></li>
+        <li><button type="button" data-svc="chistka"><span>Чистка от камня и налёта</span><b>от 13 000 ₸</b></button></li>
+        <li><button type="button" data-svc="otbel"><span>Отбеливание</span><b>от 45 000 ₸</b></button></li>
       </ul>
-      <a class="link wa" data-msg="Здравствуйте! Хочу записаться на лечение." href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BB%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5." target="_blank" rel="noopener">Записаться на лечение</a>
     </div>
   </article>
   <article class="svc svc-flip reveal">
@@ -87,11 +158,11 @@
       <h3>Удаление, импланты, коронки</h3>
       <p>Корейские импланты Osstem, коронки из металлокерамики и циркония. Слепки и снимки делаем у себя.</p>
       <ul role="list">
-        <li><span>Удаление зуба</span><b>от 6 000 ₸</b></li>
-        <li><span>Удаление зуба мудрости</span><b>от 15 000 ₸</b></li>
-        <li><span>Имплант под ключ</span><b>от 267 000 ₸</b></li>
-        <li><span>Коронка, металлокерамика</span><b>от 55 000 ₸</b></li>
-        <li><span>Винир (тонкая накладка на передний зуб)</span><b>от 70 000 ₸</b></li>
+        <li><button type="button" data-svc="udal"><span>Удаление зуба</span><b>от 6 000 ₸</b></button></li>
+        <li><button type="button" data-svc="mudr"><span>Удаление зуба мудрости</span><b>от 15 000 ₸</b></button></li>
+        <li><button type="button" data-svc="implant"><span>Имплант под ключ</span><b>от 267 000 ₸</b></button></li>
+        <li><button type="button" data-svc="koronka"><span>Коронка, металлокерамика</span><b>от 55 000 ₸</b></button></li>
+        <li><button type="button" data-svc="vinir"><span>Винир (тонкая накладка на передний зуб)</span><b>от 70 000 ₸</b></button></li>
       </ul>
       <a class="link" href="#implant">Посчитать имплант</a>
     </div>
@@ -102,44 +173,13 @@
       <h3>Детский приём</h3>
       <p>Первый визит посвящаем знакомству: кресло, зеркальце, водичка. Лечить начинаем со второго раза.</p>
       <ul role="list">
-        <li><span>Первый визит до 6 лет</span><b>бесплатно</b></li>
-        <li><span>Лечение молочного зуба</span><b>от 8 000 ₸</b></li>
-        <li><span>Запечатать бороздки на зубе</span><b>от 5 000 ₸</b></li>
-        <li><span>Покрыть зубы фтор-лаком</span><b>от 4 000 ₸</b></li>
+        <li><button type="button" data-svc="deti"><span>Первый визит до 6 лет</span><b>бесплатно</b></button></li>
+        <li><button type="button" data-svc="moloch"><span>Лечение молочного зуба</span><b>от 8 000 ₸</b></button></li>
+        <li><button type="button" data-svc="borozdki"><span>Запечатать бороздки на зубе</span><b>от 5 000 ₸</b></button></li>
+        <li><button type="button" data-svc="ftor"><span>Покрыть зубы фтор-лаком</span><b>от 4 000 ₸</b></button></li>
       </ul>
-      <a class="link wa" data-msg="Здравствуйте! Хочу записать ребёнка на приём." href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC." target="_blank" rel="noopener">Записать ребёнка</a>
     </div>
   </article>
-</section>
-
-<section class="chart" id="zuby" aria-labelledby="chart-h">
-  <div class="chart-head">
-    <h2 id="chart-h" class="reveal">Где болит?</h2>
-    <p class="reveal">Нажмите на зуб, который беспокоит. Покажем, как он называется, что с ним обычно делают и сколько это примерно стоит, а в WhatsApp уйдёт его номер.</p>
-  </div>
-  <div class="mouth reveal">
-    <p class="mouth-hint">Проведите схему влево или вправо, чтобы выбрать зуб</p>
-    <div class="mouth-scroll">
-      <div class="mouth-inner">
-        <div class="jaw jaw-up" role="group" aria-label="Верхняя челюсть" id="jaw-up"></div>
-        <p class="mouth-mid"><span>справа</span><span>слева</span></p>
-        <div class="jaw jaw-down" role="group" aria-label="Нижняя челюсть" id="jaw-down"></div>
-      </div>
-    </div>
-    <noscript><p class="noscript-note">Интерактивная схема зубов работает с JavaScript. Без него напишите в WhatsApp или позвоните и опишите, какой зуб беспокоит (верхний или нижний, справа или слева) — мы сориентируем по осмотру и ценам.</p></noscript>
-  </div>
-  <div class="tooth-info" aria-live="polite">
-    <p class="tooth-no" id="t-no">36</p>
-    <h3 id="t-name">Первый моляр, нижний слева</h3>
-    <ul id="t-list" role="list">
-      <li><span>Пломба</span><b>от 15 000 ₸</b></li>
-      <li><span>Лечение нерва, 3–4 канала</span><b>от 35 000 ₸</b></li>
-      <li><span>Удаление</span><b>от 8 000 ₸</b></li>
-      <li><span>Имплант под ключ</span><b>от 267 000 ₸</b></li>
-    </ul>
-    <p class="tooth-note">Цены примерные, точную назовёт врач после осмотра и снимка.</p>
-    <a class="btn wa" id="t-wa" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%91%D0%B5%D1%81%D0%BF%D0%BE%D0%BA%D0%BE%D0%B8%D1%82%20%D0%B7%D1%83%D0%B1%2036.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80." target="_blank" rel="noopener">Записаться с этим зубом</a>
-  </div>
 </section>
 
 <section class="implant" id="implant" aria-labelledby="implant-h">
@@ -153,20 +193,20 @@
       <label><input type="checkbox" data-name="Временная коронка" data-price="10000"><span>Временная коронка на время приживления</span></label>
       <label><input type="checkbox" data-name="Цирконий вместо металлокерамики" data-price="35000"><span>Коронка из циркония вместо металлокерамики</span></label>
     </fieldset>
-    <a class="btn wa reveal" id="implant-wa" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E." target="_blank" rel="noopener">Обсудить имплантацию</a>
+    <a class="btn reveal" id="implant-go" href="#zapis">Записаться на консультацию</a>
   </div>
   <div class="receipt-wrap">
     <div class="receipt" aria-live="polite">
       <p class="r-name">Имплант под ключ</p>
       <div class="r-rows" id="r-rows">
-        <div class="r-row"><span>Консультация по имплантации</span><b>0</b></div>
+        <div class="r-row" id="r-cons"><span>Консультация по имплантации</span><b>0</b></div>
         <div class="r-row"><span>Объёмный снимок (КТ)</span><b>10 000</b></div>
         <div class="r-row"><span>Имплант Osstem с установкой</span><b>160 000</b></div>
         <div class="r-row"><span>Колпачок, чтобы десна зажила ровно</span><b>12 000</b></div>
         <div class="r-row"><span>Переходник под коронку</span><b>30 000</b></div>
         <div class="r-row"><span>Коронка, металлокерамика</span><b>55 000</b></div>
       </div>
-      <p class="r-total"><span>Итого, ₸</span><b id="r-total">267 000</b></p>
+      <p class="r-total"><span>Итого, ₸</span><b id="r-total">от 267 000</b></p>
       <p class="r-note">Цены примерные. Срок от трёх до шести месяцев.</p>
     </div>
   </div>
@@ -178,6 +218,8 @@
     <p class="reveal">Приём длится столько, сколько нужно, а не пятнадцать минут по графику. Если вам страшно, скажите об этом сразу: начнём с осмотра без бормашины.</p>
     <dl class="facts reveal">
       <div><dt>Кресел</dt><dd>три</dd></div>
+      <div class="tel-only"><dt>Снимки</dt><dd>рентген и КТ на месте</dd></div>
+      <div class="tel-only"><dt>Детский приём</dt><dd>Пн–Сб</dd></div>
       <div><dt>Рассрочка</dt><dd>на импланты до 12 мес.</dd></div>
       <div><dt>Парковка</dt><dd>во дворе</dd></div>
       <div><dt>Вход</dt><dd>с пандусом</dd></div>
@@ -195,7 +237,7 @@
     <details class="reveal"><summary>Можно ли с ребёнком, который боится?</summary><p>Да. Первый визит детский врач посвящает знакомству: кресло, зеркальце, водичка. Лечить начинаем со второго раза.</p></details>
     <details class="reveal"><summary>Делаете ли рассрочку?</summary><p>На имплантацию и протезирование есть рассрочка через банк на срок до двенадцати месяцев. Условия уточняйте у администратора.</p></details>
     <details class="reveal"><summary>Что взять с собой?</summary><p>Удостоверение личности и старые снимки, если есть. Для ребёнка — свидетельство о рождении.</p></details>
-    <details class="reveal"><summary>Что делать, если болит ночью?</summary><p>Напишите в WhatsApp, утром перезвоним первыми и найдём время в тот же день. При отёке лица и температуре вызывайте скорую.</p></details>
+    <details class="reveal"><summary>Что делать, если болит ночью?</summary><p>При сильной боли, отёке лица или температуре не ждите утра и ответа в переписке: вызывайте скорую, 103. Если терпимо, позвоните к открытию, в 9:00.</p></details>
   </div>
 </section>
 
@@ -204,11 +246,11 @@
     <h2 id="addr-h" class="reveal">Как нас найти</h2>
     <dl class="reveal">
       <div><dt>Адрес</dt><dd>ул. Букетова, 31, напротив остановки, вход со двора, у двери пандус<br><a class="map" href="https://2gis.kz/petropavlovsk/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%91%D1%83%D0%BA%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%2C%2031" target="_blank" rel="noopener">Открыть в 2ГИС</a></dd></div>
-      <div><dt>Часы</dt><dd>Пн–Пт 9:00–19:00, Сб 9:00–15:00, Вс выходной</dd></div>
+      <div><dt>Часы</dt><dd id="chasy">Пн–Пт 9:00–19:00, Сб 9:00–15:00, Вс выходной</dd></div>
       <div><dt>Телефон</dt><dd><a href="tel:+77000000000">+7 700 000-00-00</a></dd></div>
     </dl>
     <div class="hero-actions reveal">
-      <a class="btn wa" data-msg="Здравствуйте! Хочу записаться на приём в «Эмаль»." href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%20%D0%B2%20%C2%AB%D0%AD%D0%BC%D0%B0%D0%BB%D1%8C%C2%BB." target="_blank" rel="noopener">Записаться в WhatsApp</a>
+      <a class="btn" href="#zapis">Записаться</a>
       <a class="btn btn-ghost" href="tel:+77000000000">Позвонить</a>
     </div>
   </div>
@@ -222,16 +264,16 @@
 <footer class="foot">
   <div class="foot-cols">
     <div><p>Адрес</p><p>ул. Букетова, 31<br>Петропавловск</p></div>
-    <div><p>Разделы</p><p><a href="#uslugi">Услуги и цены</a><br><a href="#zuby">Где болит</a><br><a href="#implant">Импланты</a><br><a href="#voprosy">Вопросы</a></p></div>
+    <div><p>Разделы</p><p><a href="#zuby">Где болит</a><br><a href="#uslugi">Услуги и цены</a><br><a href="#implant">Импланты</a><br><a href="#voprosy">Вопросы</a></p></div>
     <div><p>Связь</p><p><a class="wa" data-msg="Здравствуйте!" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21" target="_blank" rel="noopener">WhatsApp</a><br><a href="tel:+77000000000">+7 700 000-00-00</a></p></div>
     <div><p>Часы</p><p>Пн–Пт 9:00–19:00<br>Суббота 9:00–15:00<br>Воскресенье выходной</p></div>
   </div>
   <div class="foot-mark" aria-hidden="true">Эмаль</div>
   <p class="legal">Демонстрационный сайт. Стоматология «Эмаль» вымышлена: название, адрес и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash: Benyamin Bohlouli, TDG Philippines, Street Og', Katarzyna Zygnerska, Navy Medicine. Городское фото: Sofiemama, CC0, Wikimedia Commons.</p>
 </footer>
-<script src="main.js"></script>
+<script src="main.js?v=bba4cc3e"></script>
 <!-- nazad --><a class="nazad" href="../#dental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
-<script src="../primerka.js?v=23195b49" defer></script>
+<script src="../primerka.js?v=e5f2228c" defer></script>
 <script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
 </body>
 </html>

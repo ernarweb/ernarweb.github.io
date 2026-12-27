@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M7 17h12a6 6 0 1 0-1.8 4.300' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3Ccircle cx='25' cy='23' r='2.600' fill='%23ff702d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=77cd2ecd">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Вихор, барбершоп в Петропавловске">
@@ -37,7 +38,7 @@
 <section class="hero" aria-labelledby="h1">
   <div class="hero-text">
     <h1 id="h1">Барбершоп «Вихор»</h1>
-    <p class="lead">Мужские и детские стрижки, борода на Букетова. Под машинку или под ножницы — решаем вместе у зеркала.</p>
+    <p class="lead">Петропавловск, ул. Букетова, 33. Мужские и детские стрижки, борода. Под машинку или под ножницы — решаем вместе у зеркала.</p>
     <div class="actions">
       <a class="btn" href="#zapis">Выбрать время</a>
       <a class="link" href="tel:+77000000000">+7 700 000-00-00</a>
@@ -70,7 +71,7 @@
   <figure class="num-photo"><img src="assets/guards.jpg" srcset="assets/guards-m.jpg 760w, assets/guards.jpg 1000w" sizes="(max-width:900px) 60vw, 42vw" width="1000" height="1200" alt="Машинки и насадки разной длины на деревянном столе" loading="lazy"></figure>
   <div class="num-body">
     <h2 id="nomer-h" class="reveal">Какой номер по бокам?</h2>
-    <p class="reveal">Номер насадки — это длина волос после машинки. Выберите, и барбер увидит его в заявке.</p>
+    <p class="reveal">Номер насадки — это длина волос после машинки. Чтобы добавить номер в заявку, нажмите «Записаться с номером».</p>
     <fieldset class="guards">
       <legend class="sr">Номер насадки</legend>
       <label><input type="radio" name="g" value="0"><span>0</span></label>
@@ -102,6 +103,7 @@
 <section class="book" id="zapis" aria-labelledby="zapis-h">
   <form id="form">
     <h2 id="zapis-h">Запись</h2>
+    <noscript><p>Для выбора времени нужен JavaScript. Чтобы записаться, <a class="under" href="tel:+77000000000">позвоните нам</a>.</p></noscript>
     <div class="fields">
       <fieldset><legend>Что делаем</legend><div class="chips" id="svc"></div></fieldset>
       <fieldset><legend>Барбер</legend><div class="chips">
@@ -110,6 +112,7 @@
         <label><input type="radio" name="b" value="барбер Данияр"><span>Данияр</span></label>
         <label><input type="radio" name="b" value="барбер Артём"><span>Артём</span></label>
       </div></fieldset>
+      <fieldset id="look-field"><legend>Какая стрижка</legend><div class="chips" id="looks"></div></fieldset>
       <fieldset id="guard-field"><legend>Насадка по бокам</legend><div class="chips" id="gform"></div></fieldset>
       <fieldset><legend>День</legend><div class="chips" id="days"></div></fieldset>
       <fieldset><legend>Время</legend><div class="chips" id="times"></div><p class="hint" id="hint" aria-live="polite"></p></fieldset>
@@ -118,7 +121,7 @@
       <p class="sum"><span id="sum">4 000</span> ₸</p>
       <p id="recap" aria-live="polite">Мужская стрижка</p>
       <a class="btn btn-red" id="send" href="https://wa.me/77000000000" target="_blank" rel="noopener">Отправить в WhatsApp</a>
-      <p>Ответим и подтвердим время. Оплата после стрижки, картой или наличными.</p>
+      <p>Ответим, свободно ли это время. Оплата после стрижки, картой или наличными.</p>
     </div>
   </form>
 </section>
@@ -127,7 +130,7 @@
   <figure><img src="assets/hall.jpg" srcset="assets/hall-m.jpg 760w, assets/hall.jpg 1500w" sizes="(max-width:900px) 60vw, 58vw" width="1500" height="1000" alt="Кресло барбера перед кирпичной стеной и зеркалами" loading="lazy"></figure>
   <div class="visit-text">
     <h2 id="visit-h" class="reveal">Как найти</h2>
-    <p>ул. Букетова, 33, первый этаж. Вход с улицы, парковка во дворе.</p>
+    <p>Петропавловск, ул. Букетова, 33, первый этаж. Вход с улицы, парковка во дворе.</p>
     <p>Каждый день с 10:00 до 21:00. Последняя запись зависит от услуги: стрижку успеем начать в 20:00.</p>
     <p><a class="under" href="https://2gis.kz/petropavlovsk/search/%D0%91%D1%83%D0%BA%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%2033" target="_blank" rel="noopener">Открыть в 2ГИС</a> <a class="under" href="tel:+77000000000">+7 700 000-00-00</a></p>
   </div>
@@ -138,9 +141,9 @@
   <p class="foot-mark" aria-hidden="true">Вихор</p>
   <p class="legal">Демонстрационный сайт. «Вихор» — вымышленный барбершоп: название, адрес, имена и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash, авторы: @mitchorr, @agustinfernandez, @demoya, @langanisstudio, @lleminhtoan, @mrshave, @onatecan.</p>
 </footer>
-<script src="main.js"></script>
+<script src="main.js?v=9ad3ef34"></script>
 <!-- nazad --><a class="nazad" href="../#barber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
-<script src="../primerka.js?v=23195b49" defer></script>
+<script src="../primerka.js?v=e5f2228c" defer></script>
 <script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
 </body>
 </html>

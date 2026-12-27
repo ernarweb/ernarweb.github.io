@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M7 17h12a6 6 0 1 0-1.8 4.300' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3Ccircle cx='25' cy='23' r='2.600' fill='%23ff702d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=e9647433">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Ключ на 17 — автосервис в Петропавловске">
@@ -24,129 +26,139 @@
 <p style="margin:0;max-width:none;padding:8px 16px;background:#111014;color:#faf7f0;font:500 14px/1.4 system-ui,sans-serif;text-align:center">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html" style="color:#ff9a5c;white-space:nowrap">Заказать такой сайт</a></p>
 
 <header class="top">
-  <span class="top-side">Петропавловск</span>
   <a class="wordmark" href="#top"><span class="nut" aria-hidden="true"></span>Ключ на 17</a>
-  <a class="top-side top-link" href="tel:+77000000000">+7 700 000-00-00</a>
-  <nav class="top-nav" aria-label="Разделы"><a href="#uslugi">Что чиним</a><a href="#zima">К зиме</a><a href="#kak">Как работаем</a><a href="#zapis">Запись</a></nav>
+  <nav class="top-nav" aria-label="Разделы"><a href="#uslugi">Работы и цены</a><a href="#zima">К зиме</a><a href="#zapis">Запись</a><a href="#kak">Как работаем</a><a href="#kontakty">Адрес</a></nav>
+  <a class="top-link" href="tel:+77000000000">+7 700 000-00-00</a>
 </header>
 
 <main id="top">
-<section class="hero" aria-labelledby="h1">
+<form id="zayavka" autocomplete="off">
+<section class="hero" id="uslugi" aria-labelledby="h1">
   <div class="hero-text">
     <h1 id="h1"><span class="sr">СТО </span>Ключ на 17</h1>
-    <p class="lede">Автосервис в Петропавловске: диагностика, ремонт и подготовка машины к морозам до −40. Смету присылаем в WhatsApp до начала работ.</p>
-    <div class="hero-actions">
-      <a class="btn" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%A1%D0%A2%D0%9E." target="_blank" rel="noopener">Записаться в WhatsApp</a>
-      <a class="btn btn-line" href="tel:+77000000000">Позвонить: +7 700 000-00-00</a>
-    </div>
-    <ul class="trust" role="list">
-      <li><b>Смета до ремонта</b>ничего не делаем без вашего «да»</li>
-      <li><b>Гарантия 3 месяца</b>на работы, на установку подогревателя год</li>
-      <li><b>Четыре бокса</b>и тёплая комната ожидания</li>
-    </ul>
+    <p class="lede">Автосервис в Петропавловске. Смету присылаем в WhatsApp до ремонта.</p>
+    <p class="facts">Пн–Сб 9:00–20:00, <a href="#kontakty">ул. Жамбыла, 250</a></p>
+    <img class="hero-photo" src="assets/lift.jpg" width="1200" height="800" alt="Бокс автосервиса: внедорожник у подъёмника, рядом красная легковая машина" loading="lazy">
   </div>
-  <figure class="hero-photo">
-    <img src="assets/lift.jpg" width="1200" height="800" fetchpriority="high" alt="Обычный бокс автосервиса: внедорожник на подъёмнике, рядом легковая машина">
-  </figure>
-  <div class="info">
-    <p><b>Пн–Сб 9:00–20:00</b>Вс: выезд на запуск в мороз</p>
-    <p><b>ул. Жамбыла, 250</b>въезд со двора, синие ворота<br><a class="map" href="https://2gis.kz/petropavlovsk/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%96%D0%B0%D0%BC%D0%B1%D1%8B%D0%BB%D0%B0%2C%20250" target="_blank" rel="noopener">Открыть в 2ГИС</a></p>
-    <p><b><a href="tel:+77000000000">+7 700 000-00-00</a></b>звонок или WhatsApp</p>
-    <nav aria-label="Разделы"><a href="#uslugi">Что чиним</a><a href="#zima">К зиме</a><a href="#kak">Как работаем</a><a href="#zapis">Запись</a></nav>
+  <div class="hero-pick">
+    <fieldset class="cls">
+      <legend class="sr">Какая у вас машина</legend>
+      <label><input type="radio" name="cls" value="1" checked><span>Легковая</span></label>
+      <label><input type="radio" name="cls" value="1.2"><span>Кроссовер</span></label>
+      <label><input type="radio" name="cls" value="1.45"><span>Внедорожник</span></label>
+    </fieldset>
+    <div class="pick-head"><h2 id="works-h">Что сделать</h2><a href="#priznaki">Не знаю, что сломалось</a></div>
+    <!-- Цена каждой работы записана только здесь, наборов: только в блоке #zima. Счёт, сообщение и пересчёт по машине main.js берёт отсюда. -->
+    <ul class="works" role="list" aria-labelledby="works-h">
+      <li><label class="work"><input type="checkbox" name="work" value="diag"><span class="plate"><span class="pic"><img src="assets/m-diag.jpg" width="224" height="194" alt="Мастер с ноутбуком у рабочего стола"></span><span class="what"><b>Диагностика</b> <small>компьютер или подъёмник</small></span> <span class="cost">от <b data-price="diag">3 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li><label class="work"><input type="checkbox" name="work" value="oil"><span class="plate"><span class="pic"><img src="assets/m-oil.jpg" width="224" height="194" alt="Мастер заливает масло в двигатель"></span><span class="what"><b>Масло и фильтры</b> <small>замена</small></span> <span class="cost">от <b data-price="oil">3 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li><label class="work"><input type="checkbox" name="work" value="brake"><span class="plate"><span class="pic"><img src="assets/m-brake.jpg" width="224" height="194" alt="Тормозной диск и суппорт"></span><span class="what"><b>Тормоза</b> <small>замена колодок</small></span> <span class="cost">от <b data-price="brake">4 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li><label class="work"><input type="checkbox" name="work" value="elektrika"><span class="plate"><span class="pic"><img src="assets/m-battery.jpg" width="224" height="194" alt="Аккумулятор с клеммами"></span><span class="what"><b>Электрика</b> <small>поиск неисправности</small></span> <span class="cost">от <b data-price="elektrika">4 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li><label class="work"><input type="checkbox" name="work" value="zapusk"><span class="plate"><span class="pic"><img src="assets/m-vyezd.jpg" width="224" height="194" alt="Мост через Есиль: выезжаем по Петропавловску"></span><span class="what"><b>Запуск в мороз</b> <small>выезд по городу</small></span> <span class="cost">от <b data-price="zapusk">5 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li><label class="work"><input type="checkbox" name="work" value="hodovaya"><span class="plate"><span class="pic"><img src="assets/m-hodovaya.jpg" width="224" height="194" alt="Мастер работает под машиной"></span><span class="what"><b>Ходовая</b> <small>замена стойки</small></span> <span class="cost">от <b data-price="hodovaya">6 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li><label class="work"><input type="checkbox" name="work" value="shiny"><span class="plate"><span class="pic"><img src="assets/m-wheel.jpg" width="224" height="194" alt="Мастер снимает колесо"></span><span class="what"><b>Шины</b> <small>шиномонтаж</small></span> <span class="cost">от <b data-price="shiny">8 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li><label class="work"><input type="checkbox" name="work" value="grm"><span class="plate"><span class="pic"><img src="assets/m-motor.jpg" width="224" height="194" alt="Двигатель под открытым капотом"></span><span class="what"><b>Ремень ГРМ</b> <small>замена</small></span> <span class="cost">от <b data-price="grm">15 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li><label class="work"><input type="checkbox" name="work" value="podogrev"><span class="plate"><span class="pic"><span class="minus" aria-hidden="true">−40</span></span><span class="what"><b>Подогреватель</b> <small>установка</small></span> <span class="cost">от <b data-price="podogrev">25 000</b>&nbsp;₸</span><i class="bolt" aria-hidden="true"></i></span></label></li>
+      <li class="ask"><a href="#priznaki">Не знаю, что сломалось</a></li>
+    </ul>
+    <p class="note">За работу, без запчастей. <span id="mult-note">Цены для легковой.</span> Точную сумму пришлём в смете до ремонта. Масло и запчасти можно привезти свои. Ещё меняем цепи, прокладки и рычаги, прокачиваем тормоза, храним колёса до весны: напишите об этом ниже своими словами.</p>
   </div>
 </section>
 
-<section class="works" id="uslugi" aria-labelledby="works-h">
-  <div class="works-shape">
-    <div class="hexframe">
-      <img data-k="engine" class="on" src="assets/engine-check.jpg" width="1400" height="933" alt="Мастер осматривает двигатель под открытым капотом" loading="lazy">
-      <img data-k="diag" src="assets/diag.jpg" width="1400" height="933" alt="Мастер с ноутбуком у рабочего стола в автосервисе" loading="lazy">
-      <img data-k="lift" src="assets/under.jpg" width="800" height="1200" alt="Мастер работает под машиной на подъёмнике" loading="lazy">
-      <img data-k="oil" src="assets/oil.jpg" width="1400" height="933" alt="Мастер заливает масло в двигатель" loading="lazy">
-      <img data-k="brake" src="assets/brake.jpg" width="1400" height="935" alt="Тормозной диск и суппорт крупным планом" loading="lazy">
-      <img data-k="battery" src="assets/battery.jpg" width="1400" height="933" alt="Аккумулятор с подключёнными клеммами" loading="lazy">
-      <img data-k="wheel" src="assets/wheel.jpg" width="1400" height="933" alt="Мастер снимает колесо в шиномонтаже" loading="lazy">
-    </div>
+<section class="signs" id="priznaki" aria-labelledby="signs-h">
+  <div>
+    <h2 id="signs-h">Не знаете, что сломалось?</h2>
+    <p>Отметьте, что замечаете. Начнём с проверки, а чинить или нет, решите после неё.</p>
   </div>
-  <div class="works-text">
-    <h2 id="works-h" class="reveal">Что чиним</h2>
-    <p class="works-note reveal">Цены примерные, за работу без запчастей. Точную сумму пришлём в смете до ремонта.</p>
-    <ul class="points" role="list">
-      <li data-k="engine" class="reveal"><h3>Двигатель и ГРМ</h3><b class="from">ремень ГРМ от 15 000 ₸</b><p>Замена ремня и цепи, прокладок, помпы. Капитальный ремонт по договорённости.</p></li>
-      <li data-k="diag" class="reveal"><h3>Компьютерная диагностика</h3><b class="from">от 3 000 ₸</b><p>Считываем ошибки, смотрим датчики, объясняем простыми словами.</p></li>
-      <li data-k="lift" class="reveal"><h3>Ходовая</h3><b class="from">замена стойки от 6 000 ₸</b><p>Стойки, рычаги, сайлентблоки, шаровые. Проверка на подъёмнике за 20 минут.</p></li>
-      <li data-k="oil" class="reveal"><h3>Масло и фильтры</h3><b class="from">замена от 3 000 ₸</b><p>Меняем масло в двигателе и коробке, все фильтры. Масло можно привезти своё.</p></li>
-      <li data-k="brake" class="reveal"><h3>Тормоза</h3><b class="from">замена колодок от 4 000 ₸</b><p>Колодки, диски, суппорта, прокачка жидкости. Скрип и увод в сторону.</p></li>
-      <li data-k="battery" class="reveal"><h3>Электрика</h3><b class="from">поиск неисправности от 4 000 ₸</b><p>Стартер, генератор, проводка, свет. Ищем, куда уходит заряд за ночь.</p></li>
-      <li data-k="battery" class="reveal"><h3>Запуск в мороз</h3><b class="from">выезд от 5 000 ₸</b><p>Выезжаем по городу: отогрев, прикурить, довезти до бокса на тросе.</p></li>
-      <li data-k="engine" class="reveal"><h3>Подогреватели</h3><b class="from">установка от 25 000 ₸</b><p>Ставим предпусковые подогреватели двигателя и автозапуск с телефона.</p></li>
-      <li data-k="wheel" class="reveal"><h3>Шины и хранение</h3><b class="from">шиномонтаж от 8 000 ₸</b><p>Шиномонтаж, балансировка, хранение колёс до весны в отапливаемом складе.</p></li>
-    </ul>
+  <div class="signs-pick">
+    <div class="syms needs-js" role="group" aria-labelledby="signs-h">
+      <label class="sym"><input type="checkbox" name="sym" value="Не заводится в мороз" data-work="elektrika" data-check="проверим аккумулятор, стартер и проводку"><span>Не заводится в мороз</span></label>
+      <label class="sym"><input type="checkbox" name="sym" value="Скрипят тормоза" data-work="diag" data-check="посмотрим колодки, диски и суппорты на подъёмнике"><span>Скрипят тормоза</span></label>
+      <label class="sym"><input type="checkbox" name="sym" value="Горит чек" data-work="diag" data-check="считаем ошибки и проверим датчики"><span>Горит чек</span></label>
+      <label class="sym"><input type="checkbox" name="sym" value="Стук на кочках" data-work="diag" data-check="проверим ходовую на подъёмнике, это минут двадцать"><span>Стук на кочках</span></label>
+    </div>
+    <p class="answer" id="answer" aria-live="polite" hidden></p>
+    <label class="field needs-js"><span>Или своими словами</span><textarea id="f-what" rows="2" maxlength="300" placeholder="Гудит справа на скорости"></textarea></label>
   </div>
 </section>
 
 <section class="winter" id="zima" aria-labelledby="zima-h">
   <div class="winter-head">
-    <h2 id="zima-h" class="reveal">Готовим к −40</h2>
-    <p class="reveal">Цены примерные, за работу. Выберите свою машину, и цена пересчитается.</p>
-    <fieldset class="cls reveal">
+    <h2 id="zima-h">Готовим к −40</h2>
+    <p>Цены примерные, за работу. Запчасти и оборудование отдельно. Выберите свою машину, и цена пересчитается.</p>
+    <fieldset class="cls">
       <legend class="sr">Класс машины</legend>
-      <label><input type="radio" name="cls" value="1" checked><span>Легковая</span></label>
-      <label><input type="radio" name="cls" value="1.2"><span>Кроссовер</span></label>
-      <label><input type="radio" name="cls" value="1.45"><span>Внедорожник</span></label>
+      <label><input type="radio" name="cls2" value="1" checked><span>Легковая</span></label>
+      <label><input type="radio" name="cls2" value="1.2"><span>Кроссовер</span></label>
+      <label><input type="radio" name="cls2" value="1.45"><span>Внедорожник</span></label>
     </fieldset>
   </div>
   <div class="plans">
-    <article class="plan p1">
+    <div class="plan p1">
       <h3>Осмотр</h3>
-      <p class="price"><span data-base="5000">5 000</span> ₸</p>
+      <p class="price"><span data-price="osmotr">5 000</span> ₸</p>
       <ul role="list"><li>Нагрузочный тест аккумулятора</li><li>Плотность антифриза</li><li>Осмотр ремня и свечей</li></ul>
-      <a class="plan-go" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9." data-plan="Осмотр перед зимой" target="_blank" rel="noopener">Записаться на осмотр</a>
-    </article>
-    <article class="plan p2">
+      <label class="plan-go"><input type="checkbox" name="plan" value="osmotr" data-name="Осмотр" data-acc="Осмотр" data-in="" aria-label="Выбрать «Осмотр»"><span><span class="off">Выбрать «Осмотр»</span><span class="on">Набор в заявке</span><i class="bolt" aria-hidden="true"></i></span></label>
+    </div>
+    <div class="plan p2">
       <h3>Зима</h3>
-      <p class="price"><span data-base="15000">15 000</span> ₸</p>
-      <ul role="list"><li>Всё из осмотра</li><li>Замена антифриза до −45 (жидкость отдельно)</li><li>Свечи и воздушный фильтр</li><li>Зимнее масло 0W</li><li>Смазка замков и уплотнителей</li></ul>
-      <a class="plan-go" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0%20%C2%AB%D0%97%D0%B8%D0%BC%D0%B0%C2%BB." data-plan="Подготовка «Зима»" target="_blank" rel="noopener">Записаться на «Зиму»</a>
-    </article>
-    <article class="plan p3">
+      <p class="price"><span data-price="zima">15 000</span> ₸</p>
+      <ul role="list"><li>Всё из осмотра</li><li>Замена антифриза до −45 (жидкость отдельно)</li><li>Замена свечей и воздушного фильтра</li><li>Замена масла на зимнее 0W</li><li>Смазка замков и уплотнителей</li></ul>
+      <label class="plan-go"><input type="checkbox" name="plan" value="zima" data-name="Зима" data-acc="Зиму" data-in="oil" aria-label="Выбрать «Зиму»"><span><span class="off">Выбрать «Зиму»</span><span class="on">Набор в заявке</span><i class="bolt" aria-hidden="true"></i></span></label>
+    </div>
+    <div class="plan p3">
       <h3>Зима до −40</h3>
-      <p class="price"><span data-base="65000">65 000</span> ₸</p>
-      <ul role="list"><li>Всё из «Зимы»</li><li>Предпусковой подогреватель двигателя</li><li>Автозапуск с телефона</li><li>Проверка аккумулятора и клемм</li><li>Шиномонтаж на зимние</li><li>Год гарантии на установку</li></ul>
-      <a class="plan-go" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0%20%C2%AB%D0%97%D0%B8%D0%BC%D0%B0%20%D0%B4%D0%BE%20%E2%88%9240%C2%BB." data-plan="Подготовка «Зима до −40»" target="_blank" rel="noopener">Записаться на «Зиму до −40»</a>
-    </article>
+      <p class="price"><span data-price="zima40">65 000</span> ₸</p>
+      <ul role="list"><li>Всё из «Зимы»</li><li>Установка предпускового подогревателя</li><li>Установка автозапуска с телефона</li><li>Проверка аккумулятора и клемм</li><li>Шиномонтаж на зимние</li><li>Год гарантии на установку</li></ul>
+      <label class="plan-go"><input type="checkbox" name="plan" value="zima40" data-name="Зима до −40" data-acc="Зиму до −40" data-in="oil podogrev shiny" aria-label="Выбрать «Зиму до −40»"><span><span class="off">Выбрать «Зиму до −40»</span><span class="on">Набор в заявке</span><i class="bolt" aria-hidden="true"></i></span></label>
+    </div>
   </div>
 </section>
 
-<section class="how" id="kak" aria-labelledby="kak-h">
-  <div class="how-head">
-    <h2 id="kak-h" class="reveal">Как работаем</h2>
-    <p class="reveal">Ничего не делаем без вашего согласия. Если в процессе находим ещё поломку, сначала пишем в WhatsApp с фото и ценой, потом чиним.</p>
+<section class="zapis" id="zapis" aria-labelledby="zapis-h">
+  <h2 id="zapis-h">Когда приехать</h2>
+  <noscript><p class="nojs">Заявка собирается скриптом, а он в вашем браузере выключен. Позвоните: <a href="tel:+77000000000">+7 700 000-00-00</a>.</p></noscript>
+  <div class="when needs-js">
+    <div>
+      <fieldset><legend>День</legend><div class="chips days" id="days"></div></fieldset>
+      <fieldset id="hours-box"><legend>Час</legend><div class="chips hours" id="hours"></div></fieldset>
+      <p class="hint" id="when-note" aria-live="polite"></p>
+    </div>
+    <div class="who">
+      <label class="field"><span>Марка, модель, год</span><input id="f-car" maxlength="60" placeholder="Toyota Camry, 2015"></label>
+      <label class="field"><span>Как к вам обращаться</span><input id="f-name" maxlength="40"></label>
+    </div>
   </div>
-  <div class="acc">
-    <div class="stage s1 open"><button type="button" aria-expanded="true" aria-controls="st1">Приезжаете</button><div class="stage-body" id="st1"><p>Без записи примем в порядке очереди, по записи ждём к назначенному часу. Пока ждёте, есть чай и вайфай в тёплой комнате.</p><img src="assets/bridge.jpg" width="1050" height="1400" alt="Мост через реку Есиль в Петропавловске" loading="lazy"></div></div>
-    <div class="stage s2"><button type="button" aria-expanded="false" aria-controls="st2">Диагностика</button><div class="stage-body" id="st2"><p>Мастер смотрит машину при вас. Если потом ремонтируемся у нас, диагностика бесплатная.</p><img src="assets/diag.jpg" width="1400" height="933" alt="Мастер с ноутбуком диагностики в цехе" loading="lazy"></div></div>
-    <div class="stage s3"><button type="button" aria-expanded="false" aria-controls="st3">Смета</button><div class="stage-body" id="st3"><p>Присылаем список работ и запчастей с ценами в WhatsApp. Можно отказаться от любой строки.</p><img src="assets/engine-check.jpg" width="1400" height="933" alt="Мастер осматривает двигатель" loading="lazy"></div></div>
-    <div class="stage s4"><button type="button" aria-expanded="false" aria-controls="st4">Ремонт</button><div class="stage-body" id="st4"><p>Запчасти берём у проверенных поставщиков или ставим ваши. Старые детали отдаём.</p><img src="assets/under.jpg" width="800" height="1200" alt="Мастер работает под машиной" loading="lazy"></div></div>
-    <div class="stage s5"><button type="button" aria-expanded="false" aria-controls="st5">Выдача</button><div class="stage-body" id="st5"><p>Показываем, что сделали, даём заказ-наряд и гарантию на работы три месяца.</p><img src="assets/ready.jpg" width="1200" height="800" alt="Машина в небольшом гараже после ремонта" loading="lazy"></div></div>
-  </div>
-</section>
-
-<section class="coupon-wrap" id="zapis" aria-labelledby="zapis-h">
-  <form class="coupon" id="coupon" action="https://wa.me/77000000000" method="get" target="_blank" rel="noopener">
+  <div class="coupon needs-js" id="talon">
     <div class="c-left">
-      <h2 id="zapis-h">Запишитесь<br>в бокс</h2>
-      <p>Заполните четыре строки, и откроется WhatsApp с готовым сообщением. Ответим в рабочее время за 15 минут.</p>
+      <h3>Предварительный расчёт</h3>
+      <div id="bill"></div>
+      <p class="total"><span id="sum-name">Итого</span> <b id="sum"></b></p>
+      <p class="small" id="sum-note"></p>
     </div>
     <div class="c-right">
-      <label class="sr" for="f-name">Имя</label><input id="f-name" name="name" placeholder="Как к вам обращаться" autocomplete="name">
-      <label class="sr" for="f-car">Машина</label><input id="f-car" name="car" placeholder="Марка, модель, год">
-      <label class="sr" for="f-what">Что случилось</label><input id="f-what" name="what" placeholder="Что беспокоит">
-      <label class="sr" for="f-when">Когда удобно</label><input id="f-when" name="when" placeholder="Когда удобно приехать">
-      <input type="hidden" name="text" id="c-text" value="Здравствуйте! Хочу записаться на СТО «Ключ на 17».">
-      <button class="submit" type="submit">Отправить в WhatsApp</button>
+      <h3 id="msg-h">Это сообщение уйдёт в WhatsApp</h3>
+      <div class="msg" id="msg" role="group" aria-labelledby="msg-h">
+        <p>Здравствуйте! Хочу записаться на СТО «Ключ на 17».</p>
+        <div id="msg-body"></div>
+        <p>Подтвердите, пожалуйста, время и пришлите смету до начала работ.</p>
+      </div>
+      <a class="submit" id="send" href="#uslugi">Сначала выберите работу</a>
+      <p class="small">Текст можно поправить в самом WhatsApp. Время и сумму подтверждает мастер, отвечаем в рабочие часы.</p>
     </div>
-  </form>
+  </div>
+</section>
+</form>
+
+<section class="how" id="kak" aria-labelledby="kak-h">
+  <h2 id="kak-h">Как работаем</h2>
+  <ol class="steps" role="list">
+    <li><h3>Приезжаете</h3><p>По записи ждём к назначенному часу, без записи примем в порядке очереди. Четыре бокса, тёплая комната ожидания, чай и вайфай.</p></li>
+    <li><h3>Диагностика</h3><p>Мастер смотрит машину при вас. Если ремонтируетесь у нас, она бесплатная.</p></li>
+    <li><h3>Смета</h3><p>Список работ и запчастей с ценами приходит в WhatsApp. Можно отказаться от любой строки.</p></li>
+    <li><h3>Ремонт</h3><p>Ставим свои запчасти или ваши, старые детали отдаём. Нашли ещё поломку: сначала фото и цена, потом чиним.</p></li>
+    <li><h3>Выдача</h3><p>Показываем, что сделали, и даём заказ-наряд. <b>Гарантия на работы 3 месяца, на установку подогревателя год.</b></p></li>
+  </ol>
 </section>
 </main>
 
@@ -155,19 +167,22 @@
     <span class="blk b1">К</span><span class="blk b2">Л</span><span class="blk b3">Ю</span><span class="blk b4">Ч</span><span class="blk hexblk">17</span>
   </div>
   <div class="foot-cols">
-    <div><p class="fh">Сервис</p><a href="#uslugi">Что чиним</a><a href="#zima">К зиме</a><a href="#kak">Как работаем</a></div>
-    <div><p class="fh">Запись</p><a href="#zapis">Форма</a><a href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%A1%D0%A2%D0%9E." target="_blank" rel="noopener">WhatsApp</a><a href="tel:+77000000000">Позвонить</a></div>
-    <div><p class="fh">Часы</p><p>Пн–Сб 9:00–20:00</p><p>Вс: только выезд на запуск</p></div>
-    <div class="addr"><p class="fh">Адрес</p><p>ул. Жамбыла, 250, Петропавловск</p><a class="map" href="https://2gis.kz/petropavlovsk/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%96%D0%B0%D0%BC%D0%B1%D1%8B%D0%BB%D0%B0%2C%20250" target="_blank" rel="noopener">Открыть в 2ГИС</a><p><a href="tel:+77000000000">+7 700 000-00-00</a></p></div>
+    <div><p class="fh">ул. Жамбыла, 250, Петропавловск</p><p>Въезд со двора, синие ворота</p><a class="map" href="https://2gis.kz/petropavlovsk/search/%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%96%D0%B0%D0%BC%D0%B1%D1%8B%D0%BB%D0%B0%2C%20250" target="_blank" rel="noopener">Открыть в 2ГИС</a></div>
+    <div><p class="fh" id="chasy">Пн–Сб 9:00–20:00</p><p>Вс: только выезд на запуск в мороз</p></div>
+    <div><p class="fh"><a href="tel:+77000000000">+7 700 000-00-00</a></p><a class="map" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%A1%D0%A2%D0%9E." target="_blank" rel="noopener">Написать в WhatsApp</a></div>
   </div>
   <div class="foot-last">
     <p>Демонстрационный сайт. «Ключ на 17» — вымышленное СТО: название, адрес и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash: Erik Mclean, Point3D Commercial Imaging, Jimmy Nilsson Masth, Dextar Studio, Wenhao Wang, Wesley Tingey. Мост через Есиль: PlainVector, CC0, Wikimedia Commons.</p>
-    <a class="btn btn-small" href="#top">Наверх</a>
+    <a class="btn-small" href="#top">Наверх</a>
   </div>
 </footer>
-<script src="main.js"></script>
+
+<div class="panel needs-js" id="panel">
+  <div class="panel-in"><p><span id="panel-name"></span><b id="panel-sum"></b></p><a href="#zapis" id="panel-go">Записаться</a></div>
+</div>
+<script src="main.js?v=f2e5b5f9"></script>
 <!-- nazad --><a class="nazad" href="../#sto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
-<script src="../primerka.js?v=23195b49" defer></script>
+<script src="../primerka.js?v=e5f2228c" defer></script>
 <script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
 </body>
 </html>
