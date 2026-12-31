@@ -30,6 +30,32 @@
     <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
   </svg>
+  <!-- полоска: снежный шар -->
+  <style>
+    .polosa { display: block; color: white; background: linear-gradient(#33211d, #1d1415); font-variation-settings: "opsz" 32; }
+    .polosa[hidden] { display: none; }
+    .polosa .wrap { display: flex; align-items: center; gap: 12px; min-height: 80px; padding-block: 8px; position: relative; }
+    .polosa img { position: absolute; left: -20px; top: 50%; translate: 0 -50%; width: 130px; height: 80px; max-width: none; }
+    .polosa .tekst { flex: 1; margin-left: 98px; min-width: 0; position: relative; font-size: 15px; line-height: 1.22; font-weight: 480; letter-spacing: -.02em; }
+    .polosa b { display: block; font-size: 18px; line-height: 1.15; font-weight: 680; letter-spacing: -.035em; }
+    .polosa svg { width: 22px; height: 22px; transition: transform 140ms var(--ease-out); }
+    .polosa:active svg { transform: translateX(3px); }
+    .polosa:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+    @media (min-width: 900px) { .polosa .wrap { justify-content: flex-start; } .polosa .tekst { flex: 0 1 auto; } }
+    @media (hover: hover) and (pointer: fine) { .polosa:hover svg { transform: translateX(4px); } }
+  </style>
+  <a class="polosa" id="polosa" href="shar/">
+    <span class="wrap"><img src="assets/shar-polosa.webp" alt="" width="520" height="320"><span class="tekst"><b>Снежный шар</b> с&nbsp;вашим названием</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+  </a>
+  <script>(function (a) { // после праздников полоска прячется сама; вписанное название переходит в шар
+    if (Date.now() >= Date.parse('2027-01-11T00:00:00+05:00')) { a.hidden = true; return; }
+    function adres() {
+      var n = document.getElementById('business'), s = document.getElementById('sector'), v = n ? n.value.trim() : '';
+      a.href = v ? 'shar/?svoy=1&n=' + encodeURIComponent(v) + (s && s.value !== 'other' ? '&s=' + s.value : '') : 'shar/';
+    }
+    ['pointerenter', 'pointerdown', 'focus', 'click'].forEach(function (e) { a.addEventListener(e, adres); });
+  })(document.getElementById('polosa'));</script>
+  <!-- /полоска -->
   <main>
     <section class="hero tone" data-theme="beauty" aria-labelledby="headline">
       <div class="wrap">

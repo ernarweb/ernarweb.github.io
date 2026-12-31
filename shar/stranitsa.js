@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id), kan = $('shar'), pole = $('nazvanie'), sfery = $('sfery'), par = new URLSearchParams(location.search);
   const SAYT = 'https://ernarweb.github.io/', PROBA = document.documentElement.hasAttribute('data-proba'), tiho = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const chisto = v => [...String(v || '').replace(/(?!\u200d)[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}<>@]/gu, '').replace(/(?:\+?\d[\s().-]*){9,}|https?:\/\/|www\./gi, '').replace(/\s+/g, ' ')].slice(0, 34).join('');
-  const est = id => VITRINY.spisok.some(x => x.id === id); let imya = chisto(par.get('n')).trim(), sfera = est(par.get('s')) ? par.get('s') : 'obshee'; const podarok = !!imya;
+  const est = id => VITRINY.spisok.some(x => x.id === id); let imya = chisto(par.get('n')).trim(), sfera = est(par.get('s')) ? par.get('s') : 'obshee'; const podarok = !!imya && !par.has('svoy');
   if (par.has('n')) document.head.append(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
 
   // ---------- мир: распаковка ----------
