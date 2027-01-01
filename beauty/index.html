@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бирюза, салон красоты в Петропавловске</title>
-<meta name="description" content="Салон красоты «Бирюза» в Петропавловске: стрижки, окрашивание, укладки, сборы к тою, маникюр и макияж. Запись через WhatsApp. Демонстрационный сайт.">
+<meta name="description" content="Салон красоты «Бирюза» в Петропавловске: стрижки, окрашивание, укладки, сборы к тою, маникюр, ресницы, макияж и шугаринг. Запись через WhatsApp. Демонстрационный сайт.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Onest:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M7 17h12a6 6 0 1 0-1.8 4.300' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3Ccircle cx='25' cy='23' r='2.600' fill='%23ff702d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=6d449af1">
+<link rel="stylesheet" href="style.css?v=0551eb9d">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Бирюза, салон красоты в Петропавловске">
-<meta property="og:description" content="Салон красоты «Бирюза» в Петропавловске: стрижки, окрашивание, укладки, сборы к тою, маникюр и макияж. Запись через WhatsApp. Демонстрационный сайт.">
+<meta property="og:description" content="Салон красоты «Бирюза» в Петропавловске: стрижки, окрашивание, укладки, сборы к тою, маникюр, ресницы, макияж и шугаринг. Запись через WhatsApp. Демонстрационный сайт.">
 <meta property="og:url" content="https://ernarweb.github.io/beauty/">
 <meta property="og:image" content="https://ernarweb.github.io/beauty/cover.jpg">
 <meta property="og:image:width" content="1440">
@@ -38,7 +38,7 @@
   <div class="hero-verh">
   <div class="hero-text">
     <h1 id="h1">Салон красоты <br>«Бирюза»</h1>
-    <p class="hero-lead">Нажмите на то, что нравится, и выберите время. Заявка откроется в WhatsApp, вам останется отправить.</p>
+    <p class="hero-lead">Волосы, ногти, ресницы, брови, макияж, шугаринг. Выберите работу, мастера и время, заявка откроется в WhatsApp.</p>
   </div>
   <!-- Цены и длительность здесь подставляет main.js из прайса ниже: менять их нужно там. -->
   <ul class="lenta" role="list" aria-label="Наши работы с ценами">
@@ -49,10 +49,22 @@
       <a href="#zapis" data-hochu="lokony" aria-label="Хочу такие: Собранные локоны"><span class="l-btn">Хочу такие</span></a>
     </li>
     <li>
+      <img src="assets/k-nogti.jpg" width="600" height="800" alt="Рука с розовым однотонным покрытием на ногтях">
+      <span class="l-name">Маникюр</span>
+      <span class="l-cena"><b>от 5 000 ₸</b>, <i>1,5 часа</i></span>
+      <a href="#zapis" data-hochu="manikyur" aria-label="Хочу такой: Маникюр с покрытием"><span class="l-btn">Хочу такой</span></a>
+    </li>
+    <li>
       <img src="assets/k-balayazh.jpg" width="600" height="800" alt="Волосы с плавным переходом от тёмных корней к светлым концам">
       <span class="l-name">Балаяж и шатуш</span>
       <span class="l-cena"><b>от 20 000 ₸</b>, <i>4–5 часов</i></span>
       <a href="#zapis" data-hochu="balayazh" aria-label="Хочу такой: Балаяж и шатуш"><span class="l-btn">Хочу такой</span></a>
+    </li>
+    <li>
+      <img src="assets/k-makiyazh.jpg" width="600" height="800" alt="Глаз с золотистыми тенями, мастер рисует стрелку">
+      <span class="l-name">Макияж</span>
+      <span class="l-cena"><b>от 7 000 ₸</b>, <i>около часа</i></span>
+      <a href="#zapis" data-hochu="makiyazh" aria-label="Хочу такой: Макияж"><span class="l-btn">Хочу такой</span></a>
     </li>
     <li>
       <img src="assets/k-puchok.jpg" width="600" height="800" alt="Гладкий тёмный пучок с украшением, мастер фиксирует его лаком">
@@ -61,22 +73,10 @@
       <a href="#zapis" data-hochu="puchok" aria-label="Хочу такой: Гладкий пучок"><span class="l-btn">Хочу такой</span></a>
     </li>
     <li>
-      <img src="assets/k-nogti.jpg" width="600" height="800" alt="Рука с розовым однотонным покрытием на ногтях">
-      <span class="l-name">Маникюр с покрытием</span>
-      <span class="l-cena"><b>от 5 000 ₸</b>, <i>1,5 часа</i></span>
-      <a href="#zapis" data-hochu="manikyur" aria-label="Хочу такой: Маникюр с покрытием"><span class="l-btn">Хочу такой</span></a>
-    </li>
-    <li>
       <img src="assets/k-ton.jpg" width="600" height="800" alt="Девушка с длинными волосами ровного тёмного цвета">
       <span class="l-name">Окрашивание в один тон</span>
       <span class="l-cena"><b>от 10 000 ₸</b>, <i>2–3 часа</i></span>
       <a href="#zapis" data-hochu="ton" aria-label="Хочу такой цвет: Окрашивание в один тон"><span class="l-btn">Хочу такой цвет</span></a>
-    </li>
-    <li>
-      <img src="assets/k-makiyazh.jpg" width="600" height="800" alt="Глаз с золотистыми тенями, мастер рисует стрелку">
-      <span class="l-name">Макияж</span>
-      <span class="l-cena"><b>от 7 000 ₸</b>, <i>около часа</i></span>
-      <a href="#zapis" data-hochu="makiyazh" aria-label="Хочу такой: Макияж"><span class="l-btn">Хочу такой</span></a>
     </li>
   </ul>
   </div>
@@ -89,7 +89,8 @@
 </section>
 
 <!-- Единственное место с ценами, длительностью и фото: строки с data-id в прайсе и в «Сборах к тою».
-     Лента сверху и запись внизу берут всё отсюда. data-min: сколько минут занимает услуга. -->
+     Лента сверху и запись внизу берут всё отсюда. data-min: сколько минут занимает услуга.
+     data-mastera: кто её делает. Где data-neskolko, это мастер по причёске. -->
 <section class="services" id="uslugi" aria-labelledby="uslugi-h">
   <div class="services-head">
     <h2 id="uslugi-h">Услуги и цены</h2>
@@ -102,33 +103,48 @@
   <div class="price-groups">
     <div class="group">
       <h3>Волосы</h3>
+      <p class="kto">Алия, Марина, Тимур</p>
       <ul role="list">
-        <li data-id="zhen" data-min="60"><span>Женская стрижка</span><b>от 3 000 ₸</b><small>Мытьё, стрижка, укладка феном, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="zhen" aria-label="Записаться: Женская стрижка">Записаться</a></li>
-        <li data-id="muzh" data-min="40"><span>Мужская стрижка</span><b>от 2 000 ₸</b><small>Машинка и ножницы, <i>40 минут</i></small><a class="pick" href="#zapis" data-hochu="muzh" aria-label="Записаться: Мужская стрижка">Записаться</a></li>
-        <li data-id="ton" data-min="180" data-img="assets/k-ton.jpg"><span>Окрашивание в один тон</span><b>от 10 000 ₸</b><small>Корни или вся длина, <i>2–3 часа</i></small><a class="pick" href="#zapis" data-hochu="ton" aria-label="Записаться: Окрашивание в один тон">Записаться</a></li>
-        <li data-id="balayazh" data-min="300" data-img="assets/k-balayazh.jpg"><span>Балаяж и шатуш</span><b>от 20 000 ₸</b><small>Осветление и тонирование, <i>4–5 часов</i></small><a class="pick" href="#zapis" data-hochu="balayazh" aria-label="Записаться: Балаяж и шатуш">Записаться</a></li>
-        <li data-id="ukladka" data-min="60" data-img="assets/k-ukladka.jpg"><span>Укладка и локоны</span><b>от 4 000 ₸</b><small>Плойка, утюжок или брашинг, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="ukladka" aria-label="Записаться: Укладка и локоны">Записаться</a></li>
-        <li data-id="vecher" data-min="90" data-img="assets/k-vecher.jpg"><span>Вечерняя причёска</span><b>от 8 000 ₸</b><small>Косы, сложные пучки, собранные локоны, <i>1,5 часа</i></small><a class="pick" href="#zapis" data-hochu="vecher" aria-label="Записаться: Вечерняя причёска">Записаться</a></li>
+        <li data-id="zhen" data-mastera="Алия, Марина" data-min="60"><span>Женская стрижка</span><b>от 3 000 ₸</b><small>С мытьём и феном, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="zhen" aria-label="Записаться: Женская стрижка">Записаться</a></li>
+        <li data-id="muzh" data-mastera="Тимур, Марина" data-min="40"><span>Мужская стрижка</span><b>от 2 000 ₸</b><small>Машинка и ножницы, <i>40 минут</i></small><a class="pick" href="#zapis" data-hochu="muzh" aria-label="Записаться: Мужская стрижка">Записаться</a></li>
+        <li data-id="ton" data-mastera="Алия, Марина" data-min="180" data-img="assets/k-ton.jpg"><span>Окрашивание в один тон</span><b>от 10 000 ₸</b><small>Корни или вся длина, <i>2–3 часа</i></small><a class="pick" href="#zapis" data-hochu="ton" aria-label="Записаться: Окрашивание в один тон">Записаться</a></li>
+        <li data-id="balayazh" data-mastera="Алия" data-min="300" data-img="assets/k-balayazh.jpg"><span>Балаяж и шатуш</span><b>от 20 000 ₸</b><small>С тонированием, <i>4–5 часов</i></small><a class="pick" href="#zapis" data-hochu="balayazh" aria-label="Записаться: Балаяж и шатуш">Записаться</a></li>
+        <li data-id="ukladka" data-mastera="Алия, Марина" data-min="60" data-img="assets/k-ukladka.jpg"><span>Укладка и локоны</span><b>от 4 000 ₸</b><small>Плойка или утюжок, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="ukladka" aria-label="Записаться: Укладка и локоны">Записаться</a></li>
+        <li data-id="vecher" data-mastera="Марина, Алия" data-min="90" data-img="assets/k-vecher.jpg"><span>Вечерняя причёска</span><b>от 8 000 ₸</b><small>Косы и пучки, <i>1,5 часа</i></small><a class="pick" href="#zapis" data-hochu="vecher" aria-label="Записаться: Вечерняя причёска">Записаться</a></li>
       </ul>
     </div>
     <div class="group">
       <h3>Ногти</h3>
+      <p class="kto">Мадина, Ольга</p>
       <ul role="list">
-        <li data-id="manikyur" data-min="90" data-img="assets/k-nogti.jpg"><span>Маникюр с покрытием</span><b>от 5 000 ₸</b><small>Гель-лак, однотон, <i>1,5 часа</i></small><a class="pick" href="#zapis" data-hochu="manikyur" aria-label="Записаться: Маникюр с покрытием">Записаться</a></li>
-        <li data-id="manikyur0" data-min="60"><span>Маникюр без покрытия</span><b>от 3 000 ₸</b><small>Аппаратный или комбинированный, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="manikyur0" aria-label="Записаться: Маникюр без покрытия">Записаться</a></li>
-        <li data-id="pedikyur" data-min="90"><span>Педикюр с покрытием</span><b>от 6 000 ₸</b><small>Стопы и пальцы, <i>1,5 часа</i></small><a class="pick" href="#zapis" data-hochu="pedikyur" aria-label="Записаться: Педикюр с покрытием">Записаться</a></li>
+        <li data-id="manikyur" data-mastera="Мадина, Ольга" data-min="90" data-img="assets/k-nogti.jpg"><span>Маникюр с покрытием</span><b>от 5 000 ₸</b><small>Гель-лак, однотон, <i>1,5 часа</i></small><a class="pick" href="#zapis" data-hochu="manikyur" aria-label="Записаться: Маникюр с покрытием">Записаться</a></li>
+        <li data-id="manikyur0" data-mastera="Мадина, Ольга" data-min="60"><span>Маникюр без покрытия</span><b>от 3 000 ₸</b><small>Аппаратный, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="manikyur0" aria-label="Записаться: Маникюр без покрытия">Записаться</a></li>
+        <li data-id="pedikyur" data-mastera="Мадина, Ольга" data-min="90"><span>Педикюр с покрытием</span><b>от 6 000 ₸</b><small>Стопы и пальцы, <i>1,5 часа</i></small><a class="pick" href="#zapis" data-hochu="pedikyur" aria-label="Записаться: Педикюр с покрытием">Записаться</a></li>
       </ul>
+    </div>
+    <div class="group">
       <h3>Лицо</h3>
+      <p class="kto">Айгерим, Динара</p>
       <ul role="list">
-        <li data-id="makiyazh" data-min="60" data-img="assets/k-makiyazh.jpg"><span>Макияж</span><b>от 7 000 ₸</b><small>Дневной или вечерний, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="makiyazh" aria-label="Записаться: Макияж">Записаться</a></li>
-        <li data-id="brovi" data-min="40" data-img="assets/k-brovi.jpg"><span>Брови</span><b>от 3 000 ₸</b><small>Коррекция и окрашивание, <i>40 минут</i></small><a class="pick" href="#zapis" data-hochu="brovi" aria-label="Записаться: Брови">Записаться</a></li>
+        <li data-id="makiyazh" data-mastera="Айгерим" data-min="60" data-img="assets/k-makiyazh.jpg"><span>Макияж</span><b>от 7 000 ₸</b><small>День или вечер, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="makiyazh" aria-label="Записаться: Макияж">Записаться</a></li>
+        <li data-id="resnicy" data-mastera="Динара" data-min="120"><span>Наращивание ресниц</span><b>от 8 000 ₸</b><small>Классика или 2D, <i>2 часа</i></small><a class="pick" href="#zapis" data-hochu="resnicy" aria-label="Записаться: Наращивание ресниц">Записаться</a></li>
+        <li data-id="lamin" data-mastera="Динара" data-min="60"><span>Ламинирование ресниц</span><b>от 6 000 ₸</b><small>С окрашиванием, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="lamin" aria-label="Записаться: Ламинирование ресниц">Записаться</a></li>
+        <li data-id="brovi" data-mastera="Айгерим, Динара" data-min="40" data-img="assets/k-brovi.jpg"><span>Брови</span><b>от 3 000 ₸</b><small>Форма и окраска, <i>40 минут</i></small><a class="pick" href="#zapis" data-hochu="brovi" aria-label="Записаться: Брови">Записаться</a></li>
+      </ul>
+    </div>
+    <div class="group">
+      <h3>Шугаринг</h3>
+      <p class="kto">Светлана</p>
+      <ul role="list">
+        <li data-id="nogi" data-mastera="Светлана" data-min="60" data-tekst="Шугаринг ног полностью"><span>Шугаринг ног</span><b>от 6 500 ₸</b><small>Ноги полностью, <i>около часа</i></small><a class="pick" href="#zapis" data-hochu="nogi" aria-label="Записаться: Шугаринг ног">Записаться</a></li>
+        <li data-id="bikini" data-mastera="Светлана" data-min="40" data-tekst="Шугаринг глубокого бикини"><span>Шугаринг бикини</span><b>от 6 000 ₸</b><small>Глубокое бикини, <i>40 минут</i></small><a class="pick" href="#zapis" data-hochu="bikini" aria-label="Записаться: Шугаринг бикини">Записаться</a></li>
       </ul>
     </div>
   </div>
 </section>
 
 <section class="toi" id="toi" aria-labelledby="toi-h">
-  <div class="toi-vse" data-id="vse" data-min="120" data-img="assets/k-vse.jpg" data-tekst="Сборы к тою целиком">
+  <div class="toi-vse" data-id="vse" data-neskolko data-mastera="Марина, Алия" data-min="120" data-img="assets/k-vse.jpg" data-tekst="Сборы к тою целиком">
     <h2 id="toi-h">Сборы к тою</h2>
     <p>Причёска, макияж и маникюр за один визит. Работают два мастера сразу, сборы занимают два часа. Ещё час оставьте на дорогу до тоя.</p>
     <div class="troe">
@@ -142,34 +158,34 @@
     </div>
   </div>
   <ul class="styles" role="list">
-    <li data-id="lokony" data-min="90" data-img="assets/k-lokony.jpg">
+    <li data-id="lokony" data-mastera="Марина, Алия" data-min="90" data-img="assets/k-lokony.jpg">
       <a href="#zapis" data-hochu="lokony">
         <img src="assets/k-lokony.jpg" width="600" height="800" alt="Собранная причёска со звёздочками и жемчужными шпильками" loading="lazy">
         <span class="s-name">Собранные локоны</span>
         <span class="s-cena"><b>от 8 000 ₸</b>, <i>1,5 часа</i></span>
-        <span class="s-text">Держатся до утра, с украшением или живыми цветами.</span>
+        <span class="s-text">С украшением или живыми цветами.</span>
         <span class="s-btn">Хочу такие</span>
       </a>
     </li>
-    <li data-id="puchok" data-min="60" data-img="assets/k-puchok.jpg">
+    <li data-id="puchok" data-mastera="Марина" data-min="60" data-img="assets/k-puchok.jpg">
       <a href="#zapis" data-hochu="puchok">
         <img src="assets/k-puchok.jpg" width="600" height="800" alt="Гладкий тёмный пучок с украшением" loading="lazy">
         <span class="s-name">Гладкий пучок</span>
         <span class="s-cena"><b>от 7 000 ₸</b>, <i>1 час</i></span>
-        <span class="s-text">Строго и удобно, легко прячется под платок и шапку.</span>
+        <span class="s-text">Легко прячется под платок и шапку.</span>
         <span class="s-btn">Хочу такой</span>
       </a>
     </li>
-    <li data-id="volny" data-min="75" data-img="assets/k-volny.jpg">
+    <li data-id="volny" data-mastera="Марина, Алия" data-min="75" data-img="assets/k-volny.jpg">
       <a href="#zapis" data-hochu="volny">
         <img src="assets/k-volny.jpg" width="600" height="800" alt="Распущенные волнистые волосы с жемчужной заколкой" loading="lazy">
         <span class="s-name">Мягкие волны</span>
         <span class="s-cena"><b>от 6 000 ₸</b>, <i>1 час 15 минут</i></span>
-        <span class="s-text">Крупные локоны без начёса, волосы остаются живыми.</span>
+        <span class="s-text">Крупные локоны без начёса.</span>
         <span class="s-btn">Хочу такие</span>
       </a>
     </li>
-    <li data-id="vmeste" data-min="120" data-img="assets/k-vmeste.jpg">
+    <li data-id="vmeste" data-neskolko data-mastera="Марина, Алия" data-min="120" data-img="assets/k-vmeste.jpg">
       <a href="#zapis" data-hochu="vmeste">
         <img src="assets/k-vmeste.jpg" width="600" height="800" alt="Мастер наносит макияж девушке с готовой причёской" loading="lazy">
         <span class="s-name">Причёска и макияж</span>
@@ -189,10 +205,13 @@
         <img id="v-img" width="600" height="800" alt="">
         <p><span id="v-name"></span><span id="v-cena"></span></p>
       </div>
+      <div class="tolko-js">
+        <label class="t-label" for="usluga">Услуга</label>
+        <div class="t-select"><select id="usluga"></select></div>
+      </div>
       <fieldset class="tolko-js">
-        <legend>Что делаем</legend>
-        <div class="chips" id="svc-chips"></div>
-        <button class="esche" id="esche" type="button" aria-controls="svc-chips"></button>
+        <legend id="m-legend">Мастер</legend>
+        <div class="chips" id="master-chips"></div>
       </fieldset>
       <fieldset class="tolko-js">
         <legend>День</legend>
@@ -251,9 +270,9 @@
   <p class="legal">Демонстрационный сайт. «Бирюза» — вымышленный салон: название, адрес и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash: Silas Hao, Barney Goodman, Baylee Gramling, Ionela Mat, Lera Kogan, Guillaume Dhalluin, Chelson Tamares, Lola Azizada, Alexander Mass, Enis Yavuz. Фонтан на улице Конституции — PlainVector, CC0.</p>
 </footer>
 
-<script src="main.js?v=73cdf303"></script>
+<script src="main.js?v=e528be07"></script>
 <!-- nazad --><a class="nazad" href="../#beauty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
-<script src="../primerka.js?v=e5f2228c" defer></script>
+<script src="../primerka.js?v=5216b896" defer></script>
 <script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
 </body>
 </html>

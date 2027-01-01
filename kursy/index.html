@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Языковая школа «Привет, мир» в Петропавловске</title>
+  <meta name="description" content="Английский для детей, подростков и взрослых, казахский и китайский в Петропавловске. Отметьте занятые часы, подберите группу и выберите день пробного занятия.">
+  <meta property="og:title" content="Языковая школа «Привет, мир» в Петропавловске">
+  <meta property="og:description" content="Отметьте смену и занятые вечера. Посмотрите, когда можно прийти на пробное занятие и сколько стоит месяц.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KZ">
+  <meta property="og:image" content="https://ernarweb.github.io/kursy/cover.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:ital@0;1&amp;display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161d21'/%3E%3Cpath d='M7 8h18v12H15l-5 5v-5H7z' fill='%23b4dfca'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+<!-- nazad --><link rel="stylesheet" href="../nazad.css?v=f8c83c4a"><!-- /nazad -->
+</head>
+<body>
+  <p class="demo">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html">Заказать такой сайт</a></p>
+  <header class="wrap top">
+    <svg class="plane" viewBox="0 0 64 60" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="#ffd269">
+      <path d="M3 21 60 4 44 54 25 34 16 45 15 30Z"/><path d="M15 30 60 4 25 34 16 45Z" fill="#fffdf6"/>
+    </svg>
+    <h1><strong>«Привет, мир»</strong> Языковая школа в Петропавловске</h1>
+    <nav aria-label="Разделы">
+      <a href="#week">Расписание</a><a href="#prices">Цены</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+77000000000" aria-label="Позвонить в школу, +7 700 000-00-00">
+      <svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3Q5 1 8 3l2 5-3 2q2 5 7 7l2-3 5 2q2 4-1 6C11 23 1 13 3 3Z"/></svg>
+      <span><span data-cena="phone">+7 700 000-00-00</span></span>
+    </a>
+  </header>
+    <main>
+      <section id="week" aria-labelledby="question">
+        <div class="lined">
+          <div class="wrap intro">
+            <div class="planner">
+              <h2 id="question">Когда вы <em>заняты?</em></h2>
+              <p class="lead">Покажем группы, на которые успеете. На дорогу закладываем <span data-cena="road">30</span> минут.</p>
+              <noscript><p>Для записи позвоните <a href="tel:+77000000000"><span data-cena="phone">+7 700 000-00-00</span></a>.</p></noscript>
+              <a id="fallback" class="button" href="#prices">Цены и расписание ↓</a>
+              <div id="inputs" hidden>
+                <fieldset>
+                  <legend>Кто учится?</legend>
+                  <div class="ages">
+                    <label><input type="radio" name="age" value="Kid" checked><span>Ребёнок <small><span data-cena="kids">6–11</span> лет</small></span></label>
+                    <label><input type="radio" name="age" value="Teen"><span>Подросток <small><span data-cena="teens">12–17</span> лет</small></span></label>
+                    <label><input type="radio" name="age" value="Adult"><span>Взрослый</span></label>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>Какой язык?</legend>
+                  <div class="langs">
+                    <label><input type="radio" name="lang" value="en" checked><span>Английский</span></label>
+                    <label><input type="radio" name="lang" value="kk"><span>Казахский</span></label>
+                    <label><input type="radio" name="lang" value="zh"><span>Китайский</span></label>
+                  </div>
+                </fieldset>
+                <div class="busy">
+                  <div class="busy-head">
+                    <h3 id="busy-title">Занято днём по будням</h3>
+                    <button id="clear" type="button">Снять отметки</button>
+                  </div>
+                  <div class="shifts" role="group" aria-labelledby="busy-title">
+                    <label><input type="checkbox" name="busy" value="first"><span>Первая смена <small>до <span data-cena="firstEnd">13:30</span></small></span></label>
+                    <label><input type="checkbox" name="busy" value="second"><span>Вторая смена <small><span data-cena="secondStart">13:30</span>–<span data-cena="secondEnd">19:00</span></small></span></label>
+                    <label><input type="checkbox" name="busy" value="work"><span>Работа <small>до <span data-cena="workEnd">18:00</span></small></span></label>
+                  </div>
+                  <p id="night-title">Занято вечером с <span data-cena="evening">18:00</span></p>
+                  <div class="evenings" role="group" aria-labelledby="night-title">
+                    <label><input type="checkbox" name="busy" value="Пн"><span data-cena="days.0">Пн</span></label>
+                    <label><input type="checkbox" name="busy" value="Вт"><span data-cena="days.1">Вт</span></label>
+                    <label><input type="checkbox" name="busy" value="Ср"><span data-cena="days.2">Ср</span></label>
+                    <label><input type="checkbox" name="busy" value="Чт"><span data-cena="days.3">Чт</span></label>
+                    <label><input type="checkbox" name="busy" value="Пт"><span data-cena="days.4">Пт</span></label>
+                    <label><input type="checkbox" name="busy" value="Сб"><span data-cena="days.5">Сб</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <picture class="lesson">
+              <source media="(min-width: 900px)" srcset="assets/adults-m.jpg 760w, assets/adults.jpg 1600w" sizes="(min-width: 1200px) 560px, 45vw">
+              <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1600" height="1200" alt="Ученики делают записи за общим столом">
+            </picture>
+          </div>
+        </div>
+        <div id="picker" class="wrap" hidden>
+          <div class="guide">
+            <div id="choice" role="status" aria-live="polite" aria-atomic="true">
+              <strong id="picked"></strong>
+              <span id="caption"></span>
+            </div>
+            <a class="button" id="jump" href="#application" hidden>К заявке ↓</a>
+          </div>
+          <div id="groups" role="radiogroup" aria-label="Расписание групп"></div>
+          <p id="hint" role="status"></p>
+          <div class="alternatives">
+            <button type="button" data-mode="solo">Индивидуально</button>
+            <button type="button" data-mode="request">Другое время</button>
+          </div>
+          <div id="preference" hidden>
+            <p id="terms"></p>
+            <p>Выберите время хотя бы за <span data-cena="lead">60</span> минут до начала.</p>
+            <div class="fields">
+              <label>День<select id="day"></select></label>
+              <label>Начало<select id="time"></select></label>
+            </div>
+          </div>
+          <p id="notice" role="status"></p>
+          <section id="application" tabindex="-1" hidden>
+            <h3>Заявка в WhatsApp</h3>
+            <p id="message"></p>
+            <a class="button" id="send" href="https://wa.me/77000000000?text=" target="_blank" rel="noopener">Открыть WhatsApp ↗</a>
+            <p>Группу, место и время подтвердит администратор.</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="prices">
+        <div class="wrap block split">
+          <div>
+            <h2>Курсы и цены</h2>
+            <p>Цены за месяц. В группе до <span data-cena="limit">6</span> человек, пробное <span data-cena="trial">бесплатно</span>.</p>
+            <p>Нажмите на курс, чтобы увидеть расписание.</p>
+          </div>
+        <div class="tariffs">
+            <details open data-course="enKid">
+              <summary><span><b>Английский</b>Дети <span data-cena="kids">6–11</span> лет</span><strong>от <span data-cena="courses.enKid.price">23 000 ₸</span></strong></summary>
+              <div class="times">
+                <p><span data-cena="lessons">12</span> занятий по <span data-cena="courses.enKid.minutes">60</span> минут</p>
+                <p data-cena="courses.enKid.groups.0">Пн Ср Пт 10:00</p>
+                <p data-cena="courses.enKid.groups.1">Вт Чт Сб 15:00</p>
+                <p data-cena="courses.enKid.groups.2">Пн Ср Пт 18:30</p>
+              </div>
+            </details>
+            <details open data-course="enTeen">
+              <summary><span><b>Английский</b>Подростки <span data-cena="teens">12–17</span> лет</span><strong>от <span data-cena="courses.enTeen.price">25 000 ₸</span></strong></summary>
+              <div class="times">
+                <p><span data-cena="lessons">12</span> занятий по <span data-cena="courses.enTeen.minutes">60</span> минут</p>
+                <p data-cena="courses.enTeen.groups.0">Вт Чт Сб 10:30</p>
+                <p data-cena="courses.enTeen.groups.1">Пн Ср Пт 16:00</p>
+                <p data-cena="courses.enTeen.groups.2">Вт Чт Сб 19:00</p>
+              </div>
+            </details>
+            <details open data-course="enAdult">
+              <summary><span><b>Английский</b>Взрослые</span><strong>от <span data-cena="courses.enAdult.price">28 000 ₸</span></strong></summary>
+              <div class="times">
+                <p><span data-cena="lessons">12</span> занятий по <span data-cena="courses.enAdult.minutes">80</span> минут</p>
+                <p data-cena="courses.enAdult.groups.0">Пн Ср Пт 09:00</p>
+                <p data-cena="courses.enAdult.groups.1">Вт Чт Сб 18:30</p>
+                <p data-cena="courses.enAdult.groups.2">Пн Ср Пт 19:30</p>
+              </div>
+            </details>
+            <details open data-course="kkTeen">
+              <summary><span><b>Казахский</b>Подростки <span data-cena="teens">12–17</span> лет</span><strong>от <span data-cena="courses.kkTeen.price">26 500 ₸</span></strong></summary>
+              <div class="times">
+                <p><span data-cena="lessons">12</span> занятий по <span data-cena="courses.kkTeen.minutes">60</span> минут</p>
+                <p data-cena="courses.kkTeen.groups.0">Пн Ср Пт 11:00</p>
+                <p data-cena="courses.kkTeen.groups.1">Вт Чт Сб 16:00</p>
+                <p data-cena="courses.kkTeen.groups.2">Пн Ср Пт 19:00</p>
+              </div>
+            </details>
+            <details open data-course="kkAdult">
+              <summary><span><b>Казахский</b>Взрослые</span><strong>от <span data-cena="courses.kkAdult.price">26 500 ₸</span></strong></summary>
+              <div class="times">
+                <p><span data-cena="lessons">12</span> занятий по <span data-cena="courses.kkAdult.minutes">60</span> минут</p>
+                <p data-cena="courses.kkAdult.groups.0">Вт Чт Сб 09:00</p>
+                <p data-cena="courses.kkAdult.groups.1">Пн Ср Пт 18:30</p>
+              </div>
+            </details>
+            <details open data-course="zhTeen">
+              <summary><span><b>Китайский</b>Подростки <span data-cena="teens">12–17</span> лет</span><strong>от <span data-cena="courses.zhTeen.price">26 500 ₸</span></strong></summary>
+              <div class="times">
+                <p><span data-cena="lessons">12</span> занятий по <span data-cena="courses.zhTeen.minutes">60</span> минут</p>
+                <p data-cena="courses.zhTeen.groups.0">Вт Чт Сб 11:30</p>
+                <p data-cena="courses.zhTeen.groups.1">Пн Ср Пт 17:00</p>
+                <p data-cena="courses.zhTeen.groups.2">Вт Чт Сб 18:30</p>
+              </div>
+            </details>
+            <details open data-course="zhAdult">
+              <summary><span><b>Китайский</b>Взрослые</span><strong>от <span data-cena="courses.zhAdult.price">26 500 ₸</span></strong></summary>
+              <div class="times">
+                <p><span data-cena="lessons">12</span> занятий по <span data-cena="courses.zhAdult.minutes">60</span> минут</p>
+                <p data-cena="courses.zhAdult.groups.0">Пн Ср Пт 10:30</p>
+                <p data-cena="courses.zhAdult.groups.1">Вт Чт Сб 19:30</p>
+              </div>
+            </details>
+            <details open data-course="solo">
+              <summary><span><b>Индивидуально</b>Любой язык и возраст</span><strong>от <span data-cena="solo.price">50 000 ₸</span></strong></summary>
+              <div class="times">
+                <p><span data-cena="solo.lessons">8</span> занятий по <span data-cena="solo.minutes">55</span> минут. Пробное занятие стоит <span data-cena="solo.trial">5 000 ₸</span>. День и время согласуйте с администратором.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span><b>Подготовка к IELTS</b></span><strong>от <span data-cena="ielts.price">30 000 ₸</span></strong></summary>
+              <div class="times"><p>Разбираем задания экзамена, пишем эссе и тренируем устную часть. <a href="tel:+77000000000">Уточнить расписание</a></p></div>
+            </details>
+            <details>
+              <summary><span><b>Разговорный клуб</b>Английский, за одну встречу</span><strong><span data-cena="club.price">1 500 ₸</span></strong></summary>
+              <div class="times"><p>Обсуждаем фильмы и новости на английском. <a href="tel:+77000000000">Узнать о встречах</a></p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="wrap block split">
+        <h2>Частые вопросы</h2>
+        <div>
+          <details>
+            <summary>Как узнать свой уровень?</summary>
+            <p>На пробном занятии. Преподаватель поговорит с вами, даст короткое задание и подскажет группу.</p>
+          </details>
+          <details>
+            <summary>Учебники входят в цену?</summary>
+            <p>На уроке выдаём учебники и распечатки. Если хотите заниматься по книге дома, её можно купить отдельно.</p>
+          </details>
+          <details>
+            <summary>Что делать, если пропустили урок?</summary>
+            <p>Напишите нам в WhatsApp. Пришлём задание и подскажем, что повторить к следующему уроку.</p>
+          </details>
+          <details>
+            <summary>Преподаватель меняется?</summary>
+            <p>У группы один преподаватель. Если он заболеет или уйдёт в отпуск, предупредим о замене.</p>
+          </details>
+          <details>
+            <summary>Как вернуть остаток за абонемент?</summary>
+            <p>Напишите заявление администратору. Вернём деньги за занятия, которые ещё не прошли.</p>
+          </details>
+          <details>
+            <summary>Как узнать об успехах ребёнка?</summary>
+            <p>Раз в месяц преподаватель пишет родителям, что уже получается и над чем ещё стоит поработать.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap block">
+        <div class="split">
+          <div>
+            <h2>Где проходят уроки</h2>
+            <p>Языковая школа «Привет, мир»<br>Петропавловск, ул. Кленовая, <span data-cena="house">12</span></p>
+            <a class="number" href="tel:+77000000000"><span data-cena="phone">+7 700 000-00-00</span></a>
+            <p>Пн–сб с <span data-cena="open">09:00</span> до <span data-cena="close">21:00</span> (UTC+<span data-cena="offset">5</span>). Воскресенье и праздники — выходные.</p>
+            <p id="status"></p>
+            <a class="button" href="#week">К расписанию ↑</a>
+          </div>
+          <figure>
+            <img src="assets/classroom.jpg" srcset="assets/classroom-m.jpg 760w, assets/classroom.jpg 1600w" sizes="(min-width: 1200px) 640px, (min-width: 760px) 50vw, 92vw" width="1600" height="1200" loading="lazy" alt="Класс с доской, партами и полкой учебников">
+            <figcaption>На уроке говорим в парах. Например, один ученик спрашивает дорогу, второй объясняет, где свернуть. Потом меняемся ролями.</figcaption>
+          </figure>
+        </div>
+        <div class="credits"><p>Это демонстрационный сайт: адрес, телефон и цены придуманы.</p><p>Фото: Unsplash</p></div>
+      </div>
+    </footer>
+<!-- nazad --><a class="nazad" href="../#kursy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
+<script src="../primerka.js?v=5216b896" defer></script>
+<script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
+</body>
+</html>

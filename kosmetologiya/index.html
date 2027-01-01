@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Косметолог «Ясно» в Петропавловске | Процедуры и цены</title>
+  <meta name="description" content="Кабинет косметолога «Ясно» в Петропавловске. Выберите дату события и посмотрите, когда прийти на контурную пластику губ, ботулинотерапию, биоревитализацию или лазерную эпиляцию.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KZ">
+  <meta property="og:title" content="Косметолог «Ясно» в Петропавловске">
+  <meta property="og:description" content="Сколько дней оставить между процедурой и важным событием? Посмотрите календарь, цены и подготовку к визиту.">
+  <meta property="og:url" content="https://ernarweb.github.io/kosmetologiya/">
+  <meta property="og:image" content="https://ernarweb.github.io/kosmetologiya/cover.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta name="theme-color" content="#f8fbff">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Display:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317365d'/%3E%3Ccircle cx='16' cy='12' r='5' fill='%23ffaa80'/%3E%3Cellipse cx='16' cy='20' rx='10' ry='4' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+<!-- nazad --><link rel="stylesheet" href="../nazad.css?v=f8c83c4a"><!-- /nazad -->
+</head>
+<body>
+  <p class="demo">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html">Заказать такой сайт</a></p>
+<header class="wrap mast" id="start">
+  <h1>
+    <svg width="48" height="40" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+        <circle cx="24" cy="12" r="11" fill="#ff9a69"/>
+        <ellipse cx="24" cy="27" rx="14" ry="4" stroke="currentColor" stroke-width="2"/>
+        <ellipse cx="24" cy="27" rx="23" ry="10" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    <span>Косметолог «Ясно» <small>в Петропавловске</small></span>
+  </h1>
+  <nav aria-label="Разделы">
+    <a href="#prices">Цены</a><a href="#questions">Вопросы</a><a href="#contacts">Контакты</a>
+  </nav>
+  <a class="phone" href="tel:+77000000000">+7 700 000-00-00</a>
+</header>
+<main>
+  <section id="plan" tabindex="-1" aria-labelledby="plan-title">
+    <div class="hero">
+      <div class="wrap intro">
+        <div class="controls">
+          <h2 id="plan-title">К какой дате?</h2>
+          <p id="fallback">Сроки есть <a href="#prices">в прайсе</a>. Для записи звоните <a href="tel:+77000000000">+7 700 000-00-00</a>.</p>
+          <div id="planner" hidden>
+            <fieldset id="events">
+              <legend class="sr">Событие</legend>
+              <div>
+                <label><input type="radio" name="event" value="Той"><span>Той</span></label>
+                <label><input type="radio" name="event" value="Свадьба"><span>Свадьба</span></label>
+                <label><input type="radio" name="event" value="Отпуск"><span>Отпуск</span></label>
+                <label><input type="radio" name="event" value="Другое" checked><span>Другое</span></label>
+              </div>
+            </fieldset>
+            <label class="target">Дата события <input id="event-date" type="date" required></label>
+            <p id="date-warning" role="status"></p>
+          </div>
+        </div>
+        <img class="room" src="assets/room.jpg" srcset="assets/room-m.jpg 760w, assets/room.jpg 1600w" sizes="(min-width: 900px) 48vw, 100vw" width="1600" height="1067" alt="Косметолог наносит маску кистью на лицо клиентки">
+      </div>
+    </div>
+    <div class="wrap results" id="result" hidden>
+      <div class="schedule">
+        <div class="guide" id="guide">
+          <h3><span class="ask">Выберите процедуру</span><span class="picked" id="picked"></span></h3>
+          <a href="#choice" id="to-choice">К заявке ↓</a>
+        </div>
+        <p id="outlook" role="status"></p>
+        <div id="tape"></div>
+        <p class="note" id="timing">Даты указаны включительно. Сроки примерные, обсудите их с косметологом.</p>
+        <p class="warning">Есть противопоказания. Нужна консультация специалиста.</p>
+      </div>
+      <div id="choice" tabindex="-1">
+        <h3 id="chosen-name"></h3>
+        <div id="description"></div>
+        <div id="areas"></div>
+        <p id="cost" aria-live="polite"></p>
+        <p id="notice" role="status"></p>
+        <a href="#plan" class="back">Изменить дату события</a>
+        <div id="booking">
+          <h3>Заявка на приём</h3>
+          <div class="fields">
+            <label>День приёма<input type="date" id="visit" required></label>
+            <label>Время<select id="time" required></select></label>
+          </div>
+          <p>Время Петропавловска (UTC+<span data-cena="offset">5</span>). Запись подтвердит администратор.</p>
+          <label class="check"><input id="personal" type="checkbox">Есть вопросы по здоровью, обсужу лично</label>
+          <p>Не отправляйте диагнозы и личные данные в WhatsApp.</p>
+          <p id="total" aria-live="polite" aria-atomic="true"></p>
+          <p id="changed" role="status"></p>
+          <div id="send" hidden>
+            <details class="preview">
+              <summary>Сообщение в WhatsApp</summary>
+              <p id="preview"></p>
+            </details>
+            <p class="warning">Есть противопоказания. Нужна консультация специалиста.</p>
+            <a id="wa" class="action" href="https://wa.me/77000000000?text=" target="_blank" rel="noopener">Открыть WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap split" id="prices" aria-labelledby="price-title">
+    <div>
+      <h2 id="price-title">Процедуры и цены</h2>
+      <p>Можно оплатить Kaspi QR или Kaspi Red</p>
+      <p class="warning">Есть противопоказания. Нужна консультация специалиста.</p>
+    </div>
+    <div class="list">
+      <details id="lips" data-service>
+        <summary><span class="name">Контурная пластика губ, <span data-cena="lipsMl">1</span> мл</span><span class="amount">от <span data-cena="lipsPrice">45 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="lipsMin">60</span> мин · за <span data-cena="lipsDays">14</span> дней до события</p>
+          <p>Процедуру проводит врач-дерматокосметолог.</p>
+          <p>Припухлость обычно спадает на <span data-cena="onsetMin">3</span>–<span data-cena="onsetMax">5</span>-й день. Окончательную форму губ оценивают через <span data-cena="lipsDays">14</span> дней.</p>
+          <p>Коррекция возможна не раньше чем через <span data-cena="lipsDays">14</span> дней. Если у вас бывает герпес, скажите врачу до процедуры.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>К заявке</a>
+      </details>
+      <details id="botulinum" data-service>
+        <summary><span class="name">Ботулинотерапия</span><span class="amount">от <span data-cena="foreheadPrice">16 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="botulinumMin">30</span> мин на все выбранные зоны · за <span data-cena="botulinumDays">14</span> дней до события</p>
+          <p>Процедуру проводит врач-дерматокосметолог.</p>
+          <p>Действие обычно начинается на <span data-cena="onsetMin">3</span>–<span data-cena="onsetMax">5</span>-й день. Результат оценивают через <span data-cena="botulinumDays">14</span> дней.</p>
+          <ul class="zones">
+            <li data-zone="forehead"><span>Лоб</span><b>от <span data-cena="foreheadPrice">16 000</span> ₸</b></li>
+            <li data-zone="brow"><span>Межбровье</span><b>от <span data-cena="browPrice">16 000</span> ₸</b></li>
+            <li data-zone="eyes"><span>«Гусиные лапки»</span><b>от <span data-cena="eyesPrice">20 000</span> ₸</b></li>
+          </ul>
+          <p>До приёма расскажите врачу, какие лекарства принимаете. Иногда нужна коррекция, поэтому к важному дню приходите с запасом.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>Выбрать зоны</a>
+      </details>
+      <details id="bio" data-service>
+        <summary><span class="name">Биоревитализация</span><span class="amount">от <span data-cena="bioPrice">30 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="bioMin">60</span> мин · за <span data-cena="bioDays">10</span> дней до события</p>
+          <p>Процедуру проводит врач-дерматокосметолог.</p>
+          <p>Папулы в местах инъекций обычно держатся <span data-cena="papulesMin">1</span>–<span data-cena="papulesMax">3</span> дня. Спросите врача, когда можно наносить макияж.</p>
+          <p>Сначала ботулинотерапия, через <span data-cena="intervalMin">10</span>–<span data-cena="intervalMax">14</span> дней биоревитализация.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>К заявке</a>
+      </details>
+      <details id="consult" data-service>
+        <summary><span class="name">Консультация</span><span class="amount">от <span data-cena="consultPrice">8 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="consultMin">30</span> мин · за <span data-cena="consultDays">1</span> день до события</p>
+          <p>Можно прийти без процедуры. Обсудим уход и реакцию кожи на прошлые процедуры.</p>
+          <p><b>До визита.</b> Сфотографируйте средства, которыми пользуетесь. Если вы беременны или принимаете лекарства, скажите об этом лично.</p>
+          <p><b>После.</b> Уточните, когда можно начать новый уход.</p>
+          <p><b>Ограничения.</b> Кожные болезни здесь не лечим, подскажем, к какому врачу обратиться.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>К заявке</a>
+      </details>
+      <details id="manual" data-service>
+        <summary><span class="name">Механическая чистка лица</span><span class="amount">от <span data-cena="manualPrice">18 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="manualMin">90</span> мин · за <span data-cena="manualDays">7</span> дней до события</p>
+          <p>Косметолог очищает отдельные участки кожи вручную.</p>
+          <p><b>До визита.</b> Не делайте домашнюю чистку и не используйте скраб накануне.</p>
+          <p><b>После.</b> Не трите кожу. Спросите косметолога, когда можно в баню.</p>
+          <p><b>Ограничения.</b> При воспалении или раздражении кожи процедуру лучше перенести.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>К заявке</a>
+      </details>
+      <details id="ultra" data-service>
+        <summary><span class="name">Ультразвуковая чистка лица</span><span class="amount">от <span data-cena="ultraPrice">15 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="ultraMin">60</span> мин · за <span data-cena="ultraDays">2</span> дня до события</p>
+          <p>Для очищения используют аппарат с ультразвуковой лопаткой.</p>
+          <p><b>До визита.</b> Не совмещайте визит с домашним пилингом.</p>
+          <p><b>После.</b> Не используйте скраб, пока косметолог не уточнит сроки.</p>
+          <p><b>Ограничения.</b> При повреждениях кожи аппаратную чистку могут отложить.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>К заявке</a>
+      </details>
+      <details id="combi" data-service>
+        <summary><span class="name">Комбинированная чистка лица</span><span class="amount">от <span data-cena="combiPrice">20 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="combiMin">100</span> мин · за <span data-cena="combiDays">7</span> дней до события</p>
+          <p>Косметолог сочетает ультразвуковую и ручную чистку.</p>
+          <p><b>До визита.</b> Не пробуйте новый пилинг перед визитом.</p>
+          <p><b>После.</b> Спросите косметолога, когда можно в баню и краситься.</p>
+          <p><b>Ограничения.</b> При активном воспалении или герпесе визит стоит перенести.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>К заявке</a>
+      </details>
+      <details id="mask" data-service>
+        <summary><span class="name">Уход с маской</span><span class="amount">от <span data-cena="maskPrice">14 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="maskMin">50</span> мин · за <span data-cena="maskDays">2</span> дня до события</p>
+          <p>Очищение, маска и завершающий уход. Состав обсудите на приёме.</p>
+          <p><b>До визита.</b> Не пробуйте новые средства накануне.</p>
+          <p><b>После.</b> Не добавляйте в уход скрабы в день визита.</p>
+          <p><b>Ограничения.</b> Если у вас была реакция на компоненты маски, уточните состав заранее.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>К заявке</a>
+      </details>
+      <details id="peel" data-service>
+        <summary><span class="name">Поверхностный пилинг</span><span class="amount">от <span data-cena="peelPrice">15 000</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts"><span data-cena="peelMin">45</span> мин · за <span data-cena="peelDays">10</span> дней до события</p>
+          <p>Состав и время нанесения косметолог подбирает на консультации.</p>
+          <p><b>До визита.</b> Отложите домашний пилинг и солярий. Если едете в отпуск, назовите дату отъезда.</p>
+          <p><b>После.</b> Не снимайте шелушения вручную. Спросите, когда вернуться к обычному уходу.</p>
+          <p><b>Ограничения.</b> При свежем загаре или приёме ретиноидов сначала нужна консультация.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>К заявке</a>
+      </details>
+      <details id="laser" data-service>
+        <summary><span class="name">Лазерная эпиляция</span><span class="amount">от <span data-cena="lipPrice">2 500</span> ₸</span></summary>
+        <div class="info">
+          <p class="facts">Один сеанс · за <span data-cena="laserDays">3</span> дня до события</p>
+          <p>Нужен курс, волосы выпадают не сразу. Цена указана за один сеанс.</p>
+          <ul class="zones">
+            <li data-zone="lip"><span>Верхняя губа</span><span><span data-cena="lipMin">15</span> мин</span><b>от <span data-cena="lipPrice">2 500</span> ₸</b></li>
+            <li data-zone="underarms"><span>Подмышки</span><span><span data-cena="underarmsMin">20</span> мин</span><b>от <span data-cena="underarmsPrice">4 000</span> ₸</b></li>
+            <li data-zone="legs"><span>Голени</span><span><span data-cena="legsMin">40</span> мин</span><b>от <span data-cena="legsPrice">9 000</span> ₸</b></li>
+            <li data-zone="bikini"><span>Бикини</span><span><span data-cena="bikiniMin">30</span> мин</span><b>от <span data-cena="bikiniPrice">8 000</span> ₸</b></li>
+            <li data-zone="arms"><span>Руки</span><span><span data-cena="armsMin">35</span> мин</span><b>от <span data-cena="armsPrice">8 000</span> ₸</b></li>
+          </ul>
+          <p><b>До визита.</b> Побрейте зону за <span data-cena="shaveMinHours">12</span>–<span data-cena="shaveMaxHours">24</span> часа. За <span data-cena="waxMinWeeks">3</span>–<span data-cena="waxMaxWeeks">4</span> недели исключите воск и шугаринг. Не загорайте <span data-cena="sunWeeks">2</span> недели до сеанса.</p>
+          <p><b>После.</b> Спросите косметолога, когда можно загорать.</p>
+          <p><b>Ограничения.</b> При свежем загаре или раздражении в зоне обработки сеанс могут отложить.</p>
+        </div>
+        <a class="pick" href="#choice" hidden>Выбрать зоны</a>
+      </details>
+    </div>
+  </section>
+  <section class="section wrap split" id="questions" aria-labelledby="faq-title">
+    <h2 id="faq-title">Частые вопросы</h2>
+    <div class="list">
+      <details><summary>Будет больно?</summary><p>Ощущения у всех разные. Перед уколами можно нанести обезболивающий крем. Если больно, скажите сразу: сделаем паузу.</p></details>
+      <details><summary>Как долго держится краснота?</summary><p>После чистки краснота обычно проходит за <span data-cena="redMinHours">2</span>–<span data-cena="redMaxHours">24</span> часа. После ручной чистки кожа может быть чувствительной ещё несколько дней.</p></details>
+      <details><summary>Можно краситься в тот же день?</summary><p>Зависит от процедуры. Если вечером нужен макияж, скажите об этом перед записью.</p></details>
+      <details><summary>С какого возраста принимаете?</summary><p>Инъекции делаем с <span data-cena="adult">18</span> лет. На чистку и уход подростки приходят вместе с родителем, позвоните заранее.</p></details>
+      <details><summary>Сколько сеансов эпиляции нужно?</summary><p id="course">Обычно нужно <span data-cena="courseMin">6</span>–<span data-cena="courseMax">12</span> сеансов с перерывами в <span data-cena="pauseMinWeeks">4</span>–<span data-cena="pauseMaxWeeks">6</span> недель. Итог зависит от волос и кожи.</p></details>
+      <details><summary>Как отменить запись?</summary><p>Позвоните или напишите нам заранее. Отменим или перенесём запись.</p></details>
+    </div>
+  </section>
+</main>
+<footer id="contacts">
+  <div class="wrap">
+    <div class="split" id="room">
+      <div>
+        <h2>Кабинет</h2>
+        <p class="address">Петропавловск, ул. Берёзовая, 18</p>
+        <p>Ежедневно с <span data-cena="open">09:00</span> до <span data-cena="close">20:00</span></p>
+        <p>Запись каждые <span data-cena="step">30</span> мин. На сегодня можно записаться минимум за <span data-cena="lead">60</span> мин.</p>
+        <a class="phone" href="tel:+77000000000">+7 700 000-00-00</a>
+        <p class="license">Лицензия: здесь будут номер, дата и кем выдана</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <img src="assets/gloves.jpg" srcset="assets/gloves-m.jpg 760w, assets/gloves.jpg 1600w" sizes="(min-width: 900px) 25vw, 46vw" width="1600" height="1600" loading="lazy" alt="Косметолог надевает перчатки">
+          <figcaption>Подготовка к приёму</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/shelf.jpg" srcset="assets/shelf-m.jpg 760w, assets/shelf.jpg 1600w" sizes="(min-width: 900px) 25vw, 46vw" width="1600" height="2000" loading="lazy" alt="Крем и другие средства для ухода за кожей">
+          <figcaption>Уход после процедуры</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="credits">
+      <p>Это демонстрационный сайт: адрес, телефон и цены придуманы.</p>
+      <p>Фото: Unsplash</p>
+    </div>
+  </div>
+</footer>
+<!-- nazad --><a class="nazad" href="../#kosmetologiya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
+<script src="../primerka.js?v=5216b896" defer></script>
+<script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
+</body>
+</html>

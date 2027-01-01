@@ -8,6 +8,12 @@
     deti: ['Кубарем', 'Кубарем'], otdelka: ['Ровно', 'Ровно'],
    
     avtoshkola: ['Первая передача', 'Перв[а-яё]* передач[а-яё]*'], torty: ['Сливки', 'Слив[а-яё]*'], fotostudiya: ['Полдень', 'Полд[а-яё]*'],
+    shinomontazh: ['Кромка', 'Кромк[а-яё]*'],
+    uborka: ['Свежо', 'Свежо'],
+    banya: ['Поддай', 'Поддай'],
+    banket: ['Жарық', 'Жарық'],
+    kursy: ['Привет, мир', 'Привет, мир'],
+    kosmetologiya: ['Ясно', 'Ясно'],
   };
   const id = location.pathname.split('/').filter(Boolean).find(part => BRANDS[part]);
   if (!id) return;
@@ -72,7 +78,7 @@
     if (!old) return;
     strip.was ||= old.innerHTML; old.innerHTML = strip.was; if (name === brand) return;
     const link = old.querySelector('a'); link.href = 'https://ig.me/m/ernar.web'; link.textContent = 'Хочу такой сайт';
-    const text = document.createElement('span'); text.style.overflowWrap = 'anywhere'; text.textContent = `Примерка для «${name}». Телефон, адрес и цены ненастоящие. `; old.replaceChildren(text, link);
+    const text = document.createElement('span'); text.style.overflowWrap = 'anywhere'; text.textContent = `Примерка для «${name}». Телефон, адрес и цены ненастоящие. `; old.textContent = ''; old.append(text, link);
   }
   // Рисованный логотип танцев: вместо него название набирается крупно, слова не рвутся.
   function drawn() {

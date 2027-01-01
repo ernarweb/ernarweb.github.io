@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Банкетный зал «Жарық» в Петропавловске | Меню и план зала</title>
+  <meta name="description" content="Зал «Жарық» в Петропавловске на 30–200 гостей. Банкет от 10 000 ₸ на гостя плюс 10% за обслуживание. Посмотрите расстановку столов и рассчитайте стоимость.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_KZ">
+  <meta property="og:title" content="Банкетный зал «Жарық» в Петропавловске">
+  <meta property="og:description" content="Меню, фотографии и план зала на 30–200 гостей. Рассчитайте стоимость и договоритесь о просмотре.">
+  <meta property="og:url" content="https://ernarweb.github.io/banket/">
+  <meta property="og:image" content="https://ernarweb.github.io/banket/cover.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Serif+Display:ital,wdth,wght@0,87.5,500;0,87.5,600;1,87.5,500&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23441d3c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23ff9d57'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+<!-- nazad --><link rel="stylesheet" href="../nazad.css?v=f8c83c4a"><!-- /nazad -->
+</head>
+<body>
+<p class="demo"><span>Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные.</span> <a href="../index.html">Заказать такой сайт</a></p>
+<a class="skip" href="#home">К содержанию</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2.2 5.4-2.4 2a15 15 0 0 0 5.8 5.8l2-2.4L21 16v3c0 1.4-1 2.2-2.5 2C10.8 20 4 13.2 3 5.5 2.8 4 3.6 3 5 3Z"/></symbol>
+</defs>
+  </svg>
+<header class="wrap top">
+  <h1 id="title"><span class="fest">Банкетный зал</span><span class="quiet">Зал</span> «Жарық»<em>в Петропавловске</em></h1>
+  <nav aria-label="Разделы сайта">
+    <a href="#menu">Меню</a><a href="#photos" class="fest">Фото</a><a href="#rules">Условия</a><a class="js" href="#visit">Просмотр зала</a>
+  </nav>
+  <a class="call" href="tel:+77000000000" aria-label="Позвонить в зал, +7 700 000-00-00">
+    <svg aria-hidden="true"><use href="#phone"/></svg><span>+7 700 000-00-00</span>
+  </a>
+</header>
+<main id="home" tabindex="-1">
+  <section id="plan" class="floor js" aria-label="План зала">
+    <div class="planner">
+      <div class="occasion">
+        <label for="occasion">Повод</label>
+        <select id="occasion">
+        <option value="wedding">Свадьба</option><option value="uzatu" lang="kk">Қыз ұзату</option>
+        <option value="sundet" lang="kk">Сүндет той</option><option value="tusau" lang="kk">Тұсаукесер</option>
+        <option value="anniversary">Юбилей</option><option value="work">Корпоратив</option>
+        <option value="lunch">Поминальный обед</option>
+        </select>
+      </div>
+      <div class="count">
+        <label for="guests">Гостей <small id="guest-limits"></small></label>
+        <div class="stepper">
+        <button type="button" id="less" aria-label="Уменьшить число гостей">−</button>
+        <input id="guests" type="number" inputmode="numeric" min="60" max="200" value="100" required>
+        <button type="button" id="more" aria-label="Увеличить число гостей">+</button>
+        </div>
+        </div>
+        <input type="range" id="range" aria-label="Число гостей" min="60" max="200" value="100">
+      <div class="plan-caption">
+        <span><strong id="tables"></strong> по 10 мест</span>
+        <a href="#day" id="change-day"></a>
+      </div>
+      <svg id="hall" viewBox="0 0 700 540" role="img" aria-label="План расстановки столов" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+      <pattern id="wood" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="36" height="36" fill="#eddac8"/>
+      <path d="M0 0H36V36H0ZM0 18H36M18 0V18" fill="none" stroke="#c2a48c" stroke-opacity=".32"/>
+      </pattern>
+      <radialGradient id="glow"><stop stop-color="#fffde6"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+      <radialGradient id="linen" cx=".4" cy=".32" r=".7"><stop stop-color="white"/><stop offset=".82" stop-color="#fffdf7"/><stop offset="1" stop-color="#e6dacf"/></radialGradient>
+      <g id="setting">
+      <rect x="-8" y="-46" width="16" height="13" rx="4" fill="#fffaf0" stroke="#bba48e"/>
+      <path d="M-6-42h12" stroke="#d4beac"/>
+      <circle cy="-25" r="5.8" fill="white" stroke="#cfb6a0"/>
+      <path d="M-3-28h6l-6 6z" class="napkin"/>
+      <circle cx="5" cy="-18" r="1.6" fill="#efe3d6" stroke="#baa08c" stroke-width=".5"/>
+      </g>
+      <g id="flowers">
+      <path d="M0 0q-18 3-14-10Q-3-10 0 0m0 0Q12-15 15-3 8 4 0 0M0 0Q9 13-5 14-8 8 0 0" fill="#72805d"/>
+      <circle cx="-5" cy="3" r="5" fill="#ed864c"/><circle cx="4" cy="4" r="4" fill="#f7c6a0"/>
+      <circle cx="1" cy="-4" r="5" fill="#a14954"/><circle r="3" fill="#fff7df"/>
+      </g>
+      <g id="long-side">
+      <use href="#setting" x="-54" y="10"/>
+      <use href="#setting" x="-27" y="10"/>
+      <use href="#setting" y="10"/>
+      <use href="#setting" x="27" y="10"/>
+      <use href="#setting" x="54" y="10"/>
+      </g>
+      <g id="long-table">
+      <rect x="-70" y="-22" width="140" height="44" rx="5" fill="url(#linen)" stroke="#bba48e"/>
+      <use href="#long-side"/>
+      <use href="#long-side" transform="rotate(180)"/>
+      </g>
+      <g id="table">
+      <circle cy="3" r="39" fill="#6c432d" opacity=".17"/>
+      <circle r="36" fill="url(#linen)" stroke="#c7ac99"/>
+      <use href="#setting" transform="rotate(0)"/>
+      <use href="#setting" transform="rotate(36)"/>
+      <use href="#setting" transform="rotate(72)"/>
+      <use href="#setting" transform="rotate(108)"/>
+      <use href="#setting" transform="rotate(144)"/>
+      <use href="#setting" transform="rotate(180)"/>
+      <use href="#setting" transform="rotate(216)"/>
+      <use href="#setting" transform="rotate(252)"/>
+      <use href="#setting" transform="rotate(288)"/>
+      <use href="#setting" transform="rotate(324)"/>
+      </g>
+      </defs>
+      <rect width="700" height="540" rx="22" fill="#fdf3e8"/>
+      <rect x="9" y="9" width="682" height="522" rx="16" fill="url(#wood)" stroke="#ab8165" stroke-width="2"/>
+      <g class="fest">
+      <circle cx="168" cy="238" r="225" fill="url(#glow)"/><circle cx="532" cy="238" r="225" fill="url(#glow)"/>
+      <rect x="244" y="16" width="212" height="65" rx="12" fill="#52233d"/>
+      <path d="M272 27h156" stroke="#fff3dd" stroke-width="6" stroke-linecap="round"/>
+      <text x="350" y="60" fill="white">Сцена и экран</text>
+      <g id="stage-decor"></g>
+      <rect x="250" y="101" width="200" height="46" rx="17" fill="#fffdf8" stroke="#d0af99"/>
+      <g id="head-decor"></g>
+      <text x="350" y="131" id="head-name"></text>
+      <rect x="257" y="187" width="186" height="180" rx="10" fill="#fff9ed" fill-opacity=".6" stroke="#b79882" stroke-dasharray="5 5"/>
+      <text x="350" y="284">Танцпол</text>
+      </g>
+      <g id="seating"></g>
+      <rect x="297" y="500" width="106" height="36" rx="8" fill="#52233d"/>
+      <text x="350" y="525" fill="white">Вход</text>
+      </svg>
+    </div>
+  </section>
+  <aside class="bar js" aria-label="Предварительный расчёт">
+    <div class="wrap">
+      <div role="status" aria-atomic="true"><span id="bar-choice"></span> · <strong id="total"></strong></div>
+      <a class="button" href="#order">К заявке</a>
+    </div>
+  </aside>
+  <div class="showcase">
+    <img id="lead" src="assets/zal_belyy.jpg" srcset="assets/zal_belyy-m.jpg 760w, assets/zal_belyy.jpg 1600w" sizes="(max-width: 899px) 100vw, 51vw" width="1600" height="1067" fetchpriority="high" alt="Светлый зал с круглыми столами у высоких окон">
+  </div>
+  <div class="content">
+    <section class="wrap section split" id="menu">
+      <div>
+        <h2>Меню на гостя</h2>
+        <p>За обслуживание берём 10% от цены меню.</p>
+        <fieldset class="fest">
+          <legend class="sr">Выберите меню</legend>
+          <label class="dish"><input class="js" type="radio" name="menu" value="10000" checked><span><strong>«Простое»</strong><span>2 салата, нарезка, 1 горячее, чай с баурсаками.</span></span><b>10 000 ₸</b></label>
+          <label class="dish"><input class="js" type="radio" name="menu" value="13000"><span><strong>«Праздничное»</strong><span>3 салата, 2 нарезки, 2 горячих, фрукты, чай с баурсаками.</span></span><b>13 000 ₸</b></label>
+          <label class="dish"><input class="js" type="radio" name="menu" value="16000"><span><strong>«Большой дастархан»</strong><span>4 салата, 3 нарезки, бешбармак и ещё 2 горячих, фрукты, сладкий стол.</span></span><b>16 000 ₸</b></label>
+        </fieldset>
+        <div class="lunch-menu">
+          <div class="line"><strong>Поминальный обед</strong><b id="lunch-price" data-price="4500">4 500 ₸</b></div>
+          <p>Бешбармак или плов, салат, баурсаки и чай. С 12:00 до 16:00, без музыки и экрана.</p>
+          <a class="js fest" href="#plan" id="choose-lunch">Рассчитать обед</a>
+          <a class="quiet" href="#plan">Изменить повод</a>
+        </div>
+      </div>
+      <div class="fest extras">
+        <img src="assets/eda1.jpg" srcset="assets/eda1-m.jpg 760w, assets/eda1.jpg 1600w" sizes="(max-width: 900px) 100vw, 40vw" width="1600" height="1067" loading="lazy" alt="Горячее мясо, картофель и овощи на общем столе">
+        <h3>Дополнения</h3>
+        <label class="extra"><input type="checkbox" class="js" id="hot" value="20000"><span>Шоу-вынос горячего</span><b>20 000 ₸</b></label>
+        <label class="extra"><input type="checkbox" class="js" id="bouquet" value="35000"><span id="bouquet-name">Цветы на стол молодых</span><b>от 35 000 ₸</b></label>
+        <label for="late">Продление после 24:00</label>
+        <p>30 000 ₸ за час, до двух часов.</p>
+        <select class="js" id="late">
+          <option value="0">Без продления</option>
+          <option value="30000">До 01:00 за 30 000 ₸</option>
+          <option value="60000">До 02:00 за 60 000 ₸</option>
+        </select>
+      </div>
+    </section>
+    <section class="order js" id="order" tabindex="-1">
+      <div class="wrap section split">
+        <div>
+          <h2>Заявка</h2>
+          <p>На подготовку нужно 3 дня. Время местное (UTC+5).</p>
+          <div class="fields">
+            <label>Дата<input type="date" id="day" required aria-describedby="date-note"></label>
+            <label>Начало<select id="time"></select></label>
+          </div>
+          <p id="date-note" role="status"></p>
+          <p class="fest">Банкет до <span id="finish">24:00</span>. <a href="#late">Изменить</a></p>
+          <p class="quiet">Обед до 16:00, без музыки.</p>
+          <div class="edit"><a href="#plan">Число гостей</a><a class="fest" href="#menu">Выбрать меню</a></div>
+        </div>
+        <div>
+          <dl id="bill" aria-label="Расчёт"></dl>
+          <details>
+            <summary>Текст заявки в WhatsApp</summary>
+            <p id="message"></p>
+          </details>
+          <a class="button" id="send" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section fest gallery" id="photos">
+      <h2>Зал на фото</h2>
+      <div class="photos">
+        <figure><img src="assets/stul.jpg" srcset="assets/stul-m.jpg 760w, assets/stul.jpg 1600w" sizes="(max-width: 899px) 100vw, 32vw" width="1600" height="1067" loading="lazy" alt="Бокалы, свечи и белые скатерти"></figure>
+        <figure><img src="assets/lyustra.jpg" srcset="assets/lyustra-m.jpg 760w, assets/lyustra.jpg 1600w" sizes="(max-width: 760px) 50vw, 32vw" width="1600" height="1200" loading="lazy" alt="Хрустальная люстра над залом"></figure>
+        <figure><img src="assets/stol_dlinnyy.jpg" srcset="assets/stol_dlinnyy-m.jpg 760w, assets/stol_dlinnyy.jpg 1600w" sizes="(max-width: 760px) 50vw, 32vw" width="1600" height="1067" loading="lazy" alt="Длинный стол с оранжевыми салфетками"></figure>
+      </div>
+    </section>
+    <section class="wrap section split" id="rules">
+      <div>
+        <h2>Условия</h2>
+        <p class="fest">С пн по чт принимаем от 30 гостей, с пт по вс от 60. Всего 200 мест.</p>
+        <p class="quiet">Поминальный обед накрываем от 30 гостей в любой день.</p>
+        <p>Зал только ваш. В цену входят скатерти, чехлы на стулья и комната для <span class="fest">родителей и сватов</span><span class="quiet">семьи</span>.<span class="fest"> Звук, свет и экран тоже включены.</span></p>
+        <details><summary>Что можно принести с собой?</summary><p><span class="fest">Торт, фрукты и напитки, в том числе спиртное,</span><span class="quiet">Фрукты, сладости к чаю и напитки</span> без доплаты. Если хотите бешбармак из своего мяса, привезите его накануне.</p></details>
+        <details><summary>Мясо халяль?</summary><p>Да, берём мясо у халяль-поставщиков.<span class="fest"> Можно провести банкет без спиртного.</span></p></details>
+        <details><summary>Какая предоплата и как отменить заказ?</summary><p>Предоплату обсудим с вами, условия отмены укажем в договоре.</p></details>
+      </div>
+      <div id="contacts">
+        <h2>Контакты</h2>
+        <p>Петропавловск, ул. Садовая, 40<br>Парковка бесплатная, гардероб у входа.</p>
+        <a class="large-call" href="tel:+77000000000">+7 700 000-00-00</a>
+        <p>Отвечаем каждый день с 10:00 до 20:00.</p>
+        <div id="visit" class="visit-form" hidden>
+          <h3>Просмотр зала</h3>
+          <div class="fields">
+            <label>День<input type="date" id="visit-day" required aria-describedby="visit-note"></label>
+            <label>Время<select id="visit-time"></select></label>
+          </div>
+          <p id="visit-note" role="status"></p>
+          <a class="button" id="visit-send" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+        </div>
+        <a class="back js" href="#plan">Вернуться к плану зала</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><p>Это демонстрационный сайт: адрес, телефон и цены придуманы.</p><p>Фото: Unsplash</p></div></footer>
+<!-- nazad --><a class="nazad" href="../#banket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
+<script src="../primerka.js?v=5216b896" defer></script>
+<script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
+</body>
+</html>

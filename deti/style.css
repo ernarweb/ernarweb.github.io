@@ -25,7 +25,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection { background: var(--yellow); color: var(--ink) }
-:focus-visible, .options input:focus-visible + span {
+.options input:focus + span {
+  outline: 3px solid #155daa;
+  outline-offset: 4px;
+}
+.options input:focus:not(:focus-visible) + span { outline: none }
+:focus-visible {
   outline: 3px solid #155daa;
   outline-offset: 4px;
 }
@@ -46,8 +51,8 @@ h1, h2, .brand, .button, legend, .choice-title, .day-name, summary, .big-phone {
 h1, h2 { font-weight: 800; letter-spacing: -.05em; line-height: 1.05; text-wrap: balance }
 h2 { font-size: clamp(2rem, 3.85vw, 3.95rem) }
 strong { font-weight: 700 }
-.wrap { width: min(calc(100% - 2 * var(--gutter)), 1370px); margin-inline: auto }
-.space { padding-block: var(--space) }
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 1370px); margin-left: auto; margin-right: auto }
+.space { padding-top: var(--space); padding-bottom: var(--space) }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden }
 .icon {
   width: 1.25em;
@@ -93,7 +98,7 @@ strong { font-weight: 700 }
   align-items: center;
   justify-content: center;
   gap: 0 26px;
-  padding-inline: var(--gutter);
+  padding-left: var(--gutter); padding-right: var(--gutter);
   color: var(--paper);
   background: var(--ink);
   font-size: 1rem;
@@ -101,7 +106,7 @@ strong { font-weight: 700 }
   text-align: center;
 }
 .demo a { flex-shrink: 0; font-weight: 600; color: #ffda67 }
-.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 24px }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 24px; padding-bottom: 24px }
 .header a, .brand, .big-phone { text-decoration: none }
 .brand {
   gap: 9px;
@@ -122,7 +127,7 @@ strong { font-weight: 700 }
   display: grid;
   grid-template-columns: 47% 53%;
   align-items: center;
-  padding-block: clamp(24px, 3vw, 48px) clamp(88px, 8vw, 135px);
+  padding-top: clamp(8px, 1vw, 16px); padding-bottom: clamp(80px, 7vw, 120px);
 }
 .intro { position: relative; z-index: 1 }
 .intro h1 {
@@ -139,13 +144,11 @@ strong { font-weight: 700 }
   letter-spacing: -.065em;
 }
 .intro h1 svg { position: absolute; top: 95%; left: 7%; width: 88%; height: .32em; fill: var(--yellow) }
-.intro-age, .intro-list { max-width: 24em; text-wrap: pretty; letter-spacing: -.01em }
-.intro-age { margin-top: 2.05em; font-size: clamp(1.25rem, 1.56vw, 1.56rem) }
-.intro-list { margin-top: .42em; font-size: clamp(1.125rem, 1.47vw, 1.45rem); line-height: 1.45 }
+.intro-list { max-width: 24em; margin-top: 2.05em; font-size: clamp(1.125rem, 1.47vw, 1.45rem); line-height: 1.45; letter-spacing: -.01em; text-wrap: pretty }
 .hero-actions { display: flex; align-items: center; gap: clamp(15px, 1.8vw, 30px); margin-top: clamp(25px, 2.55vw, 42px) }
 .hero-actions p { font-size: clamp(1rem, 1.16vw, 1.125rem); line-height: 1.37 }
 .hero-actions strong { display: block }
-.hero-art { position: relative; margin-inline: -1.5vw -1vw }
+.hero-art { position: relative; margin-left: -1.5vw; margin-right: -1vw }
 .hero-art img { width: 100%; aspect-ratio: 1.365; object-position: 52% 50% }
 .sun { position: absolute; width: 23%; left: 1%; bottom: -3%; color: var(--yellow); transform: rotate(-22deg) }
 .rays {
@@ -160,19 +163,19 @@ strong { font-weight: 700 }
 }
 
 /* Подбор */
-.picker { background: var(--pink); position: relative; padding-block: clamp(36px, 3.8vw, 70px) var(--space) }
+.picker { background: var(--pink); position: relative; padding-top: clamp(36px, 3.8vw, 70px); padding-bottom: var(--space) }
 .wave { position: absolute; width: 100%; height: clamp(34px, 4.2vw, 68px); bottom: calc(100% - 1px); fill: var(--pink) }
 .pick-layout { display: grid; grid-template-columns: 41% 52%; gap: 7%; align-items: start }
-.pick-settings { position: sticky; top: 32px }
 .filters fieldset { margin-top: clamp(26px, 2.5vw, 40px) }
 legend, .choice-title, #match-count { font-size: clamp(1.1875rem, 1.56vw, 1.55rem); line-height: 1.2; font-weight: 600; letter-spacing: -.025em }
 legend { margin-bottom: 16px }
-#age-value { display: inline-block; margin-left: .25em; color: var(--dark-berry) }
+.ages { margin-top: clamp(20px, 2vw, 32px) }
 .options, .day-buttons { display: grid; gap: clamp(5px, .6vw, 10px) }
 .options label { position: relative; min-width: 0 }
 .options input {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   margin: 0;
@@ -197,10 +200,12 @@ legend { margin-bottom: 16px }
 .ages, .day-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)) }
 .ages span { min-height: clamp(48px, 4vw, 65px); font: 600 clamp(1.15rem, 1.65vw, 1.65rem)/1 var(--display) }
 .periods { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.places { grid-template-columns: 2fr 2.5fr 3.9fr }
+.week-places { grid-template-columns: auto auto }
+.week-places span { min-height: 46px; padding-left: 20px; padding-right: 20px; background: #f2e8e0 }
 .options input:checked + span, .day-buttons [aria-pressed="true"] { background: var(--ink); color: var(--paper) }
-.filters .text-link { margin-top: 21px }
 .matches { min-width: 0 }
-#match-count { font-family: var(--display); padding: .65em 0 1em }
+#match-count { font-family: var(--display); padding: .5em 0 .2em }
 .result { border-top: 1px solid #d9aaba }
 .result:last-child { border-bottom: 1px solid #d9aaba }
 .choice {
@@ -209,13 +214,15 @@ legend { margin-bottom: 16px }
   grid-template-columns: 1fr auto;
   gap: 4px 14px;
   text-align: left;
-  padding-block: 23px;
+  padding-top: 18px; padding-bottom: 18px;
   line-height: 1.4;
 }
 .choice > span { grid-column: 1 / -1 }
-.choice .choice-title { grid-column: 1; font-weight: 700; margin-bottom: 6px }
+.choice .choice-title { grid-column: 1; font-weight: 700 }
 .choice-time { font-size: 1.08em; font-weight: 700 }
-.choice-cost { margin-top: 6px }
+.choice-info span + span::before { content: " · " }
+.trial-note { margin-bottom: 1em }
+#pick-title { font-size: clamp(2rem, 3.05vw, 3.1rem) }
 .kit, .choice-info, .local-time { color: #604559; font-size: max(1rem, .94em) }
 .choice .choice-action {
   grid-column: 2;
@@ -227,20 +234,20 @@ legend { margin-bottom: 16px }
   text-underline-offset: 4px;
 }
 .choice[aria-expanded=true] .choice-title { color: var(--dark-berry) }
-.empty { max-width: 33em }
 .booking { padding: 2px 0 28px }
 .dates { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-.dates span { min-height: 54px; padding-inline: 6px; font-size: max(1rem, .94em) }
+.dates span { min-height: 58px; padding-left: 4px; padding-right: 4px; white-space: pre-line; border-radius: 22px; font-size: max(1rem, .94em) }
 .total { margin-top: 20px; font-weight: 600 }
 .kit { margin: 6px 0 20px }
 .send { font-size: 1.125rem; min-height: 56px }
 #wish { margin-top: 18px }
 .fallback { margin-top: 25px }
 .fallback .text-link { margin-right: 1em }
+.week .fallback .text-link { margin-right: 0 }
 
 /* Расписание */
 .week-head { display: flex; justify-content: space-between; align-items: center; gap: 12px }
-#week-hint { margin-block: 17px 30px; max-width: 48em }
+#week-hint { margin-top: 14px; margin-bottom: 26px; max-width: 48em }
 .day-buttons { display: none }
 .week-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px }
 .day-name { padding: 0 0 14px 12px; font-weight: 600; font-size: clamp(1rem, 1.3vw, 1.25rem); letter-spacing: -.03em }
@@ -251,7 +258,7 @@ legend { margin-bottom: 16px }
   width: 100%;
   text-align: left;
   gap: 6px;
-  min-height: 142px;
+  min-height: 112px;
   margin-bottom: 9px;
   padding: 15px 12px;
   background: #f4ede3;
@@ -266,7 +273,7 @@ button.session .session-age::before {
   content: "";
   width: 11px;
   height: 6px;
-  margin-block: -4px 0;
+  margin-top: -4px; margin-bottom: 0;
   transform: translateY(-3px) rotate(-45deg);
   border: solid var(--dark-berry);
   border-width: 0 0 3px 3px;
@@ -288,10 +295,11 @@ button.session .session-age::before {
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -.035em;
-  min-height: 64px;
-  padding-block: 15px;
+  min-height: 60px;
+  padding-top: 13px; padding-bottom: 13px;
 }
 summary::-webkit-details-marker { display: none }
+.subjects details[open] summary { color: var(--berry) }
 .subjects summary::after {
   content: "";
   flex: 0 0 11px;
@@ -301,7 +309,6 @@ summary::-webkit-details-marker { display: none }
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
-.subjects details[open] summary { color: var(--berry) }
 @media (min-width: 761px) { .subjects details[open] summary { cursor: default } .subjects details[open] summary::after { visibility: hidden } }
 .subjects details[open] summary::after { transform: rotate(225deg); margin-top: 6px }
 .subjects p { padding-bottom: 23px; max-width: 32em }
@@ -332,13 +339,14 @@ td { white-space: nowrap; padding-left: 10px }
 .rules dt { font-weight: 700; font-size: 1.12em; line-height: 1.32; margin-bottom: 5px }
 .rules dd + dt { margin-top: 22px }
 .contacts { background: var(--pink) }
-.contacts .pair { grid-template-columns: 40% 53% }
-.contacts img { aspect-ratio: 1.55 }
-address, .big-phone { font: 700 clamp(1.5rem, 2.3vw, 2.5rem)/1.18 var(--display); letter-spacing: -.04em }
-.contacts p { margin: 24px 0 15px }
-.contacts a { display: flex; width: fit-content }
+.contact-layout { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 5%; align-items: start }
+.contacts h2 { margin-bottom: .5em }
+.place { margin-top: .4em; padding-left: clamp(18px, 2vw, 32px); border-left: 4px solid var(--bubble) }
+address, .big-phone { font: 700 clamp(1.4rem, 2vw, 2rem)/1.18 var(--display); letter-spacing: -.04em }
+.contacts p { margin: 10px 0 }
+.contacts a { display: flex; width: -moz-fit-content; width: fit-content }
 footer { background: var(--ink); color: var(--paper) }
-footer .wrap { display: flex; gap: 10%; justify-content: space-between; align-items: flex-start; padding-block: 50px }
+footer .wrap { display: flex; gap: 10%; justify-content: space-between; align-items: flex-start; padding-top: 50px; padding-bottom: 50px }
 footer p { max-width: 55em; font-size: 1rem; text-wrap: pretty; overflow-wrap: anywhere }
 footer p + p { margin-top: 14px }
 
@@ -351,18 +359,16 @@ footer p + p { margin-top: 14px }
 @media (min-width: 761px) and (max-width: 1230px) {
   :root { --gutter: 4vw }
   .header nav { gap: 1.5vw }
-  .hero-actions .button { min-height: 56px; padding-inline: 20px }
+  .hero-actions .button { min-height: 56px; padding-left: 20px; padding-right: 20px }
   .hero-actions { gap: 14px }
   .pick-layout { grid-template-columns: 42% 53%; gap: 5% }
-  .choice { grid-template-columns: 1fr }
-  .choice .choice-action { grid-area: auto; margin-top: 7px }
   .week-grid { grid-template-columns: repeat(3, 1fr); gap: 24px 18px }
-  .session { min-height: 116px }
+  .session { min-height: 100px }
   .day-name { font-size: 1.18rem }
   .price-layout { grid-template-columns: 56% 39%; gap: 5% }
 }
 @media (max-width: 1070px) {
-  .header { flex-wrap: wrap; padding-block: 15px }
+  .header { flex-wrap: wrap; padding-top: 15px; padding-bottom: 15px }
   .header nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 24px }
   .header-phone { order: 1; margin-left: auto }
   .header .menu {
@@ -381,8 +387,7 @@ footer p + p { margin-top: 14px }
   .hero-actions { flex-wrap: wrap }
   .hero-actions strong { display: inline }
   .hero-actions p { flex-basis: 100% }
-  .intro-age { margin-top: 1.6em }
-  .intro-list { max-width: 22em }
+  .intro-list { max-width: 22em; margin-top: 1.6em }
   .options.periods { grid-template-columns: 1fr 1fr }
   .dates span { text-wrap: balance }
   .price-layout { grid-template-columns: 1fr; gap: 34px }
@@ -390,20 +395,26 @@ footer p + p { margin-top: 14px }
 }
 @media (max-width: 950px) {
   .demo { flex-wrap: wrap; padding-top: 8px }
-  .pick-settings { position: static }
+  .contact-layout { grid-template-columns: 1fr 1fr; gap: 30px 5% }
+  .contact-layout > :first-child { grid-column: 1 / -1 }
+  .options.places { grid-template-columns: 1fr 1fr }
+  .places label:last-child { grid-column: 1 / -1 }
   .pick-layout { grid-template-columns: 43% 53%; gap: 4% }
   .choice-title { font-size: 1.15rem }
   .options { gap: 5px }
   .hero-art img { aspect-ratio: 1.05 }
-  .hero-art { margin-inline: 0 -1vw }
+  .hero-art { margin-left: 0; margin-right: -1vw }
   .hero { grid-template-columns: 49% 51% }
 }
+@media (min-width: 761px) { .week-head .week-places { flex: none } }
 @media (max-width: 760px) {
-  :root { --gutter: clamp(16px, 5.1vw, 32px) }
-  h2 { font-size: clamp(1.875rem, 8.5vw, 2.85rem) }
+  :root { --gutter: clamp(16px, 5.1vw, 32px); --space: 52px }
+  h2 { font-size: clamp(1.75rem, 7.9vw, 2.7rem) }
   .wrap { max-width: 560px }
-  .header { gap: 8px; padding-block: 12px }
-  .header nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; padding-block: 5px 12px }
+  .demo { flex-wrap: nowrap; gap: 14px; padding-top: 5px; padding-bottom: 5px; font-size: .875rem; text-align: left }
+  .demo a { flex: 0 0 auto; max-width: 84px; line-height: 1.2 }
+  .header { gap: 8px; padding-top: 8px; padding-bottom: 8px }
+  .header nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; padding-top: 5px; padding-bottom: 12px }
   .header nav a { justify-content: flex-start; line-height: 1.18 }
   .with-menu nav { display: none }
   .with-menu nav.open { display: grid }
@@ -411,79 +422,77 @@ footer p + p { margin-top: 14px }
   .header-phone { background: var(--berry); border-radius: 50% }
   .header-phone .icon { color: #fff; width: 21px; height: 21px }
   .header-phone span { display: none }
-  .brand { font-size: clamp(1.68rem, 7.6vw, 2.1rem); gap: 6px }
-  .hero { display: flex; flex-direction: column; align-items: stretch; padding-block: 21px 73px }
-  .intro h1 { font-size: min(11.45vw, 4.45rem) }
-  .intro h1 span { font-size: 1.255em }
-  .intro-age, .intro-list { line-height: 1.35 }
-  .intro-age { margin-top: 1.55em; font-size: 1.19rem }
-  .intro-list { font-size: 1.0625rem; max-width: 26em }
-  .hero-actions { gap: 9px 14px; margin-top: 22px }
-  .hero-actions .button { min-height: 56px; padding: 15px 25px }
-  .hero-actions p { flex-basis: auto }
-  .hero-actions strong { display: block }
-  .hero-art { margin: 28px -2.5% 0 }
-  .hero-art img { aspect-ratio: 1.45 }
-  .sun { width: 21.5%; left: 2% }
-  .wave { height: 35px }
-  .pick-layout, .pair, .contacts .pair { display: flex; flex-direction: column; gap: 30px; align-items: stretch }
+  .brand { font-size: clamp(1.6rem, 7vw, 2rem); gap: 6px }
+  .header .brand { flex: 1 1 0; min-width: 0; justify-content: flex-start }
+  /* Кнопка не нужна: выбор возраста начинается на этом же экране */
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding-top: 6px; padding-bottom: 30px }
+  .hero-actions { display: none }
+  .intro h1 { font-size: min(11.2vw, 4.45rem) }
+  .intro h1 span { font-size: 1.2em }
+  .intro-list { max-width: none; margin-top: 1.25em; font-size: 1.0625rem; line-height: 1.32 }
+  .hero-art { margin: 10px -2.5% 0 }
+  .hero-art img { height: 36vw; height: min(36vw, 19vh, 240px); min-height: 104px; aspect-ratio: auto; object-position: 52% 32% }
+  .sun { width: 17%; left: 2% }
+  .rays { width: 10% }
+  .wave { height: 24px }
+  .picker { padding-top: 12px }
+  .pick-layout, .pair { display: flex; flex-direction: column; gap: 24px; align-items: stretch }
+  .ages { margin-top: 14px }
+  .filters fieldset { margin-top: 40px } /* просвет, в который встаёт кнопка «Все примеры» */
+  .filters legend { margin-bottom: 10px }
   .options, .day-buttons { gap: 6px }
   .options.periods { grid-template-columns: repeat(4, 1fr) }
-  .periods span { font-size: 1rem }
-  .filters .text-link { margin-top: 8px }
-  #match-count { padding: 0 0 18px }
-  .choice { grid-template-columns: 1fr; padding-block: 19px }
-  .choice .choice-action { grid-area: auto; margin-top: 6px }
+  .options.places { grid-template-columns: 2fr 2.5fr 3.9fr }
+  .places label:last-child { grid-column: auto }
+  .periods span, .places span { min-height: 46px; padding-left: 2px; padding-right: 2px; font-size: 1rem }
+  #match-count { padding: 0 0 2px }
+  .trial-note { margin-bottom: 12px }
+  #pick-title { font-size: clamp(1.35rem, 7vw, 2.5rem) }
+  .choice-info span { display: block }
+  .choice-info span + span::before { content: none }
+  .choice { grid-template-columns: 1fr auto; gap: 2px 12px; padding-top: 15px; padding-bottom: 15px }
+  .choice .choice-action { grid-area: 1 / 2 }
   .dates span { font-size: 1rem }
   .send { font-size: 1rem; padding: 15px 18px }
   .week-head { display: block }
-  .week-head a { margin-top: 6px }
-  #week-hint { margin: 4px 0 20px }
-  .day-buttons { display: grid; margin-bottom: 20px }
+  .week-head .week-places { grid-template-columns: 2.5fr 3.9fr; margin-top: 14px }
+  #week-hint { margin: 12px 0 14px }
+  .day-buttons { display: grid; margin-bottom: 16px }
   .day-buttons button { min-height: 44px; background: #f2e8e0 }
   .week-grid { display: block }
   .weekday:not(.current) { display: none }
-  .day-name { padding: 0 0 12px; font-size: 1.15rem }
-  .session { display: grid; grid-template-columns: auto 1fr; min-height: 0; gap: 4px 15px; padding: 16px }
+  .day-name { padding: 0 0 10px; font-size: 1.15rem }
+  .session { display: grid; grid-template-columns: 6.4em 1fr; min-height: 0; gap: 2px 10px; margin-bottom: 6px; padding: 11px 14px }
   .session-time { grid-row: 1 / span 2 }
   .session-age { grid-column: 2; margin: 0 }
   .classes > div { width: 100% }
   .subjects { margin-top: 13px }
+  .subjects summary { min-height: 54px; padding-top: 10px; padding-bottom: 10px }
   .subjects img { position: static; width: 100%; height: auto; max-height: none; aspect-ratio: 1.52; margin-bottom: 22px; transform: none }
+  .subjects .wide-only { display: none }
   .first img { order: 2 }
   .pair img { aspect-ratio: 1.5 }
-  .price-layout { gap: 34px }
+  .price-layout { gap: 28px }
   table { font-size: 1rem; line-height: 1.29 }
-  th, td { padding-block: 14px }
+  th, td { padding-top: 11px; padding-bottom: 11px }
   td { padding-left: 5px }
-  .contacts p { margin-block: 18px 12px }
-  footer .wrap { flex-direction: column; gap: 25px; padding-block: 34px }
+  .rules dd + dt { margin-top: 16px }
+  .contact-layout { grid-template-columns: 1fr; gap: 24px }
+  .place { margin-top: 0 }
+  footer .wrap { flex-direction: column; gap: 25px; padding-top: 34px; padding-bottom: 34px }
 }
 @media (max-width: 480px) {
-  .hero { padding-top: 16px }
-  .intro-age { max-width: 18em }
-  .hero-actions { display: grid; grid-template-columns: 1fr; margin-top: 19px }
-  .hero-actions p { text-align: center }
-  .hero-actions strong { display: inline }
-  .hero-art { margin-top: 19px }
   .ages, .day-buttons { gap: 4px }
   .ages span { min-height: 46px }
-  .subjects summary { min-height: 56px }
-}
-@media (max-width: 400px) {
-  .options.periods { grid-template-columns: repeat(2, 1fr) }
-  .dates { grid-template-columns: 1fr }
-  .dates span { min-height: 46px }
 }
 @media (max-width: 370px) {
   .ages, .day-buttons { gap: 3px }
-  .options.periods { grid-template-columns: repeat(2, 1fr) }
-  .session { gap: 4px 10px; padding: 14px 10px }
-  .demo { padding-inline: 12px }
-  .hero-actions p { letter-spacing: -.024em }
-  .intro-age { font-size: 1.125rem }
+  .options, .options.places, .options.periods { gap: 4px }
+  .periods span, .places span, .dates span { font-size: .9375rem; letter-spacing: -.02em }
+  .session { gap: 2px 8px; padding: 11px 10px }
+  .demo { padding-left: 12px; padding-right: 12px }
   .choice-title { font-size: 1.125rem }
-  .send { gap: 8px; padding-inline: 14px }
+  .send { gap: 8px; padding-left: 14px; padding-right: 14px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

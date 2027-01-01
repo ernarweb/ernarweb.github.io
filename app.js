@@ -17,8 +17,10 @@ const params = new URLSearchParams(location.search);
 const personal = Boolean(clean(params.get('n')).trim());
 const phrases = {
   beauty: 'У меня салон красоты',
+  kosmetologiya: 'У меня кабинет косметолога',
   barber: 'У меня барбершоп',
   sto: 'У меня СТО',
+  shinomontazh: 'У меня шиномонтаж',
   parts: 'У меня магазин автозапчастей',
   flowers: 'Я продаю цветы',
   dental: 'У меня стоматология',
@@ -26,9 +28,13 @@ const phrases = {
   remont: 'Я ремонтирую технику',
   tancy: 'У меня студия танцев',
   deti: 'У меня детский центр',
+  kursy: 'У меня языковая школа',
   otdelka: 'Я делаю потолки и ремонт',
+  uborka: 'У меня клининг',
   avtoshkola: 'У меня автошкола',
   torty: 'Я пеку торты',
+  banket: 'У меня банкетный зал',
+  banya: 'У меня баня',
   fotostudiya: 'У меня фотостудия',
   other: '',
 };
@@ -51,7 +57,7 @@ if (personal) {
   document.head.append(robots);
   const headline = $('#headline');
   headline.classList.add('long');
-  headline.replaceChildren('Так может выглядеть', document.createElement('br'), 'ваш сайт');
+  headline.textContent = ''; headline.append('Так может выглядеть', document.createElement('br'), 'ваш сайт');
 }
 
 let saved;

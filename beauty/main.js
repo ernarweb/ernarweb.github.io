@@ -6,7 +6,10 @@ const uslugi = new Map([...document.querySelectorAll('[data-id]')].map(el => {
   const imya = el.querySelector('.s-name, span').textContent;
   return [el.dataset.id, {
     id: el.dataset.id, imya, cena,
-    tekst: (el.dataset.tekst || imya).toLowerCase(),
+    nazv: el.dataset.tekst || imya,
+    razdel: el.closest('.group')?.querySelector('h3').textContent || 'К тою',
+    neskolko: 'neskolko' in el.dataset, // причёска вместе с макияжем: выбирают того, кто делает причёску
+    mastera: el.dataset.mastera.split(', '),
     summa: cena.replace(/\D/g, ''),
     dlit: el.querySelector('i').textContent,
     min: Number(el.dataset.min),
@@ -39,12 +42,24 @@ stroki.forEach(li => {
   li.addEventListener('focusin', pokazat);
 });
 
+/* расчёт записи: без обращений к странице */
+const CHASY = { 0: [10, 16], 6: [9, 18] }; // пн–пт 9–20, сб 9–18, вс 10–16
+const chasyDnya = wd => CHASY[wd] || [9, 20];
+// Первая запись к открытию, дальше через два часа
+const nachala = wd => [chasyDnya(wd)[0], 11, 13, 15, 17];
+// seichas: минуты от полуночи, если день сегодняшний. Полчаса оставляем на ответ и дорогу.
+const uspeet = (h, min, wd, seichas) => h * 60 + min <= chasyDnya(wd)[1] * 60 && (seichas === null || h * 60 >= seichas + 30);
+const soobschenie = (u, master, den, vremya) => {
+  const kto = !master ? 'мастер любой' : u.neskolko ? `причёску делает ${master}` : `мастер ${master}`;
+  return `Здравствуйте! Хочу записаться в «Бирюзу»: ${u.nazv.toLowerCase()}, ${kto}, ${den} в ${vremya}. Подскажите, это время свободно?`;
+};
+/* конец расчёта */
+
 /* талон записи */
 const $ = id => document.getElementById(id);
 const form = $('ticket');
-const chipy = $('svc-chips');
-const esche = $('esche');
-const CHASTO = ['lokony', 'vmeste', 'vse', 'zhen', 'muzh', 'manikyur'];
+const spisok = $('usluga');
+const vybrano = name => form.querySelector(`input[name=${name}]:checked`);
 
 const chip = (name, value, label, checked) => {
   const l = document.createElement('label');
@@ -53,27 +68,36 @@ const chip = (name, value, label, checked) => {
   l.append(Object.assign(document.createElement('input'), { type: 'radio', name, value, checked }), span);
   return l;
 };
-[...uslugi.values()]
-  .sort((a, b) => (CHASTO.indexOf(a.id) + 1 || 99) - (CHASTO.indexOf(b.id) + 1 || 99))
-  .forEach(u => chipy.append(chip('s', u.id, u.id === 'vse' ? 'Всё к тою' : u.imya, u.id === CHASTO[0])));
+uslugi.forEach(u => {
+  let gruppa = [...spisok.children].find(g => g.label === u.razdel);
+  if (!gruppa) spisok.append(gruppa = Object.assign(document.createElement('optgroup'), { label: u.razdel }));
+  gruppa.append(new Option(u.nazv, u.id));
+});
+spisok.value = 'lokony';
 
-/* список услуг: частые, все или свёрнут (когда услугу уже выбрали кнопкой выше) */
-let vid = 'chastye';
-function spisok(novyi) {
-  vid = novyi;
-  chipy.parentElement.classList.toggle('svernut', vid === 'svernut');
-  chipy.querySelectorAll('label').forEach(l => {
-    const i = l.firstChild;
-    l.classList.toggle('spryatan', vid === 'chastye' && !CHASTO.includes(i.value) && !i.checked);
-  });
-  esche.textContent = { chastye: 'Показать все услуги', svernut: 'Выбрать другую услугу', vse: 'Свернуть список' }[vid];
-  esche.setAttribute('aria-expanded', vid === 'vse');
+/* мастера только по выбранной услуге */
+let mastera = '', bylOdin = false;
+function obnovitMasterov(u) {
+  const spisokImen = u.mastera.join();
+  if (spisokImen !== mastera) {
+    const byl = bylOdin ? '' : (vybrano('m')?.value || '');
+    const ostalsya = u.mastera.includes(byl) ? byl : '';
+    mastera = spisokImen;
+    // Один мастер на услугу: выбирать не из кого, показываем сразу его.
+    const odin = u.mastera.length === 1, box = $('master-chips');
+    box.textContent = '';
+    box.append(...(odin ? u.mastera : ['', ...u.mastera]).map(imya => chip('m', imya, imya || 'Любой мастер', odin || imya === ostalsya)));
+    bylOdin = odin;
+    if (byl !== ostalsya) return `Мастер ${byl} эту услугу не делает, ${odin ? 'её делает ' + u.mastera[0] : 'поставили любого'}. `;
+  }
+  return '';
 }
-esche.addEventListener('click', () => spisok(vid === 'vse' ? 'svernut' : 'vse'));
 
-/* ближайшие семь дней по времени Петропавловска, где бы ни был посетитель */
+/* сегодня и ещё семь дней по времени Петропавловска, где бы ни был посетитель */
 const NED = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
-const denSalona = () => Math.floor((Date.now() + 5 * 3600e3) / 864e5);
+const vSalone = () => Date.now() + 5 * 3600e3;
+const denSalona = () => Math.floor(vSalone() / 864e5);
+const minutaSalona = () => Math.floor(vSalone() % 864e5 / 6e4);
 let segodnya;
 function obnovitDni() {
   const day = denSalona();
@@ -81,12 +105,12 @@ function obnovitDni() {
   segodnya = day;
   const box = $('day-chips'), focused = box.contains(document.activeElement);
   const previous = Number(vybrano('d')?.dataset.day);
-  const chosen = previous > day && previous <= day + 7 ? previous : day + 1;
-  box.replaceChildren();
-  for (let i = 1; i <= 7; i++) {
+  const chosen = previous >= day && previous <= day + 7 ? previous : day + 1;
+  box.textContent = '';
+  for (let i = 0; i <= 7; i++) {
     const d = new Date((day + i) * 864e5);
     const label = `${NED[d.getUTCDay()]} ${d.getUTCDate()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
-    const l = chip('d', label, label, day + i === chosen);
+    const l = chip('d', label, i ? label : 'сегодня', day + i === chosen);
     l.firstChild.dataset.day = day + i;
     l.firstChild.dataset.wd = d.getUTCDay();
     box.append(l);
@@ -94,55 +118,75 @@ function obnovitDni() {
   if (focused) vybrano('d').focus({ preventScroll: true });
   return Number.isFinite(previous) && previous !== chosen;
 }
+// Какие начала подходят услуге в этот день
+const svobodno = (u, den) => {
+  const wd = Number(den.dataset.wd), seichas = Number(den.dataset.day) === segodnya ? minutaSalona() : null;
+  return nachala(wd).map(h => uspeet(h, u.min, wd, seichas));
+};
 
-/* пн–пт 9–20, сб 9–18, вс 10–16; услуга должна закончиться до закрытия */
-const CHASY = { 0: [10, 16], 6: [9, 18] };
-const vybrano = name => form.querySelector(`input[name=${name}]:checked`);
-
+let sostoyanie;
+const snimok = () => {
+  const u = uslugi.get(spisok.value), dni = [...form.querySelectorAll('input[name=d]')];
+  return [denSalona(), svobodno(u, dni[0])].join();
+};
 function obnovit() {
-  const moved = obnovitDni();
-  const u = uslugi.get(vybrano('s').value);
-  const den = vybrano('d');
-  const [ot, doo] = CHASY[den.dataset.wd] || [9, 20];
-  const vremena = [...form.querySelectorAll('input[name=t]')], prezhnee = vybrano('t').value;
-  vremena[0].value = vremena[0].nextElementSibling.textContent = ot + ':00'; // первая запись к открытию, в воскресенье 10:00
-  vremena.forEach(t => {
-    const h = parseInt(t.value, 10);
-    t.disabled = h < ot || h * 60 + u.min > doo * 60;
-  });
-  if (vybrano('t').disabled) (vremena.find(t => !t.disabled) || vremena[0]).checked = true;
-  const novoe = vybrano('t').value, sdvig = novoe === prezhnee ? '' : `Время ${prezhnee} не подходит, поставили ${novoe}. `;
-  $('chasy').textContent = (moved ? 'Прежняя дата недоступна. Проверьте новый день и время. ' : '') + sdvig + (vremena.some(t => t.disabled)
-    ? `${{ 0: 'В воскресенье', 6: 'В субботу' }[den.dataset.wd] || 'В этот день'} работаем с ${ot}:00 до ${doo}:00, услуга должна закончиться до закрытия.` : '');
+  let zametka = obnovitDni() ? 'Прежняя дата уже прошла, проверьте новую. ' : '';
+  const u = uslugi.get(spisok.value);
+  zametka += obnovitMasterov(u);
 
+  const dni = [...form.querySelectorAll('input[name=d]')];
+  dni[0].disabled = !svobodno(u, dni[0]).includes(true);
+  if (dni[0].disabled && dni[0].checked) {
+    dni[1].checked = true;
+    zametka += 'Сегодня уже не успеть, поставили завтра. ';
+  }
+  const den = vybrano('d'), wd = Number(den.dataset.wd);
+  const mozhno = svobodno(u, den), chasy = nachala(wd);
+  const vremena = [...form.querySelectorAll('input[name=t]')], prezhnee = vybrano('t').value;
+  vremena.forEach((t, i) => {
+    t.value = t.nextElementSibling.textContent = chasy[i] + ':00';
+    t.disabled = !mozhno[i];
+  });
+  if (vybrano('t').disabled) vremena[mozhno.indexOf(true)].checked = true;
+  const novoe = vybrano('t').value;
+  if (novoe !== prezhnee) zametka += `Время ${prezhnee} не подходит, поставили ${novoe}. `;
+  const [ot, doo] = chasyDnya(wd);
+  $('chasy').textContent = zametka + (chasy.some(h => !uspeet(h, u.min, wd, null))
+    ? `${{ 0: 'В воскресенье', 6: 'В субботу' }[wd] || 'В этот день'} работаем с ${ot}:00 до ${doo}:00, услуга должна закончиться до закрытия.` : '');
+  sostoyanie = snimok();
+
+  $('m-legend').textContent = u.neskolko ? 'Мастер по причёске' : 'Мастер';
   $('v-img').hidden = !u.img;
   if (u.img) $('v-img').src = u.img;
-  $('v-name').textContent = u.imya;
+  $('v-name').textContent = u.nazv;
   $('v-cena').textContent = `${u.cena}, ${u.dlit.replaceAll(' ', '\u00a0')}`;
   $('price').textContent = Number(u.summa).toLocaleString('ru-RU');
 
-  const kod = encodeURIComponent(`Здравствуйте! Хочу записаться в «Бирюзу»: ${u.tekst}, ${den.value} в ${vybrano('t').value}. Подскажите, это время свободно?`);
+  const kod = encodeURIComponent(soobschenie(u, vybrano('m').value, den.value, novoe));
   $('send').href = 'https://wa.me/77000000000?text=' + kod;
   // На экране ровно то, что уйдёт: primerka.js меняет название внутри encodeURIComponent.
   $('msg').textContent = decodeURIComponent(kod);
-  return moved;
+  return zametka !== '';
 }
 form.addEventListener('change', obnovit);
 form.addEventListener('submit', e => { e.preventDefault(); $('send').click(); });
-function refreshDays(event) {
-  if (denSalona() !== segodnya && obnovit()) event?.preventDefault();
+// Страница долго открыта: выбранный день или время могли пройти. Тогда отправку останавливаем и показываем новое время.
+function osvezhit(event) {
+  if (snimok() !== sostoyanie && obnovit() && event?.type === 'click') {
+    event.preventDefault();
+    $('chasy').scrollIntoView({ block: 'center' });
+  }
 }
-setInterval(refreshDays, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDays(); });
-window.addEventListener('pageshow', refreshDays);
-$('send').addEventListener('click', refreshDays);
+setInterval(osvezhit, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) osvezhit(); });
+window.addEventListener('pageshow', osvezhit);
+$('send').addEventListener('click', osvezhit);
 
-/* «Хочу такую» и «Записаться»: услуга уже выбрана, остаётся день и время */
+/* «Хочу такую» и «Записаться»: услуга уже выбрана, остаётся мастер, день и время */
 document.querySelectorAll('[data-hochu]').forEach(a => a.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  chipy.querySelector(`input[value="${a.dataset.hochu}"]`).checked = true;
-  spisok('svernut');
+  spisok.value = a.dataset.hochu;
   obnovit();
   $('vybor').focus({ preventScroll: true });
   form.scrollIntoView();
@@ -151,5 +195,4 @@ document.querySelectorAll('[data-hochu]').forEach(a => a.addEventListener('click
 /* название в примерке сменили: сообщение собирается заново */
 new MutationObserver(obnovit).observe(document.querySelector('.wordmark'), { childList: true, characterData: true, subtree: true });
 
-spisok('chastye');
 obnovit();
