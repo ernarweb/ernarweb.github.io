@@ -132,6 +132,7 @@ h1, h2 {
 [data-theme="barber"] { --paper: #12335a; }
 [data-theme="sto"] { --paper: #153923; }
 [data-theme="shinomontazh"] { --paper: #ffc93c; }
+[data-theme="shtory"] { --paper: #ffa48c; }
 [data-theme="uborka"] { --paper: #c9efcf; }
 [data-theme="banya"] { --paper: #d8c3a5; }
 [data-theme="banket"] { --paper: #e9c3a6; }
@@ -148,7 +149,7 @@ h1, h2 {
 [data-theme="avtoshkola"] { --paper: #3f4d58; }
 [data-theme="torty"] { --paper: #ffe6c4; }
 [data-theme="fotostudiya"] { --paper: #33302a; }
-:is([data-theme="dental"], [data-theme="tancy"], [data-theme="deti"], [data-theme="otdelka"], [data-theme="torty"], [data-theme="shinomontazh"], [data-theme="kosmetologiya"], [data-theme="kursy"], [data-theme="banket"], [data-theme="banya"], [data-theme="uborka"]) {
+:is([data-theme="dental"], [data-theme="tancy"], [data-theme="deti"], [data-theme="otdelka"], [data-theme="torty"], [data-theme="shinomontazh"], [data-theme="kosmetologiya"], [data-theme="kursy"], [data-theme="banket"], [data-theme="banya"], [data-theme="uborka"], [data-theme="shtory"]) {
   --ink: var(--black);
   --action: var(--black);
   --action-ink: white;
@@ -472,6 +473,7 @@ footer { margin-top: clamp(64px, 9vw, 140px); }
   [data-theme="avtoshkola"] { --muted: 0.65; }
   [data-theme="torty"] { --muted: .61; }
   [data-theme="shinomontazh"] { --muted: .64; }
+  [data-theme="shtory"] { --muted: .64; }
   [data-theme="uborka"] { --muted: .62; }
   [data-theme="banya"] { --muted: .64; }
   [data-theme="banket"] { --muted: .64; }

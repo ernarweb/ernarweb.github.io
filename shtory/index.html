@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шторы и жалюзи «Полутень» на заказ в Петропавловске</title>
+  <meta name="description" content="Укажите размеры окна, выберите шторы или жалюзи и посмотрите примерную цену с установкой в Петропавловске.">
+  <meta name="theme-color" content="#102439">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffdf32'/%3E%3Cpath d='M6 17a10 10 0 0 1 20 0zM6 19h20v3H6zm0 5h20v2H6z' fill='%23102439'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://ernarweb.github.io/shtory/">
+  <meta property="og:title" content="Шторы и жалюзи «Полутень» в Петропавловске">
+  <meta property="og:description" content="Примерьте штору на окно и узнайте цену по своим размерам.">
+  <meta property="og:image" content="https://ernarweb.github.io/shtory/cover.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+<!-- nazad --><link rel="stylesheet" href="../nazad.css?v=f8c83c4a"><!-- /nazad -->
+</head>
+<body>
+  <p class="demo">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html">Заказать такой сайт</a></p>
+  <main>
+    <div class="sun">
+      <header class="wrap">
+        <svg class="logo" viewBox="0 0 50 46" aria-hidden="true">
+          <path d="M2 25a23 23 0 0 1 46 0ZM2 29h46v5H2zm0 9h46v3H2z" fill="currentColor"/>
+        </svg>
+        <h1>Шторы и жалюзи «Полутень»</h1>
+        <span class="city">Петропавловск</span>
+      </header>
+      <noscript><p class="wrap">Для расчёта нужен JavaScript. Цены указаны ниже. Позвоните по номеру <a href="tel:+77000000000">+7 700 000-00-00</a> и назовите размеры окна.</p></noscript>
+      <section class="config wrap" id="calculator" aria-label="Расчёт по размерам окна" hidden>
+        <div class="products">
+          <div id="types" role="group" aria-label="Изделие">
+            <button data-type="sash">Рулонные<br>на створку</button>
+            <button data-type="roll">Рулонные<br>на всё окно</button>
+            <button data-type="day">«День-ночь»</button>
+            <button data-type="horizontal">Горизонтальные<br>жалюзи</button>
+            <button data-type="vertical">Вертикальные<br>жалюзи</button>
+            <button data-type="roman">Римские</button>
+            <button data-type="drape">Портьеры</button>
+          </div>
+          <button id="more" aria-label="Показать следующие изделия">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg>
+          </button>
+        </div>
+        <div class="picture">
+          <div class="scene">
+            <svg id="room" width="520" height="406" viewBox="0 0 520 406" role="img" aria-label="Окно со шторой" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div id="handle" aria-hidden="true"></div>
+          </div>
+          <label class="light"><span>Открыто</span><input id="shade" type="range" min="0" max="100" value="36" aria-label="Насколько закрыто окно"><span>Закрыто</span></label>
+        </div>
+        <div class="estimate" id="estimate" tabindex="-1">
+          <p id="spoken" role="status" aria-atomic="true">
+            <span id="caption">Примерно</span>
+            <strong id="price">от 18 600 до 24 700 ₸</strong>
+          </p>
+          <button id="alternative" hidden></button>
+        </div>
+        <div class="dimensions">
+          <div>
+            <label for="width">Ширина, см</label>
+            <div class="step">
+              <button data-step="-1" aria-label="Уменьшить ширину">−</button>
+              <input id="width" type="text" inputmode="decimal" maxlength="6" value="150" autocomplete="off" aria-describedby="bounds">
+              <button data-step="1" aria-label="Увеличить ширину">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="height" id="heightLabel">Высота, см</label>
+            <div class="step">
+              <button data-step="-1" aria-label="Уменьшить высоту">−</button>
+              <input id="height" type="text" inputmode="decimal" maxlength="6" value="140" autocomplete="off" aria-describedby="bounds">
+              <button data-step="1" aria-label="Увеличить высоту">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="setup">
+          <p id="bounds">Ширина и высота от 40 до 300 см.</p>
+          <div class="choice" id="sashes">
+            <span>Створок</span>
+            <div role="group" aria-label="Число створок">
+              <button data-count="1">1</button><button data-count="2">2</button><button data-count="3">3</button>
+            </div>
+          </div>
+          <div class="choice" id="mount">
+            <span>Крепление</span>
+            <div role="group" aria-label="Крепление">
+              <button data-mount="inside">В проём</button><button data-mount="wall">На стену</button>
+            </div>
+          </div>
+          <div class="choice" id="folds">
+            <span>Сборка</span>
+            <div role="group" aria-label="Сборка портьер">
+              <button data-fold="1.5">1,5</button><button data-fold="2">2</button><button data-fold="2.5">2,5</button>
+            </div>
+          </div>
+          <p id="sizeInfo"></p>
+          <button id="guide" aria-expanded="false" aria-controls="advice room">Как измерить окно</button>
+          <div id="advice" hidden>
+            <p id="tip"></p>
+            <p>Возьмите металлическую рулетку, швейная лента растягивается. Проверьте, не мешают ли ручка и подоконник.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap lower">
+      <section class="options" id="options" hidden>
+        <h2>Ткань и установка</h2>
+        <div id="material"></div>
+        <label class="option"><input type="checkbox" id="blackout"><span>Блэкаут<small>Плотная ткань не пропускает свет</small></span><b></b></label>
+        <label class="option"><input type="checkbox" id="tulle"><span>Тюль<small>Пошив входит в эту сумму</small></span><b></b></label>
+        <label class="option"><input type="checkbox" id="install" checked><span id="installLabel">Установка</span><b></b></label>
+        <p id="days"></p>
+      </section>
+      <details class="rates">
+        <summary>Все цены в тенге</summary>
+        <table>
+          <thead><tr><th>За м²</th><th>Цена, ₸</th><th>Мин., м²</th></tr></thead>
+          <tbody>
+            <tr data-rate="sash"><td>Рулонные на створку</td><td>5 500–7 000</td><td>1</td></tr>
+            <tr data-rate="roll"><td>Рулонные на всё окно</td><td>7 000–9 000</td><td>1</td></tr>
+            <tr data-rate="day"><td>«День-ночь»</td><td>8 000–11 000</td><td>1</td></tr>
+            <tr data-rate="horizontal"><td>Горизонтальные жалюзи</td><td>6 500–8 500</td><td>1</td></tr>
+            <tr data-rate="vertical"><td>Вертикальные жалюзи</td><td>5 000–7 000</td><td>1,5</td></tr>
+            <tr data-rate="roman"><td>Римские</td><td>15 000–20 000</td><td>1</td></tr>
+            <tr data-rate="blackout"><td>Блэкаут для рулонных и римских</td><td>1 500–2 000</td><td></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th>За метр</th><th>Цена, ₸</th><th></th></tr>
+            <tr data-rate="fabric"><td>Портьеры, ткань</td><td>4 000–7 000</td><td></td></tr>
+            <tr data-rate="sew"><td>Пошив портьер или тюля</td><td>1 000–1 500</td><td></td></tr>
+            <tr data-rate="rod"><td>Карниз</td><td>3 000–5 000</td><td></td></tr>
+            <tr data-rate="tulle"><td>Тюль</td><td>1 500–3 500</td><td></td></tr>
+            <tr><th>За изделие</th><th>Цена, ₸</th><th></th></tr>
+            <tr data-rate="install"><td>Установка</td><td>3 500–5 000</td><td></td></tr>
+            <tr data-rate="hang"><td>Установка карниза</td><td>6 000–8 000</td><td></td></tr>
+          </tbody>
+        </table>
+      </details>
+      <section class="order" id="order" hidden>
+        <h2>Ваши окна</h2>
+        <ol id="windows"></ol>
+        <button id="add">+ Добавить ещё окно</button>
+      </section>
+      <section class="request" id="request" hidden>
+        <h2>Заявка на замер</h2>
+        <strong id="total"></strong>
+        <p>Точную цену назовём после замера. Если заказываете, замер бесплатный.</p>
+        <details>
+          <summary>Текст для WhatsApp</summary>
+          <p id="message"></p>
+        </details>
+        <a class="action" id="send" target="_blank" rel="noopener" href="https://wa.me/77000000000?text=">Написать в WhatsApp <span aria-hidden="true">↗</span></a>
+        <p>К сообщению можно приложить фото окна.</p>
+      </section>
+    </div>
+    <div class="bar" id="bar" hidden>
+      <div class="wrap"><span id="sum"></span><a class="action" id="go" href="#request">К заявке</a></div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <h2>Шторы и жалюзи «Полутень»</h2>
+      <a href="tel:+77000000000">+7 700 000-00-00</a>
+      <p>Петропавловск, ул. Интернациональная, 20<br>Пн–сб 10:00–19:00</p>
+      <p>Демонстрационный сайт. Название «Полутень», адрес и телефон придуманы. Цены примерные и не являются публичной офертой.</p>
+    </div>
+  </footer>
+  <!-- nazad --><a class="nazad" href="../#shtory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
+<script src="../primerka.js?v=8b9e0a27" defer></script>
+<script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->
+</body>
+</html>
