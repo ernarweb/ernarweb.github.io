@@ -1,176 +1,269 @@
-(function(){
+(function () {
   'use strict';
-  var $ = function(id){ return document.getElementById(id); };
-  var WA = 'https://wa.me/77000000000?text=';
-  document.querySelectorAll('a.wa[data-msg]').forEach(function(a){ a.href = WA + encodeURIComponent(a.dataset.msg); });
 
-  /* Цены живут только в разметке: букеты на карточках, остальное в прайсе (data-price). */
-  function digits(el){ return +el.textContent.replace(/\D/g, ''); }
-  function price(key){ return digits(document.querySelector('[data-price="' + key + '"]')); }
-  function money(n){ return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0₸'; }
-  document.querySelectorAll('[data-show]').forEach(function(el){ el.textContent = money(price(el.dataset.show)); });
-
-  /* Упаковка по температуре. Сумма маршрута: сборка + упаковка + дорога + у двери + отогреться. */
-  var BUILD = 40, DOOR = 5;
-  /* head: бумага закрывает букет целиком, вместе с цветами. */
-  var MODES = [
-    {from:5,   pack:'Крафт',                         packMin:5,  travel:60, door:'Можно нести в руках',  rest:0,  how:'Букет открытый, цветы видно.'},
-    {from:-14, pack:'Бумага, цветы закрыты',              packMin:10, travel:45, door:'Сразу занести в дом',  rest:15, how:'Закрываем цветы целиком.', head:true},
-    {from:-99, pack:'Бумага в два слоя, цветы закрыты',   packMin:12, travel:30, door:'Сразу занести в дом',  rest:30, how:'Закрываем цветы целиком: белая бумага, сверху крафт.', head:true}
+  const FIRST = 10, LAST = 22, LEAD = 120, CLOSE = 21, BUILD = 40, DOOR = 5;
+  const months = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
+  const week = 'Воскресенье Понедельник Вторник Среда Четверг Пятница Суббота'.split(' ');
+  const modes = [
+    { pack: 'крафт', packMin: 5, travel: 60, rest: 0, how: 'Оставим цветы открытыми в крафте. Дома сразу поставьте их в воду.' },
+    { pack: 'бумага, цветы закрыты', packMin: 10, travel: 45, rest: 15, how: 'Закроем цветы бумагой. Дома дайте им согреться в ней 15 минут.' },
+    { pack: 'бумага в два слоя, цветы закрыты', packMin: 12, travel: 30, rest: 30, how: 'Закроем цветы белой бумагой и крафтом. Дома оставьте в упаковке на 30 минут, чтобы согрелись.' }
   ];
-  function why(m){
-    return m.how + (m.rest ? ' Дома ' + m.rest + ' минут пусть согреется в бумаге, потом откройте и поставьте в воду.' : ' Дома сразу поставьте букет в воду.');
-  }
-  var t = $('t');
-  function mode(){ var i = 0; while(+t.value < MODES[i].from) i++; return i; }
-  function deg(v){ return (v < 0 ? '−' + -v : v > 0 ? '+' + v : '0') + '\u00a0°C'; }
-  function mins(n){ var h = Math.floor(n / 60), m = n % 60; return [h && h + ' ч', m && m + ' мин'].filter(Boolean).join(' '); }
+  const late = 'К прежнему времени уже не успеть, поставили ближайшее.';
+  const money = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0₸';
+  const degrees = t => (t < 0 ? '−' + -t : t > 0 ? '+' + t : '0') + ' °C';
+  const clock = h => h + ':00';
 
-  /* Время мастерской: Петропавловск, UTC+5, на каких бы часах ни жил телефон.
-     Собрать и довезти обещаем за два часа, открываемся в 8:00, возим до 22:00. */
-  var FIRST = 10, LAST = 22, LEAD = 120, CLOSE = 21; /* собираем до закрытия мастерской */
-  var MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
-  var WEEK = 'Воскресенье Понедельник Вторник Среда Четверг Пятница Суббота'.split(' ');
-  function now(){ return new Date(Date.now() + 5 * 3600e3); }
-  function iso(d){ return d.toISOString().slice(0, 10); }
-  function minuteOf(d){ return d.getUTCHours() * 60 + d.getUTCMinutes(); }
-  function days(){
-    var n = now(), out = [];
-    for(var i = 0; i < 4; i++){
-      var d = new Date(n.getTime() + i * 864e5);
-      out.push({id:iso(d), name:['Сегодня', 'Завтра'][i] || WEEK[d.getUTCDay()], date:d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]});
+  function wrapping(t, hour) {
+    const index = t >= 5 ? 0 : t >= -14 ? 1 : 2;
+    const m = modes[index];
+    let start = Math.min(hour * 60 - DOOR - m.travel, CLOSE * 60) - BUILD - m.packMin;
+    start -= start % 5;
+    return { index, mode: m, start: Math.floor(start / 60) + ':' + ('0' + start % 60).slice(-2) };
+  }
+
+  // Все даты и часы в Петропавловске, независимо от часового пояса телефона.
+  function schedule(now, day, hour) {
+    const local = new Date(now + 5 * 3600e3);
+    const minTime = local.getUTCHours() * 60 + local.getUTCMinutes() + LEAD;
+    const days = [];
+    for (let i = 0; i < 4; i++) {
+      const d = new Date(local.getTime() + i * 864e5);
+      const hours = [];
+      for (let h = FIRST; h <= LAST; h++) {
+        if (i || h * 60 >= minTime) hours.push(h);
+      }
+      days.push({
+        id: d.toISOString().slice(0, 10),
+        name: ['Сегодня', 'Завтра'][i] || week[d.getUTCDay()],
+        short: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'][d.getUTCDay()],
+        date: d.getUTCDate() + ' ' + months[d.getUTCMonth()],
+        hours
+      });
     }
-    return out;
-  }
-  function free(day, hour){ var n = now(); return day > iso(n) || day === iso(n) && hour * 60 >= minuteOf(n) + LEAD; }
-
-  var day = '', hour = 0, moved = false;
-  /* Прошедшее время не остаётся выбранным: берётся ближайшее свободное. Возвращает true, если пришлось сдвинуть. */
-  function settle(){
-    var list = days(), was = day + hour;
-    if(!list.some(function(d){ return d.id === day; }) || !free(day, LAST)) { day = free(list[0].id, LAST) ? list[0].id : list[1].id; hour = FIRST; }
-    if(!hour) hour = FIRST;
-    while(hour < LAST && !free(day, hour)) hour++;
-    return was !== day + hour;
-  }
-  function chip(name, value, text, small, checked, disabled){
-    var l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
-    l.className = 'chip'; i.type = 'radio'; i.name = name; i.value = value; i.checked = checked; i.disabled = disabled;
-    s.textContent = text;
-    if(small){ var m = document.createElement('small'); m.textContent = small; s.appendChild(m); }
-    l.appendChild(i); l.appendChild(s); return l;
-  }
-  var drawn = '';
-  function drawTime(){
-    var list = days(), key = list.map(function(d){ return d.id + free(d.id, LAST); }).join() + day + hour;
-    for(var h = FIRST; h <= LAST; h++) key += free(day, h) ? 1 : 0;
-    if(key === drawn) return;
-    drawn = key;
-    var act = document.activeElement, focus = act && (act.name === 'day' || act.name === 'hour') ? act.name : '';
-    $('days').textContent = ''; $('hours').textContent = '';
-    list.forEach(function(d){ var ok = free(d.id, LAST); $('days').appendChild(chip('day', d.id, d.name, ok ? d.date : 'уже не успеем', d.id === day, !ok)); });
-    for(h = FIRST; h <= LAST; h++) $('hours').appendChild(chip('hour', h, h + ':00', '', h === hour, !free(day, h)));
-    if(focus) document.querySelector('input[name=' + focus + ']:checked').focus({preventScroll:true});
+    const first = days.find(d => d.hours.length);
+    const selected = days.find(d => d.id === day && d.hours.length) || first;
+    const chosen = selected.id === day && selected.hours.includes(hour) ? hour : selected.hours[0];
+    return { days, first, selected, hour: chosen, moved: !!hour && (selected.id !== day || chosen !== hour) };
   }
 
-  function lines(box, list, make){ box.textContent = ''; list.forEach(function(x){ box.appendChild(make(x)); }); }
-  function text(tag, value){ var el = document.createElement(tag); el.textContent = value; return el; }
-  function set(id, value){ var el = $(id); if(el.textContent !== value) el.textContent = value; }
-
-  function update(){
-    if(settle()) moved = true;
-    drawTime();
-    var picked = document.querySelector('input[name=buket]:checked'), m = MODES[mode()], v = deg(+t.value);
-    var name = picked ? '«' + picked.value + '»' : '', cost = picked ? digits(picked.parentNode.querySelector('.price')) : 0;
-
-    /* мороз и маршрут */
-    set('t-out', v); t.setAttribute('aria-valuetext', v + ', ' + m.pack.toLowerCase());
-    set('pack-name', m.pack); set('pack-why', why(m));
-    $('pack-pic').dataset.mode = mode();
-    set('pack', m.pack); set('pack-time', m.packMin + ' мин'); set('limit', m.travel + ' мин'); set('door', m.door); set('mashina', m.head ? 'В тёплой машине, до' : 'В машине, до');
-    set('rest-name', m.rest ? 'Согреться в бумаге' : 'Дома'); set('rest', m.rest ? m.rest + ' мин' : 'сразу в воду');
-    set('total', mins(BUILD + m.packMin + m.travel + DOOR + m.rest));
-    set('slip-buket', name);
-    $('pack-empty').hidden = !!picked; $('pack-img').hidden = !picked;
-    if(picked){ var src = picked.parentNode.querySelector('img').getAttribute('src'); if($('pack-img').getAttribute('src') !== src) $('pack-img').src = src; }
-
-    /* день, час, район */
-    var d = days().filter(function(x){ return x.id === day; })[0], start = Math.min(hour * 60 - DOOR - m.travel, CLOSE * 60) - BUILD - m.packMin;
-    start -= start % 5; /* время начала до пяти минут, как говорят люди */
-    var when = d.name.toLowerCase() + ', ' + d.date + ', к ' + hour + ':00';
-    set('start', (moved ? 'Прежнее время уже не успеть, поставили ближайшее. ' : '') + 'Чтобы успеть к ' + hour + ':00, начнём собирать в ' + Math.floor(start / 60) + ':' + ('0' + start % 60).slice(-2) + '.');
-    var zone = document.querySelector('input[name=zone]:checked'), ship = price(zone.value);
-    var card = $('card').checked, words = $('card-text').value.trim().replace(/\s+/g, ' ');
-    $('card-field').hidden = !card;
-
-    /* итог: одна и та же сумма в счёте, в сообщении и в нижней полосе */
-    var bill = [[picked ? 'Букет ' + name : 'Букет не выбран', picked ? money(cost) : '', '#bukety'], ['Доставка' + (zone.value === 'city' ? ' ' : ', ') + zone.dataset.name, money(ship)]], sum = cost + ship;
-    if(card){ bill.push(['Открытка', money(price('card'))]); sum += price('card'); }
-    if(m.head) bill.push([m.pack, 'входит в цену']);
-    var billFocus = $('bill').contains(document.activeElement);
-    lines($('bill'), bill, function(r){
-      var row = text('div', ''), left = text('span', r[0]);
-      row.className = 'row';
-      if(r[2]){ left.appendChild(document.createTextNode(' ')); var a = text('a', picked ? 'Изменить' : 'Выбрать'); a.href = r[2]; a.setAttribute('aria-label', a.textContent + ' букет'); left.appendChild(a); }
-      row.appendChild(left); row.appendChild(text('b', r[1])); return row;
-    });
-    if(billFocus) $('bill').querySelector('a').focus({preventScroll:true});
-    set('sum-name', picked ? 'Итого' : 'Пока без букета'); set('sum', money(sum));
-
-    var msg = [
-      'Букет: ' + (picked ? name + ', ' + money(cost) : 'ещё не выбран'),
-      'Доставка: ' + when + ', ' + (zone.value === 'city' ? '' : 'район ') + zone.dataset.name + ', ' + money(ship)
+  function order(item, slot, zone, card, words, temp, shop) {
+    const sum = item.price + zone.price + card;
+    const d = slot.selected;
+    const when = d.name.toLowerCase() + ', ' + d.date + ', к ' + clock(slot.hour);
+    const pack = wrapping(temp, slot.hour);
+    const title = item.group === 'bunch' ? 'Букет «' + item.name + '»' : item.name;
+    const lines = [
+      'Здравствуйте, «' + shop + '». Хочу сделать заказ.',
+      title + ', ' + money(item.price),
+      'Доставка: ' + when + ', ' + zone.name + ', ' + money(zone.price)
     ];
-    if(card) msg.push('Открытка: ' + money(price('card')) + (words ? ', текст: ' + words : ', текст пришлю'));
-    msg.push('Упаковка при ' + v + ': ' + m.pack.charAt(0).toLowerCase() + m.pack.slice(1) + ', входит в цену букета');
-    if(picked) msg.push('Итого: ' + money(sum));
-    lines($('msg-body'), msg, function(x){ return text('p', x); });
-
-    /* В WhatsApp уходит ровно то, что написано на экране. */
-    var send = $('send');
-    set('send', picked ? 'Открыть заявку в WhatsApp' : 'Сначала выберите букет');
-    if(picked){
-      send.href = WA + encodeURIComponent(Array.prototype.map.call($('msg').querySelectorAll('p'), function(p){ return p.textContent.replace(/\u00a0/g, ' '); }).join('\n'));
-      send.target = '_blank'; send.rel = 'noopener';
-    } else { send.setAttribute('href', '#bukety'); send.removeAttribute('target'); }
-
-    set('panel-name', name); set('panel-sum', past ? money(sum) : money(cost));
-    set('panel-go', past ? 'К заявке' : 'Дальше: доставка'); $('panel-go').setAttribute('href', past ? '#zayavka' : '#zima');
-    $('panel').hidden = !picked || inside;
-    document.body.classList.toggle('has-panel', !$('panel').hidden);
+    if (card) {
+      const text = words.trim().replace(/\s+/g, ' ');
+      lines.push('Открытка: ' + money(card) + (text ? ', текст: ' + text : ', текст пришлю'));
+    }
+    // Про бумагу и крафт пишем только у букетов и роз: коробки и корзины упаковывают иначе.
+    if (item.group !== 'box') lines.push('Упаковка при ' + degrees(temp) + ': ' + pack.mode.pack + ', входит в цену');
+    lines.push('Итого: ' + money(sum), 'Подтвердите, пожалуйста, наличие, время и сумму. Адрес пришлю следующим сообщением.');
+    const message = lines.join('\n');
+    return { sum, when, pack, message, url: 'https://wa.me/77000000000?text=' + encodeURIComponent(message) };
   }
 
-  /* Нижняя полоса ведёт по дорожке и прячется, пока человек в ней. */
-  var inside = false, past = false, put = $('put');
-  function where(){
-    var r = put.getBoundingClientRect(), i = r.top < innerHeight * .75 && r.bottom > 80, p = r.bottom <= 80;
-    if(i !== inside || p !== past){ inside = i; past = p; update(); }
+  if (typeof document === 'undefined') {
+    module.exports = { schedule, wrapping, order, money, late };
+    return;
   }
-  addEventListener('scroll', where, {passive:true}); addEventListener('resize', where);
 
-  document.addEventListener('change', function(e){
-    var el = e.target;
-    if(el.name === 'day'){ day = el.value; moved = settle(); }
-    if(el.name === 'hour'){ hour = +el.value; moved = settle(); }
-    update();
-    if(el.id === 'card' && el.checked) $('card-text').focus({preventScroll:true});
+  const $ = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const amount = el => Number(el.textContent.replace(/\D/g, ''));
+  function set(id, text) {
+    if ($(id).textContent !== text) $(id).textContent = text;
+  }
+  const brand = document.querySelector('.wordmark');
+  const groups = ['bunch', 'rose', 'box'];
+  const tabs = all('[data-group]');
+  const items = {};
+  const remembered = { bunch: 'b-stepnoy', rose: 'rose25', box: 'small' };
+  // У товара одна исходная цена в HTML. Строки прайса работают и как кнопки выбора.
+  all('[data-id]').forEach(el => {
+    const id = el.dataset.id;
+    const group = id.startsWith('b-') ? 'bunch' : id.startsWith('rose') ? 'rose' : 'box';
+    let control = el;
+    if (group !== 'bunch') {
+      control = el.cloneNode(true);
+      $(group).appendChild(control);
+    }
+    const img = el.querySelector('img');
+    const name = el.querySelector('.item-name').textContent;
+    const price = amount(el.querySelector('.price'));
+    items[id] = {
+      id, name, group, price, control,
+      about: el.querySelector('.item-about, small').textContent,
+      src: img ? img.getAttribute('src') : group === 'rose' ? 'assets/roses.jpg' : '',
+      alt: img ? img.alt : 'Тёмно-красные розы крупным планом'
+    };
+    control.setAttribute('aria-label', name + ', ' + money(price));
+    control.addEventListener('click', () => select(id));
+    if (el !== control) el.addEventListener('click', () => {
+      select(id);
+      control.focus({ preventScroll: true });
+      $('bukety').scrollIntoView({ block: 'start' });
+    });
   });
-  t.addEventListener('input', update);
+  const bouquets = Object.keys(items).filter(id => items[id].group === 'bunch');
+  let current, slot, moved = false, timeKey = '';
+
+  function select(id) {
+    current = items[id];
+    const group = current.group;
+    remembered[group] = id;
+    groups.forEach(key => { $(key).hidden = key !== group; });
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.group === group)));
+    Object.keys(items).forEach(key => items[key].control.setAttribute('aria-pressed', String(key === id)));
+    $('photo').hidden = $('winter').hidden = group === 'box';
+    $('bukety').classList.toggle('is-box', group === 'box');
+    $('partial').hidden = group !== 'rose';
+    $('prev').hidden = $('next').hidden = group !== 'bunch';
+    $('pack-img').hidden = !current.src;
+    if (current.src) {
+      $('hero').alt = current.alt;
+      $('hero').src = $('pack-img').src = current.src;
+    }
+    set('name', current.name);
+    set('about', current.about);
+    set('cost', money(current.price));
+    update();
+  }
+
+  function step(delta) {
+    select(bouquets[(bouquets.indexOf(current.id) + delta + bouquets.length) % bouquets.length]);
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => select(remembered[tab.dataset.group])));
+  $('prev').addEventListener('click', () => step(-1));
+  $('next').addEventListener('click', () => step(1));
+  $('photo').addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  let touch;
+  $('photo').addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 && e.target === $('hero') ? e.touches[0] : null;
+  }, { passive: true });
+  $('photo').addEventListener('touchend', e => {
+    if (!touch || current.group !== 'bunch') return;
+    const dx = e.changedTouches[0].clientX - touch.clientX;
+    const dy = e.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  function chip(box, name, value, label, selected, date, disabled) {
+    const wrap = document.createElement('label');
+    const input = document.createElement('input');
+    const span = document.createElement('span');
+    input.type = 'radio';
+    input.name = name;
+    input.value = value;
+    input.disabled = !!disabled;
+    input.checked = value === selected;
+    span.textContent = label;
+    if (date) {
+      const small = document.createElement('small');
+      small.textContent = date;
+      span.appendChild(small);
+    }
+    wrap.appendChild(input);
+    wrap.appendChild(span);
+    $(box).appendChild(wrap);
+  }
+
+  function drawTime() {
+    const key = [slot.days[0].id, slot.days[0].hours[0], slot.selected.id, slot.hour].join('/');
+    if (timeKey === key) return;
+    timeKey = key;
+    const focus = document.activeElement && document.activeElement.name;
+    $('days').textContent = $('hours').textContent = '';
+    slot.days.forEach((d, i) => chip('days', 'day', d.id, i < 2 ? d.name : d.short,
+      slot.selected.id, d.hours.length ? d.date : 'уже поздно', !d.hours.length));
+    slot.selected.hours.forEach(h => chip('hours', 'hour', h, clock(h), slot.hour));
+    if (focus === 'day' || focus === 'hour') {
+      document.querySelector('input[name=' + focus + ']:checked').focus({ preventScroll: true });
+    }
+  }
+
+  function update(next) {
+    // При смене дня сохраняем выбранный час, если он ещё доступен.
+    slot = next && next.days ? next : schedule(Date.now(), slot && slot.selected.id, slot && slot.hour);
+    if (slot.moved) moved = true;
+    drawTime();
+    const input = document.querySelector('input[name=zone]:checked');
+    const zone = { name: input.dataset.name, price: amount(input.nextElementSibling.querySelector('small')) };
+    const card = $('card').checked ? amount(document.querySelector('[data-show=card]')) : 0;
+    const temp = Number($('t').value);
+    const shop = brand.textContent.trim();
+    brand.classList.toggle('long', shop.length > 13);
+    const result = order(current, slot, zone, card, $('card-text').value, temp, shop);
+    const pack = result.pack, total = money(result.sum);
+    const location = input.value === 'city' ? 'Город' : zone.name;
+    $('card-field').hidden = !card;
+    set('shipping', (input.value === 'city' ? 'с доставкой по городу' : 'с доставкой (' + zone.name + ')') + (card ? ' и открыткой' : ''));
+    set('nearest', 'Ближайшее время ' + slot.first.name.toLowerCase() + ' к ' + clock(slot.first.hours[0]));
+    set('t-out', degrees(temp));
+    $('t').setAttribute('aria-valuetext', degrees(temp) + ', ' + pack.mode.pack);
+    $('pack-pic').dataset.mode = pack.index;
+    set('pack-why', pack.mode.how);
+    set('start', (moved ? late + ' ' : '') + 'Чтобы успеть к ' + clock(slot.hour) + ', начнём собирать в ' + pack.start + '.');
+    set('chosen', current.name);
+    set('where', location + ' · ' + result.when + (card ? '. С открыткой' : ''));
+    set('message', result.message);
+    $('send').href = result.url;
+    set('panel-name', current.name);
+    ['total', 'panel-sum', 'sum'].forEach(id => set(id, total));
+    set('status', (moved ? late + ' ' : '') + current.name + ', ' + total + ', ' + result.when);
+    panel();
+  }
+
+  function panel() {
+    const editing = document.activeElement === $('card-text');
+    $('panel').hidden = editing || $('quote').getBoundingClientRect().bottom > 0 ||
+      $('zayavka').getBoundingClientRect().top < window.innerHeight - 40;
+  }
+  $('zakaz').addEventListener('change', e => {
+    const el = e.target;
+    if (el.name === 'day' || el.name === 'hour') {
+      moved = false;
+      const day = el.name === 'day' ? el.value : slot.selected.id;
+      const hour = el.name === 'hour' ? Number(el.value) : slot.hour;
+      const next = schedule(Date.now(), day, hour);
+      if (el.name === 'day' && next.selected.id === day) next.moved = false;
+      update(next);
+    } else update();
+  });
+  // «Ближайшее время» не только ведёт к доставке, но и выбирает его.
+  $('nearest').addEventListener('click', () => {
+    moved = false;
+    update(schedule(Date.now()));
+  });
+  $('t').addEventListener('input', update);
   $('card-text').addEventListener('input', update);
-  $('form').addEventListener('submit', function(e){ e.preventDefault(); });
-  function tick(){ update(); }
-  setInterval(tick, 30000);
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
-  /* Страница могла долго лежать открытой: если время ушло, сначала показываем новое. */
-  $('send').addEventListener('click', function(e){
-    var changed = settle();
-    if(changed){ e.preventDefault(); moved = true; $('hours').scrollIntoView({block:'center'}); }
+  $('card-text').addEventListener('focus', panel);
+  $('card-text').addEventListener('blur', panel);
+  $('send').addEventListener('click', e => {
     update();
+    if (slot.moved) {
+      e.preventDefault();
+      $('hours').scrollIntoView({ block: 'center' });
+    }
   });
-
-  /* Название в примерке сменили: заявка собирается заново. */
-  new MutationObserver(update).observe(document.querySelector('.wordmark'), {childList:true, characterData:true, subtree:true});
-
-  settle(); where(); update();
-  addEventListener('pageshow', function(){ update(); where(); }); /* браузер вернул прежний выбор после «назад» */
+  document.documentElement.classList.add('js');
+  select(remembered.bunch);
+  new MutationObserver(() => update()).observe(brand, { childList: true, characterData: true, subtree: true });
+  window.addEventListener('scroll', panel, { passive: true });
+  window.addEventListener('resize', panel);
+  window.addEventListener('pageshow', update);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+  setInterval(update, 30000);
 })();

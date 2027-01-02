@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Вихор, барбершоп в Петропавловске</title>
+<title>«Вихор», барбершоп в Петропавловске</title>
 <meta name="description" content="Барбершоп «Вихор» в Петропавловске: мужские и детские стрижки, борода. Цены, выбор барбера и запись через WhatsApp. Демонстрационный сайт.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M7 17h12a6 6 0 1 0-1.8 4.300' fill='none' stroke='%23fff' stroke-width='3.600'/%3E%3Ccircle cx='25' cy='23' r='2.600' fill='%23ff702d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=77cd2ecd">
+<link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Вихор, барбершоп в Петропавловске">
@@ -23,125 +23,157 @@
 </head>
 <body>
 <p class="demo">Демо-сайт: бренд вымышленный, заявки никто не получит, не вводите личные данные. <a href="../index.html">Заказать такой сайт</a></p>
-<header class="bar">
-  <a class="wordmark" href="#top">Вихор</a>
-  <nav aria-label="Разделы">
-    <a href="#ceny">Цены</a>
-    <a href="#nomer">Какой номер</a>
-    <a href="#raboty">Стрижки</a>
-    <a href="#kontakty">Контакты</a>
-  </nav>
-  <a class="btn btn-small" href="#zapis">Записаться</a>
+<header class="mast wrap">
+  <svg width="14" height="40" viewBox="0 0 14 40" aria-hidden="true">
+    <path fill="#12335a" d="M0 0h14L0 10zm0 24 14-10v9L0 33z"/>
+    <path fill="#c4261d" d="M0 13 14 3v8L0 21zm0 23 14-10v14H0z"/>
+  </svg>
+  <h1>Вихор</h1>
+  <p>Барбершоп<br>Петропавловск</p>
 </header>
-
-<main id="top">
-<section class="hero" aria-labelledby="h1">
-  <div class="hero-text">
-    <h1 id="h1">Барбершоп «Вихор»</h1>
-    <p class="lead">Петропавловск, ул. Букетова, 33. Мужские и детские стрижки, борода. Под машинку или под ножницы — решаем вместе у зеркала.</p>
-    <div class="actions">
-      <a class="btn" href="#zapis">Выбрать время</a>
-      <a class="link" href="tel:+77000000000">+7 700 000-00-00</a>
+<noscript><p class="wrap nojs">Чтобы записаться, позвоните: <a href="tel:+77000000000">+7 700 000-00-00</a>.</p></noscript>
+<main>
+  <section id="vybor" class="booking wrap" aria-label="Запись в барбершоп">
+    <div class="gallery" id="photos">
+      <figure id="photo-fade">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/w-fade-m.jpg">
+          <img src="assets/w-fade.jpg" width="1200" height="900" alt="Барбер делает плавный переход от виска к макушке" loading="eager" fetchpriority="high" draggable="false">
+        </picture>
+        <figcaption>Фейд</figcaption>
+      </figure>
+      <figure id="photo-crop">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/w-crop-m.jpg">
+          <img src="assets/w-crop.jpg" width="900" height="1100" alt="Текстурная стрижка с короткими висками, вид сбоку" loading="lazy" draggable="false">
+        </picture>
+        <figcaption>Кроп</figcaption>
+      </figure>
+      <figure id="photo-long">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/w-long-m.jpg">
+          <img src="assets/w-long.jpg" width="900" height="1100" alt="Удлинённая стрижка с объёмом на затылке" loading="lazy" draggable="false">
+        </picture>
+        <figcaption>Удлинённая</figcaption>
+      </figure>
+      <figure id="photo-beard">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/w-beard-m.jpg">
+          <img src="assets/w-beard.jpg" width="900" height="1100" alt="Барбер подравнивает бороду ножницами" loading="lazy" draggable="false">
+        </picture>
+        <figcaption>Борода</figcaption>
+      </figure>
+      <figure id="photo-buzz">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/guards-m.jpg">
+          <img src="assets/guards.jpg" width="1000" height="1200" alt="Машинки и насадки на столе барбера" loading="lazy" draggable="false">
+        </picture>
+        <figcaption>Под машинку</figcaption>
+      </figure>
+      <div class="arrows interactive">
+        <button type="button" id="prev" aria-label="Предыдущая услуга"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" id="next" aria-label="Следующая услуга"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
     </div>
-    <dl class="facts">
-      <div><dt>Стрижка</dt><dd>4 000 ₸</dd></div>
-      <div><dt>По времени</dt><dd>45 минут</dd></div>
-      <div><dt>Открыты</dt><dd>10:00–21:00, каждый день</dd></div>
-    </dl>
-  </div>
-  <figure class="hero-photo"><img src="assets/hero.jpg" srcset="assets/hero-m.jpg 800w, assets/hero.jpg 1300w" sizes="(max-width:900px) 66vw, 50vw" width="1300" height="1500" alt="Барбер ведёт машинкой по линии виска, клиент в полосатой накидке" fetchpriority="high"></figure>
-</section>
-
-<section class="prices" id="ceny" aria-labelledby="ceny-h">
-  <div class="prices-head">
-    <h2 id="ceny-h" class="reveal">Цены</h2>
-    <p class="reveal">Мытьё головы и укладка входят в любую стрижку. Цена одна у всех барберов.</p>
-  </div>
-  <ul class="list" role="list">
-    <li data-min="45" data-price="4000"><b>Мужская стрижка</b><span>45 минут</span><strong>4 000 ₸</strong></li>
-    <li data-min="25" data-price="2500"><b>Под машинку</b><span>25 минут, одна насадка</span><strong>2 500 ₸</strong></li>
-    <li data-min="30" data-price="3000"><b>Борода</b><span>30 минут, контур бритвой</span><strong>3 000 ₸</strong></li>
-    <li data-min="75" data-price="6000"><b>Стрижка и борода</b><span>1 час 15 минут</span><strong>6 000 ₸</strong></li>
-    <li data-min="40" data-price="3000"><b>Детская стрижка</b><span>40 минут, до 12 лет</span><strong>3 000 ₸</strong></li>
-    <li data-min="90" data-price="6500"><b>Отец и сын</b><span>1,5 часа, подряд</span><strong>6 500 ₸</strong></li>
-  </ul>
-</section>
-
-<section class="num" id="nomer" aria-labelledby="nomer-h">
-  <figure class="num-photo"><img src="assets/guards.jpg" srcset="assets/guards-m.jpg 760w, assets/guards.jpg 1000w" sizes="(max-width:900px) 60vw, 42vw" width="1000" height="1200" alt="Машинки и насадки разной длины на деревянном столе" loading="lazy"></figure>
-  <div class="num-body">
-    <h2 id="nomer-h" class="reveal">Какой номер по бокам?</h2>
-    <p class="reveal">Номер насадки — это длина волос после машинки. Чтобы добавить номер в заявку, нажмите «Записаться с номером».</p>
-    <fieldset class="guards">
-      <legend class="sr">Номер насадки</legend>
-      <label><input type="radio" name="g" value="0"><span>0</span></label>
-      <label><input type="radio" name="g" value="1"><span>1</span></label>
-      <label><input type="radio" name="g" value="2"><span>2</span></label>
-      <label><input type="radio" name="g" value="3" checked><span>3</span></label>
-      <label><input type="radio" name="g" value="4"><span>4</span></label>
-    </fieldset>
-    <div class="hair" id="hair" aria-hidden="true"></div>
-    <div class="num-out" aria-live="polite">
-      <p class="mm" id="mm">10 мм</p>
-      <p id="g-text">Аккуратно и не слишком коротко.</p>
-      <p id="g-grow">Через две недели будет около 15 мм.</p>
+    <div class="panel interactive">
+      <div class="choices cuts" role="group" aria-label="Стрижка или услуга" id="cuts">
+        <button value="fade">Фейд</button>
+        <button value="crop">Кроп</button>
+        <button value="long">Удлинённая</button>
+        <button value="beard">Борода</button>
+        <button value="buzz">Под машинку</button>
+        <button value="child">Детская</button>
+      </div>
+      <div class="quote" id="quote">
+        <div><strong id="sum"></strong><span id="duration"></span></div>
+        <button id="nearest"><span>Записаться на ближайшее</span> <b id="first"></b></button>
+      </div>
+      <div class="settings">
+        <div class="row">
+          <h2 id="day-label">День</h2>
+          <div class="choices" id="days" role="group" aria-labelledby="day-label"></div>
+        </div>
+        <div class="row">
+          <h2 id="time-label">Время</h2>
+          <div class="choices" id="times" role="group" aria-labelledby="time-label"></div>
+        </div>
+        <div class="row">
+          <h2 id="barber-label">Барбер</h2>
+          <div class="choices" id="barbers" role="group" aria-labelledby="barber-label">
+            <button value="Любой">Любой</button>
+            <button value="Тимур">Тимур</button>
+            <button value="Данияр">Данияр</button>
+            <button value="Артём">Артём</button>
+          </div>
+        </div>
+        <div class="detail">
+          <div id="guard">
+            <h2 id="guard-label">Бока</h2>
+            <div class="choices" id="numbers" role="group" aria-labelledby="guard-label"></div>
+            <div class="measure" aria-hidden="true">
+              <svg viewBox="0 0 148 68" width="148" height="68">
+                <path d="M0 8H117M0 26H117M0 44H117M0 62H117" stroke="#9aafbf" stroke-dasharray="3 3"/>
+                <g id="hair" stroke="#12335a" stroke-width="2.6"></g>
+                <path d="M0 63H117" stroke="#c4261d" stroke-width="3"/>
+                <g fill="#12335a" font-size="12"><text x="122" y="12">15</text><text x="122" y="30">10</text><text x="122" y="48">5</text><text x="122" y="66">0</text></g>
+              </svg>
+            </div>
+            <p id="growth"></p>
+          </div>
+          <div id="method" hidden><h2></h2><p></p></div>
+        </div>
+        <div class="choices extras" id="extras" role="group" aria-label="Дополнить запись">
+          <button value="combo">С бородой <b>6 000 ₸</b></button>
+          <button value="family">Отец и сын <b>6 500 ₸</b></button>
+        </div>
+      </div>
+      <section id="zapis" tabindex="-1" aria-label="Заявка">
+        <p id="notice" hidden></p>
+        <p id="recap" aria-live="polite" aria-atomic="true"></p>
+        <details>
+          <summary>Текст WhatsApp</summary>
+          <p id="message"></p>
+        </details>
+        <a class="action" id="send" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <p class="note">Ответим, свободно ли это время. К сообщению можно приложить фото стрижки, которая вам нравится.</p>
+      </section>
     </div>
-    <a class="btn btn-red" id="g-go" href="#zapis">Записаться с номером 3</a>
+  </section>
+  <div id="dock" hidden>
+    <div class="wrap"><span id="short"></span><b id="total"></b><a class="action" href="#zapis">К заявке</a></div>
   </div>
-</section>
-
-<section class="works" id="raboty" aria-labelledby="raboty-h">
-  <h2 id="raboty-h" class="reveal">Что попросить у барбера</h2>
-  <div class="mosaic">
-    <figure class="a"><img src="assets/w-fade.jpg" srcset="assets/w-fade-m.jpg 760w, assets/w-fade.jpg 1200w" sizes="(max-width:900px) 60vw, 58vw" width="1200" height="900" alt="Плавный переход от виска к макушке, барбер работает машинкой" loading="lazy"><figcaption><b>Фейд</b> Переход от нуля к длине. Обновлять раз в две-три недели.</figcaption></figure>
-    <figure class="b"><img src="assets/w-crop.jpg" srcset="assets/w-crop-m.jpg 760w, assets/w-crop.jpg 900w" sizes="(max-width:900px) 60vw, 42vw" width="900" height="1100" alt="Текстурная стрижка с короткими висками, вид сбоку" loading="lazy"><figcaption><b>Кроп</b> Короткие бока, текстура сверху. После шапки поправил рукой, и готово.</figcaption></figure>
-    <figure class="c"><img src="assets/w-long.jpg" srcset="assets/w-long-m.jpg 760w, assets/w-long.jpg 900w" sizes="(max-width:900px) 60vw, 42vw" width="900" height="1100" alt="Удлинённая стрижка с объёмом на затылке" loading="lazy"><figcaption><b>Удлинённая</b> Только ножницы. Держит форму месяц и дольше.</figcaption></figure>
-    <figure class="d"><img src="assets/w-beard.jpg" srcset="assets/w-beard-m.jpg 760w, assets/w-beard.jpg 900w" sizes="(max-width:900px) 60vw, 58vw" width="900" height="1100" alt="Барбер подравнивает бороду ножницами" loading="lazy"><figcaption><b>Борода</b> Длина ножницами, контур опасной бритвой.</figcaption></figure>
+  <div class="more wrap">
+    <section id="ceny">
+      <h2>Цены</h2>
+      <ul class="prices">
+        <li><a href="#vybor" data-service="cut" data-min="45" data-price="4000"><b>Мужская стрижка</b><span>45 минут</span><strong>4 000 ₸</strong></a></li>
+        <li><a href="#vybor" data-service="buzz" data-min="25" data-price="2500"><b>Под машинку</b><span>25 минут, одна насадка</span><strong>2 500 ₸</strong></a></li>
+        <li><a href="#vybor" data-service="beard" data-min="30" data-price="3000"><b>Борода</b><span>30 минут, контур бритвой</span><strong>3 000 ₸</strong></a></li>
+        <li><a href="#vybor" data-service="combo" data-min="75" data-price="6000"><b>Стрижка и борода</b><span>1 час 15 минут</span><strong>6 000 ₸</strong></a></li>
+        <li><a href="#vybor" data-service="child" data-min="40" data-price="3000"><b>Детская стрижка</b><span>40 минут, до 12 лет</span><strong>3 000 ₸</strong></a></li>
+        <li><a href="#vybor" data-service="family" data-min="90" data-price="6500"><b>Отец и сын</b><span>1,5 часа, подряд</span><strong>6 500 ₸</strong></a></li>
+      </ul>
+      <p>В каждую стрижку входят мытьё головы и укладка. Цена одна у всех барберов. Оплата после стрижки картой или наличными.</p>
+    </section>
+    <section id="kontakty">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/hall-m.jpg">
+        <img src="assets/hall.jpg" width="1500" height="1000" loading="lazy" alt="Зал с тремя барберскими креслами у зеркал">
+      </picture>
+      <h2>Как найти</h2>
+      <p>Петропавловск, ул. Букетова, 33, первый этаж. Вход с улицы, парковка во дворе.</p>
+      <p>Каждый день с 10:00 до 21:00.</p>
+      <p><a class="under" href="https://2gis.kz/petropavlovsk/search/%D0%91%D1%83%D0%BA%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%2033" target="_blank" rel="noopener">Открыть в 2ГИС</a> <a class="under" href="tel:+77000000000">+7 700 000-00-00</a></p>
+    </section>
   </div>
-</section>
-
-<section class="book" id="zapis" aria-labelledby="zapis-h">
-  <form id="form">
-    <h2 id="zapis-h">Запись</h2>
-    <noscript><p>Для выбора времени нужен JavaScript. Чтобы записаться, <a class="under" href="tel:+77000000000">позвоните нам</a>.</p></noscript>
-    <div class="fields">
-      <fieldset><legend>Что делаем</legend><div class="chips" id="svc"></div></fieldset>
-      <fieldset><legend>Барбер</legend><div class="chips">
-        <label><input type="radio" name="b" value="любой барбер" checked><span>Любой</span></label>
-        <label><input type="radio" name="b" value="барбер Тимур"><span>Тимур</span></label>
-        <label><input type="radio" name="b" value="барбер Данияр"><span>Данияр</span></label>
-        <label><input type="radio" name="b" value="барбер Артём"><span>Артём</span></label>
-      </div></fieldset>
-      <fieldset id="look-field"><legend>Какая стрижка</legend><div class="chips" id="looks"></div></fieldset>
-      <fieldset id="guard-field"><legend>Насадка по бокам</legend><div class="chips" id="gform"></div></fieldset>
-      <fieldset><legend>День</legend><div class="chips" id="days"></div></fieldset>
-      <fieldset><legend>Время</legend><div class="chips" id="times"></div><p class="hint" id="hint" aria-live="polite"></p></fieldset>
-    </div>
-    <div class="total">
-      <p class="sum"><span id="sum">4 000</span> ₸</p>
-      <p id="recap" aria-live="polite">Мужская стрижка</p>
-      <a class="btn btn-red" id="send" href="https://wa.me/77000000000" target="_blank" rel="noopener">Отправить в WhatsApp</a>
-      <p>Ответим, свободно ли это время. Оплата после стрижки, картой или наличными.</p>
-    </div>
-  </form>
-</section>
-
-<section class="visit" id="kontakty" aria-labelledby="visit-h">
-  <figure><img src="assets/hall.jpg" srcset="assets/hall-m.jpg 760w, assets/hall.jpg 1500w" sizes="(max-width:900px) 60vw, 58vw" width="1500" height="1000" alt="Кресло барбера перед кирпичной стеной и зеркалами" loading="lazy"></figure>
-  <div class="visit-text">
-    <h2 id="visit-h" class="reveal">Как найти</h2>
-    <p>Петропавловск, ул. Букетова, 33, первый этаж. Вход с улицы, парковка во дворе.</p>
-    <p>Каждый день с 10:00 до 21:00. Последняя запись зависит от услуги: стрижку успеем начать в 20:00.</p>
-    <p><a class="under" href="https://2gis.kz/petropavlovsk/search/%D0%91%D1%83%D0%BA%D0%B5%D1%82%D0%BE%D0%B2%D0%B0%2033" target="_blank" rel="noopener">Открыть в 2ГИС</a> <a class="under" href="tel:+77000000000">+7 700 000-00-00</a></p>
-  </div>
-</section>
 </main>
-
-<footer class="foot">
-  <p class="foot-mark" aria-hidden="true">Вихор</p>
-  <p class="legal">Демонстрационный сайт. «Вихор» — вымышленный барбершоп: название, адрес, имена и номер телефона придуманы, цены примерные и не являются офертой. Фото с Unsplash, авторы: @mitchorr, @agustinfernandez, @demoya, @langanisstudio, @lleminhtoan, @mrshave, @onatecan.</p>
+<footer>
+  <div class="wrap">
+    <p>Демонстрационный сайт. Название «Вихор», адрес и телефон придуманы. Имена барберов тоже, цены примерные и не являются офертой.</p>
+    <p>Фото с Unsplash, авторы: @mitchorr, @agustinfernandez, @demoya, @langanisstudio, @lleminhtoan, @mrshave, @onatecan.</p>
+  </div>
 </footer>
-<script src="main.js?v=9ad3ef34"></script>
+<script src="main.js"></script>
 <!-- nazad --><a class="nazad" href="../#barber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Все примеры</span></a>
 <script src="../primerka.js?v=8b9e0a27" defer></script>
 <script src="../nazad.js?v=c93e9442" defer></script><!-- /nazad -->

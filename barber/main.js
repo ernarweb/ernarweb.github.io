@@ -1,151 +1,285 @@
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const money = n => n.toLocaleString('ru-RU');
-function chip(box, name, value, label, checked) {
-  const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
-  Object.assign(i, { type: 'radio', name, value, checked }); s.textContent = label;
-  l.append(i, s); box.append(l); return i;
-}
+'use strict';
 
-/* services in the form come from the price list */
-$$('.list li').forEach((li, k) => {
-  const name = li.querySelector('b').textContent;
-  const i = chip($('#svc'), 's', name, name, k === 0);
-  i.dataset.min = li.dataset.min; i.dataset.price = li.dataset.price;
-  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'pick', textContent: 'Выбрать' });
-  b.setAttribute('aria-label', 'Выбрать: ' + name);
-  b.onclick = () => { i.checked = true; update(); i.focus({ preventScroll: true }); $('#zapis').scrollIntoView(); };
-  li.append(b);
-});
-
-/* "want this one" under every photo; haircuts can also be changed in the form */
-const SCISSORS = 'Удлинённая', noLook = s => s === 'Борода' || s === 'Под машинку' || s === 'Отец и сын';
-chip($('#looks'), 'l', '', 'Решим на месте', true);
-$$('.mosaic figure').forEach(f => {
-  const name = f.querySelector('b').textContent, beard = name === 'Борода';
-  const look = beard ? null : chip($('#looks'), 'l', name, name, false);
-  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'pick want', textContent: 'Хочу такую' });
-  b.setAttribute('aria-label', 'Хочу такую: ' + name);
-  b.onclick = () => {
-    if (beard) $('input[name=s][value="Борода"]').checked = true;
-    else { look.checked = true; if (noLook(val('s').value)) $('input[name=s]').checked = true; }
-    update(); (look || val('s')).focus({ preventScroll: true }); $('#zapis').scrollIntoView();
-  };
-  f.append(b);
-});
-
-/* clipper guards: hair grows about 0.35 mm a day */
-const G = {
-  0: [0.5, 'Почти кожа. Самый контрастный вариант, но отрастает заметнее всех.'],
-  1: [3, 'Коротко, кожа ещё просвечивает. Хорошо для фейда.'],
-  2: [6, 'Коротко, но без просветов у густых волос.'],
-  3: [10, 'Аккуратно и не слишком коротко.'],
-  4: [13, 'Мягко и спокойно, подойдёт под ножницы сверху.']
+const services = {
+  cut:    ['Мужская стрижка', 4000, 45],
+  buzz:   ['Под машинку', 2500, 25],
+  beard:  ['Борода', 3000, 30],
+  combo:  ['Стрижка и борода', 6000, 75],
+  child:  ['Детская стрижка', 3000, 40],
+  family: ['Отец и сын', 6500, 90]
 };
+const looks = { fade: 'Фейд', crop: 'Кроп', long: 'Удлинённая', beard: 'Борода', buzz: 'Под машинку', child: 'Детская' };
+const lengths = [0.5, 3, 6, 10, 13];
+const hours = [10, 12, 14, 16, 18, 19, 20];
+const dayMs = 86400000;
+const money = n => String(n).replace(/(\d)(\d{3})$/, '$1 $2') + ' ₸';
 const mm = n => String(n).replace('.', ',') + ' мм';
-chip($('#gform'), 'gf', '', 'Решим на месте', true);
-Object.keys(G).forEach(n => chip($('#gform'), 'gf', n, `№${n}, ${mm(G[n][0])}`, false));
-for (let i = 0; i < 48; i++) $('#hair').append(document.createElement('i'));
-function showGuard() {
-  const n = $('input[name=g]:checked').value, [len, text] = G[n];
-  $$('#hair i').forEach((h, i) => h.style.setProperty('--h', len / 15 * (.94 + (i * 7 % 5) * .015)));
-  $('#mm').textContent = mm(len);
-  $('#g-text').textContent = text;
-  $('#g-grow').textContent = `Через две недели будет около ${Math.round(len + 5)} мм.`;
-  $('#g-go').textContent = 'Записаться с номером ' + n;
+const clock = h => h + ':00';
+
+function selection(look, extra, number) {
+  const adult = ['fade', 'crop', 'long'].includes(look);
+  const extras = adult ? ['combo', 'family'] : look === 'child' ? ['family'] : [];
+  if (!extras.includes(extra)) extra = '';
+  const service = extra || (adult ? 'cut' : look);
+  const [name, price, minutes] = services[service];
+  const count = look === 'long' || look === 'beard' ? 0 : look === 'fade' ? 2 : 5;
+  const valid = Number.isInteger(number) && number >= 0 && number < count;
+  // Номер необязателен: пока клиент его не выбрал, в заявку он не попадает.
+  const guard = valid ? number : null;
+  const length = guard === null ? null : lengths[guard];
+  const growth = guard === null ? null : Math.round(length + 5);
+  let title = looks[look];
+  if (extra === 'combo') title += ' и борода';
+  if (extra === 'family') title = 'Отец и сын';
+  let description = name;
+  if (extra === 'family') description += look === 'child' ? '' : ', для отца ' + looks[look].toLowerCase();
+  else if (adult || extra) description += ' (' + looks[look].toLowerCase() + ')';
+  if (guard !== null) description += (extra === 'family' && look === 'child' ? ', насадка для сына ' : ', насадка ') + '№' + guard + ' (' + mm(length) + ')';
+  return { look, extra, extras, service, title, description, price, minutes, count, guard, length, growth };
 }
-/* Номер из примера переносится в заявку только по кнопке. */
-function setGuard() {
-  const n = $('input[name=g]:checked').value;
-  $(`input[name=gf][value="${n}"]`).checked = true;
-  const service = val('s').value;
-  if (service === 'Борода' || service === 'Отец и сын') $('input[name=s]').checked = true;
-  if (val('l').value === SCISSORS || (val('l').value === 'Фейд' && n > 1)) $('input[name=l]').checked = true;
+
+// Даты календаря храним как начало дня в сдвинутой шкале UTC+5.
+function calendar(now, minutes, day, hour) {
+  const local = now + 5 * 3600000;
+  const today = Math.floor(local / dayMs) * dayMs;
+  const allowed = hours.filter(h => h * 60 + minutes <= 21 * 60);
+  const remaining = allowed.filter(h => today + h * 3600000 >= local + 30 * 60000);
+  const first = remaining.length ? today : today + dayMs;
+  const days = Array.from({ length: 7 }, (_, i) => first + i * dayMs);
+  const earliest = remaining.length ? remaining[0] : allowed[0];
+  if (!days.includes(day)) {
+    day = first;
+    hour = earliest;
+  }
+  const times = day === today ? remaining : allowed;
+  if (!times.includes(hour)) hour = hour > times[times.length - 1] ? times[times.length - 1] : times[0];
+  return { today, first, earliest, days, times, day, hour };
+}
+
+function dateLabel(day) {
+  const d = new Date(day);
+  const weekday = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][d.getUTCDay()];
+  return weekday + ' ' + d.getUTCDate() + '.' + String(d.getUTCMonth() + 1).padStart(2, '0');
+}
+
+function request(pick, schedule, barber) {
+  const when = dateLabel(schedule.day) + ' в ' + clock(schedule.hour);
+  const who = barber === 'Любой' ? 'любой барбер' : barber;
+  const amount = money(pick.price);
+  const size = pick.guard === null ? '' : ' №' + pick.guard;
+  const summary = [pick.title + size, who, when, amount].join(' · ');
+  const message = 'Здравствуйте. Хочу записаться на ' + when + '. ' + pick.description +
+    ', ' + who + '. ' + amount + ', ' + pick.minutes + ' минут. Подтвердите, пожалуйста, время.';
+  return { summary, message, href: 'https://wa.me/77000000000?text=' + encodeURIComponent(message) };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { selection, calendar, request, money, services, dateLabel };
+} else {
+  init();
+}
+
+function init() {
+  const el = id => document.getElementById(id);
+  const buttons = id => Array.from(el(id).querySelectorAll('button'));
+  const cuts = Object.keys(looks);
+  let pick = selection('fade', '', null);
+  let barber = 'Любой';
+  const summary = document.createElement('span');
+  const spoken = document.createElement('span');
+  spoken.className = 'sr-only';
+  el('recap').appendChild(summary);
+  el('recap').appendChild(spoken);
+  let plan;
+  let warning = '';
+  const expired = 'Прежнее время уже прошло или до него меньше 30 минут. Проверьте новый день и время.';
+  const setText = (node, text) => {
+    if (node.textContent !== text) node.textContent = text;
+  };
+  function addButton(id, value, label) {
+    const b = document.createElement('button');
+    b.value = value;
+    b.textContent = label;
+    el(id).appendChild(b);
+    return b;
+  }
+  const days = Array.from({ length: 7 }, () => {
+    const b = addButton('days', '', '');
+    b.appendChild(document.createElement('span'));
+    b.appendChild(document.createElement('b'));
+    return b;
+  });
+  const times = hours.map(h => addButton('times', h, clock(h)));
+  const numbers = lengths.map((n, i) => {
+    const b = addButton('numbers', i, i);
+    b.setAttribute('aria-label', 'Номер ' + i + ', ' + mm(n));
+    return b;
+  });
+  for (let i = 0; i < 23; i++) {
+    const strand = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const x = 2 + i * 4.9;
+    strand.setAttribute('d', 'M' + x + ' 62l5 -' + (52 + (i * 3 % 5)));
+    el('hair').appendChild(strand);
+  }
+
+  function mark(id, value) {
+    buttons(id).forEach(b => b.setAttribute('aria-pressed', String(b.value === String(value))));
+  }
+
+  function showCut() {
+    const { look, count, guard, length, growth } = pick;
+    const photo = look === 'child' ? 'buzz' : look;
+    el('photos').querySelectorAll('figure').forEach(f => { f.hidden = f.id !== 'photo-' + photo; });
+    el('photo-buzz').querySelector('figcaption').textContent = look === 'child' ? 'Детская до 12 лет' : 'Под машинку';
+    mark('cuts', look);
+    buttons('extras').forEach(b => {
+      b.hidden = !pick.extras.includes(b.value);
+    });
+    mark('extras', pick.extra);
+    el('guard').hidden = !count;
+    el('method').hidden = !!count;
+    if (count) {
+      el('guard-label').textContent = look === 'buzz' ? 'Насадка' : 'Бока';
+      numbers.forEach((b, i) => { b.hidden = i >= count; });
+      mark('numbers', guard);
+      const open = guard === null;
+      el('hair').style.transform = 'scaleY(' + (open ? 1 : length / 15) + ')';
+      el('hair').style.opacity = open ? '.22' : '1';
+      el('growth').textContent = open ? 'Можно не выбирать, решим у зеркала.' : mm(length) + '. Через две недели около ' + mm(growth) + '.';
+    } else {
+      const beard = look === 'beard';
+      el('method').firstElementChild.textContent = beard ? 'Оформление бороды' : 'Стрижка ножницами';
+      el('method').lastElementChild.textContent = beard
+        ? 'Длину подровняем ножницами, контур оформим опасной бритвой.'
+        : 'Сохраним длину по бокам. Покажите барберу, сколько хотите убрать.';
+    }
+    el('sum').textContent = money(pick.price);
+    el('duration').textContent = pick.minutes + ' минут';
+    el('short').textContent = pick.title;
+    el('total').textContent = money(pick.price);
+  }
+
+  function update(day, hour, reason) {
+    const now = Date.now();
+    const old = plan;
+    plan = calendar(now, pick.minutes, day, hour);
+    const changed = old && (old.day !== plan.day || old.hour !== plan.hour);
+    if (reason === 'choose') warning = '';
+    if (day !== undefined && (day !== plan.day || hour !== plan.hour)) {
+      warning = hour * 60 + pick.minutes > 1260
+        ? 'Для этой услуги выбрано другое время, чтобы закончить до 21:00. Проверьте запись.'
+        : expired;
+    }
+    if (reason === 'refresh' && !changed && old.today === plan.today &&
+        old.first === plan.first && old.earliest === plan.earliest) return false;
+    days.forEach((b, i) => {
+      const stamp = plan.days[i];
+      const label = dateLabel(stamp);
+      b.value = stamp;
+      b.setAttribute('aria-label', (stamp === plan.today ? 'Сегодня, ' : stamp === plan.today + dayMs ? 'Завтра, ' : '') + label);
+      setText(b.firstChild, label.split(' ')[0]);
+      setText(b.lastChild, label.split(' ')[1]);
+    });
+    const focusedTime = document.activeElement;
+    times.forEach(b => { b.hidden = !plan.times.includes(Number(b.value)); });
+    mark('days', plan.day);
+    mark('times', plan.hour);
+    mark('barbers', barber);
+    if (times.includes(focusedTime) && focusedTime.hidden) {
+      times[hours.indexOf(plan.hour)].focus({ preventScroll: true });
+    }
+    setText(el('first'), (plan.first === plan.today ? 'Сегодня, ' : 'Завтра, ') + clock(plan.earliest));
+    const info = request(pick, plan, barber);
+    setText(el('notice'), warning);
+    el('notice').hidden = !warning;
+    setText(summary, info.summary.split(' · ').map(part => part.replace(/ /g, '\u00a0')).join(' · '));
+    setText(spoken, warning ? ' ' + warning : '');
+    setText(el('message'), info.message);
+    el('send').href = info.href;
+    sticky();
+    return changed;
+  }
+
+  function choose(look, extra, guard) {
+    const before = pick.service;
+    pick = selection(look, extra, guard);
+    if (pick.service !== before) warning = '';
+    showCut();
+    update(plan.day, plan.hour);
+  }
+  function switchCut(look) {
+    choose(look, pick.extra, pick.guard);
+  }
+  function step(delta) {
+    switchCut(cuts[(cuts.indexOf(pick.look) + delta + cuts.length) % cuts.length]);
+  }
+  function onPick(id, fn) {
+    buttons(id).forEach(b => { b.onclick = () => fn(b.value); });
+  }
+  onPick('cuts', switchCut);
+  onPick('numbers', value => choose(pick.look, pick.extra, Number(value) === pick.guard ? null : Number(value)));
+  onPick('extras', value => choose(pick.look, value === pick.extra ? '' : value, pick.guard));
+  onPick('barbers', value => { barber = value; update(plan.day, plan.hour); });
+  onPick('days', value => {
+    const day = Number(value);
+    const options = calendar(Date.now(), pick.minutes, day, plan.hour);
+    update(day, options.hour, 'choose');
+  });
+  onPick('times', value => update(plan.day, Number(value), 'choose'));
+  el('nearest').onclick = () => {
+    update(undefined, undefined, 'choose');
+    el('zapis').focus({ preventScroll: true });
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el('zapis').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  };
+  el('prev').onclick = () => step(-1);
+  el('next').onclick = () => step(1);
+  let start;
+  el('photos').addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  el('photos').addEventListener('touchcancel', () => { start = null; });
+  el('photos').addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  document.querySelectorAll('[data-service]').forEach(link => {
+    link.onclick = event => {
+      event.preventDefault();
+      const id = link.dataset.service;
+      const normal = ['fade', 'crop', 'long'].includes(pick.look) ? pick.look : 'fade';
+      choose(['cut', 'combo', 'family'].includes(id) ? normal : id,
+        id === 'combo' || id === 'family' ? id : '', pick.guard);
+      el('cuts').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      el('vybor').scrollIntoView({ block: 'start' });
+    };
+  });
+
+  function sticky() {
+    const dock = el('dock');
+    const ask = el('zapis').getBoundingClientRect();
+    const focus = document.activeElement;
+    const covered = el('vybor').contains(focus) && focus.getBoundingClientRect().bottom > window.innerHeight - 76 &&
+      focus.getBoundingClientRect().top < window.innerHeight;
+    dock.hidden = el('quote').getBoundingClientRect().bottom > 0 ||
+      (ask.top < window.innerHeight - 40 && ask.bottom > 0) || covered;
+  }
+  function refresh() {
+    return update(plan.day, plan.hour, 'refresh');
+  }
+  el('send').onclick = e => { if (refresh()) e.preventDefault(); };
+  showCut();
   update();
-}
-$('.guards').addEventListener('change', showGuard);
-$('#g-go').addEventListener('click', setGuard);
-
-/* today and the next six days in Petropavl, whatever the visitor's time zone */
-const HOURS = [10, 12, 14, 16, 18, 19, 20], CLOSE = 21;
-const DAY = 86400000, ZONE = 5 * 3600000;
-let calendar = '';
-function updateDays(today, start) {
-  const key = today + '/' + start;
-  if (calendar === key) return;
-  calendar = key;
-  const previous = val('d');
-  const focused = $('#days').contains(document.activeElement);
-  const first = today + start * DAY;
-  const chosen = previous ? Math.min(first + 6 * DAY, Math.max(first, Number(previous.value))) : today + DAY;
-  $('#days').replaceChildren();
-  for (let i = start; i < start + 7; i++) {
-    const stamp = today + i * DAY, date = new Date(stamp);
-    const label = `${['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][date.getUTCDay()]} ${date.getUTCDate()}.${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
-    chip($('#days'), 'd', String(stamp), (['Сегодня, ', 'Завтра, '][i] || '') + label, stamp === chosen).dataset.label = label;
-  }
-  if (focused) val('d').focus({ preventScroll: true });
-}
-HOURS.forEach(h => chip($('#times'), 't', h + ':00', h + ':00', h === 18));
-
-const val = n => $(`#form input[name=${n}]:checked`);
-function announce(id, text) {
-  const el = $(id);
-  if (el.textContent !== text) el.textContent = text;
-}
-function update(keepNotice = false) {
-  const s = val('s'), min = Number(s.dataset.min);
-  const fits = h => h * 60 + min <= CLOSE * 60;
-  const now = Date.now() + ZONE, today = Math.floor(now / DAY) * DAY;
-  const soon = (now - today) / 60000 + 30;
-  updateDays(today, HOURS.some(h => fits(h) && h * 60 >= soon) ? 0 : 1);
-  const day = val('d');
-  $$('input[name=t]').forEach(t => {
-    const h = parseInt(t.value);
-    const late = Number(day.value) === today && h * 60 < soon;
-    t.parentElement.hidden = late;
-    t.disabled = late || !fits(h);
-  });
-  if (val('t').disabled) $$('input[name=t]:not(:disabled)').pop().checked = true;
-  if (!keepNotice) announce('#hint', HOURS.every(fits) ? '' : `Эта услуга дольше, поэтому последняя запись в ${HOURS.filter(fits).pop()}:00.`);
-  const look = noLook(s.value) ? '' : val('l').value;
-  $('#look-field').hidden = noLook(s.value);
-  const guard = s.value !== 'Борода' && s.value !== 'Отец и сын' && look !== SCISSORS;
-  $('#guard-field').hidden = !guard;
-  $('#guard-field legend').textContent = s.value === 'Под машинку' ? 'Насадка' : 'Насадка по бокам';
-  $$('input[name=gf]').forEach(input => {
-    input.parentElement.hidden = look === 'Фейд' && input.value > 1;
-    input.disabled = input.parentElement.hidden;
-  });
-  if (val('gf').disabled) $('input[name=gf]').checked = true;
-  const n = val('gf').value;
-  const style = !look ? '' : s.value === 'Стрижка и борода' ? ', стрижка ' + look.toLowerCase() : ` (${look.toLowerCase()})`;
-  const line = `${s.value}${style}, ${val('b').value}, ${day.dataset.label} в ${val('t').value}` + (n && guard ? `, насадка №${n} (${mm(G[n][0])})` : '');
-  $('#sum').textContent = money(Number(s.dataset.price));
-  announce('#recap', line);
-  $('#send').href = 'https://wa.me/77000000000?text=' + encodeURIComponent(`Здравствуйте! Хочу записаться в «Вихор»: ${line}. Это время свободно?`);
-}
-$('#form').addEventListener('change', () => { moved = false; update(); });
-$('#form').addEventListener('submit', e => e.preventDefault());
-showGuard(); update();
-
-let moved = false;
-function refresh(event) {
-  const day = val('d').value, time = val('t').value;
-  update(moved);
-  if (day !== val('d').value || time !== val('t').value) {
-    moved = true;
-    event?.preventDefault();
-  }
-  if (moved) announce('#hint', 'Прежнее время уже недоступно. Проверьте новый день и время перед отправкой.');
-}
-$('#send').addEventListener('click', refresh);
-setInterval(() => refresh(), 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-window.addEventListener('pageshow', () => refresh());
-
-if ('IntersectionObserver' in window) {
-  document.documentElement.classList.add('js');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); setTimeout(() => { e.target.style.transitionDelay = ''; }, 900); } }), { rootMargin: '0px 0px -6% 0px' });
-  $$('.list li,.mosaic figure,.visit-text p').forEach(e => e.classList.add('reveal'));
-  $$('.reveal').forEach((e, i) => { e.style.transitionDelay = i % 3 * 60 + 'ms'; io.observe(e); });
+  document.documentElement.classList.add('ready');
+  sticky();
+  window.addEventListener('scroll', sticky, { passive: true });
+  window.addEventListener('resize', sticky);
+  document.addEventListener('focusin', sticky);
+  window.addEventListener('pageshow', refresh);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  setInterval(refresh, 30000);
 }
