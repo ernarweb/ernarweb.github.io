@@ -291,6 +291,19 @@ sector.addEventListener('change', () => {
   if (selected !== 'other') prioritize(selected);
 });
 
+// Длинное название в поле уменьшается. Пока в нём печатают, шрифт обычный: мелкий iPhone приближает.
+function fitField() {
+  business.style.fontSize = '';
+  if (document.activeElement === business) return;
+  let size = parseFloat(getComputedStyle(business).fontSize);
+  while (size > 11 && business.scrollWidth > business.clientWidth) business.style.fontSize = `${size -= .5}px`;
+}
+business.addEventListener('blur', fitField);
+business.addEventListener('pointerdown', () => { business.style.fontSize = ''; });
+business.addEventListener('pointercancel', fitField);
+window.addEventListener('resize', fitField);
+document.fonts.ready.then(fitField);
+
 function inputName() {
   stop();
   const value = clean(business.value);
@@ -620,6 +633,7 @@ window.addEventListener('pagehide', () => {
 window.addEventListener('pageshow', event => {
   business.value = name;
   updateText();
+  fitField();
   if (event.persisted) {
     const rect = examples.getBoundingClientRect();
     examplesVisible = rect.bottom > 0 && rect.top < document.documentElement.clientHeight;

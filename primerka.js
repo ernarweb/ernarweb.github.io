@@ -30,6 +30,8 @@
     .replace(/«Ровно» — демонстрационный сайт\./i, 'Демонстрационный сайт.')
     .replace(/Название(?: «[^»]*»| студии)?, адрес и телефон придуманы\./i, 'Адрес и телефон придуманы.');
   const swap = (text, name) => text.replace(quoted, () => `«${name}»`).replace(whole, (all, before, after) => before + name + after).replace(start, () => name);
+  // Короткое название не рвётся между строками: пробелы неразрывные, после дефиса стоит запрет переноса.
+  const glue = name => [...name].length > 16 ? name : name.replace(/ /g, '\u00a0').replace(/-/g, '-\u2060');
   function collect(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, node => /SCRIPT|STYLE/.test(node.parentNode.nodeName) ? 2 : 1);
     while (walker.nextNode()) { const node = walker.currentNode, text = node.data; if (swap(text, '\u0001') !== text || chestno(text) !== text) places.push({ node, text, bare: whole.test(text.replace(/[«»]/g, '')) }); }
@@ -93,7 +95,8 @@
     if (word.scrollWidth > word.clientWidth) word.style.overflowWrap = 'anywhere';
   }
   // Сообщения, которые пример собирает сам (заявка в WhatsApp), тоже с новым названием.
-  const encode = window.encodeURIComponent, mine = text => window.nazvanie && window.nazvanie !== brand ? String(text).replace(quoted, () => `«${window.nazvanie}»`) : text;
+  // Страница может взять название из шапки: в заявку оно идёт с обычными пробелами.
+  const native = window.encodeURIComponent, encode = value => native(window.nazvanie ? String(value).split(glue(window.nazvanie)).join(window.nazvanie) : value), mine = text => window.nazvanie && window.nazvanie !== brand ? String(text).replace(quoted, () => `«${window.nazvanie}»`) : text;
   // Готовая ссылка помнит исходный текст: при следующей смене названия она собирается из него.
   const coded = new Map(), key = code => code.replace(/'/g, '%27');
   window.encodeURIComponent = value => {
@@ -130,8 +133,8 @@
       for (const element of named()) { element.normal = element.offsetHeight; element.slack = element.scrollWidth - element.clientWidth; const head = element.closest('header'); if (head) head.normal ||= head.offsetHeight; }
     }
     strip(name);
-    for (const { node, element, attribute, text } of places) {
-      const svoe = node && node.parentElement?.dataset.svoe, now = name === brand ? text : svoe || swap(chestno(text), name); // своё название возвращается в исходном падеже
+    for (const { node, element, attribute, text, bare } of places) {
+      const svoe = node && node.parentElement?.dataset.svoe, now = name === brand ? text : svoe || swap(chestno(text), node && (!bare || node.parentElement?.closest('header,footer,.foot')) ? glue(name) : name); // своё название возвращается в исходном падеже
       node ? node.data = now : element.setAttribute(attribute, now);
     }
     document.title = name === brand ? titul : swap(titul, name).replace(new RegExp(`^${brand}(?=[\\s,:.]|$)`, 'i'), () => name);

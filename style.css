@@ -212,6 +212,8 @@ input {
   scroll-margin-top: 28px;
   scroll-margin-bottom: 190px;
 }
+input:focus { font-size: inherit !important; }
+#business { padding-right: 0; }
 input::placeholder { color: #56565a; opacity: 1; }
 #clear { display: grid; place-items: center; flex: 0 0 44px; height: 100%; }
 #clear[hidden] { display: none; }
